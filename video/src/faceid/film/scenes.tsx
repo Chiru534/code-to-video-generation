@@ -11,7 +11,7 @@ export const SCENES: Record<string, React.ReactNode> = {
   s07: <FaceIdScene kind="dark" />,
   s08: <FaceIdScene kind="enclave" />,
   s09: <FaceIdScene kind="caveat" />,
-  s10: <FaceIdScene kind="end" lines={["It did not recognise your face.", "It measured its shape."]} />,
+  s10: <FaceIdScene kind="end" lines={["It did not recognize your face.", "It measured its shape."]} />,
 };
 
 export const SCENE_IDS = Object.keys(SCENES);

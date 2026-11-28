@@ -11,6 +11,6 @@
     {"id": "s07", "text": "None of this needs visible light. The projector and the camera work in infrared, which is why Face ID works in the dark — and why a screen showing your face is not the same thing as your face."},
     {"id": "s08", "text": "The depth map and the infrared image are sent to the Secure Enclave. A neural network turns them into a representation and compares it with the enrolled one. Apple publishes a false-match figure of about one in a million, against one in fifty thousand for Touch ID."},
     {"id": "s09", "text": "It also checks attention: your eyes need to be open and looking at the phone. Twins, siblings who look alike, and children under thirteen are the documented weak cases. Apple recommends a passcode for them."},
-    {"id": "s10", "text": "So the next time it unlocks, remember what happened. It did not recognise your face. It measured its shape, in the dark, thirty thousand times."}
+    {"id": "s10", "text": "So the next time it unlocks, remember what happened. It did not recognize your face. It measured its shape, in the dark, thirty thousand times."}
   ]
 }

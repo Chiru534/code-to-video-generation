@@ -396,17 +396,19 @@ const DepthGraph: React.FC<{
   const frame = useCurrentFrame();
   const { durationInFrames } = useVideoConfig();
   const d = Math.max(1, durationInFrames);
-  const p = lin(frame, d, start, Math.min(1, start + 0.45));
   const W = 600;
+  const yAt = (x: number) =>
+    curve ? 108 - 68 * Math.exp(-((x - W * 0.5) * (x - W * 0.5)) / 8100) : 108;
   const pts: string[] = [];
   for (let i = 0; i <= 60; i++) {
-    const t = i / 60;
-    if (t > p) break;
-    const x = t * W;
-    const y = curve ? 108 - 68 * Math.exp(-((x - W * 0.5) * (x - W * 0.5)) / 8100) : 108;
-    pts.push(`${x.toFixed(1)},${y.toFixed(1)}`);
+    const x = (i / 60) * W;
+    pts.push(`${x.toFixed(1)},${yAt(x).toFixed(1)}`);
   }
-  const last = pts.length ? pts[pts.length - 1].split(",") : null;
+  /* The shape is drawn from the first frame: the scene is about the shape.
+   * A dot travels along it for the whole scene, so the frame is never still. */
+  const t = lin(frame, d, start, Math.min(1, start + 0.5));
+  const dotX = t * W;
+  const dotY = yAt(dotX);
   return (
     <svg viewBox="0 0 600 160" width={620} height={166} style={{ display: "block" }}>
       <line x1={0} y1={132} x2={600} y2={132} stroke="rgba(255,255,255,0.12)" strokeWidth={1} />
@@ -417,8 +419,10 @@ const DepthGraph: React.FC<{
         strokeWidth={4}
         strokeLinejoin="round"
         strokeLinecap="round"
+        opacity={0.9}
       />
-      {last ? <circle cx={parseFloat(last[0])} cy={parseFloat(last[1])} r={6} fill={color} /> : null}
+      <circle cx={dotX} cy={dotY} r={16} fill={color} opacity={0.16} />
+      <circle cx={dotX} cy={dotY} r={7} fill={color} />
     </svg>
   );
 };
@@ -534,7 +538,7 @@ export const FaceIdScene: React.FC<FaceIdSceneProps> = (p) => {
     }
 
     case "projector": {
-      const n = Math.round(lin(frame, d, 0.12, 0.52) * 30000);
+      const n = Math.round(lin(frame, d, 0.06, 0.3) * 30000);
       const scanY = 40 + ((frame * 2.4) % 460);
       return (
         <Wrap>
@@ -566,7 +570,7 @@ export const FaceIdScene: React.FC<FaceIdSceneProps> = (p) => {
                 fired at your face. You cannot see them.
               </div>
               <Note color={C.amber}>
-                APPLE: “OVER 30,000” — FACE ID SECURITY GUIDE (2017)
+                APPLE: “OVER 30,000” — SECURITY GUIDE (2017)
               </Note>
             </div>
             <svg viewBox="0 0 520 600" width={690} height={796} style={{ overflow: "visible" }}>
@@ -734,10 +738,6 @@ export const FaceIdScene: React.FC<FaceIdSceneProps> = (p) => {
               <rect x={240} y={108} width={20} height={12} rx={3} fill="none" stroke={C.dim} strokeWidth={2.5} />
               <line x1={214} y1={50} x2={286} y2={122} stroke={C.red} strokeWidth={4} />
             </g>
-            <text x={250} y={150} textAnchor="middle" fill={C.faint} fontFamily={F.mono} fontSize={15} letterSpacing="0.16em">
-              VISIBLE LIGHT — OFF
-            </text>
-
             {/* the phone */}
             <rect x={70} y={190} width={110} height={220} rx={18} fill="#0B0D14" stroke={C.panelEdge} strokeWidth={3} />
             <rect x={82} y={205} width={86} height={190} rx={10} fill="rgba(34,211,238,0.07)" />
@@ -859,7 +859,7 @@ export const FaceIdScene: React.FC<FaceIdSceneProps> = (p) => {
             {arrow(24)}
             {box("NEURAL NETWORK", "mathematical representation", C.violet, 28, 330)}
             {arrow(36)}
-            {box("COMPARE", "enrolled face", C.green, 40)}
+            {box("COMPARE", "enrolled representation", C.green, 40)}
           </div>
           <div style={{ display: "flex", gap: 36, marginTop: 10 }}>
             {stat("FACE ID — FALSE MATCH", "1 in 1,000,000", C.cyan, 48)}
