@@ -402,5 +402,16 @@
     "status": "draft",
     "shape": "short",
     "style": "technical"
+  },
+  "face-id": {
+    "title": "Face ID Doesn't Recognize Your Face. It Measures It.",
+    "srcDir": "src/faceid/film",
+    "audioDir": "public/audio/faceid-film",
+    "composition": "FaceIdFilm",
+    "output": "face-id.mp4",
+    "thumbSeconds": 12.0,
+    "status": "draft",
+    "shape": "film",
+    "style": "film"
   }
 }

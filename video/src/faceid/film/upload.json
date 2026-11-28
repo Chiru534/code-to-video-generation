@@ -1,0 +1,14 @@
+{
+  "title": "Face ID Doesn't Recognize Your Face. It Measures It.",
+  "description": "Face ID is not comparing a photograph of your face with one it saved. It projects more than 30,000 infrared dots onto your face, reads how the pattern is distorted by your nose, eye sockets, cheekbones and jaw, and turns that into a depth map. The match is performed on a mathematical representation inside the Secure Enclave — Apple says the captured face images are discarded after the representation is calculated.\n\nThat is also why a photograph fails. A photo is flat: every dot lands at one distance, so the depth map comes back as a plane. Apple says an additional neural network is trained to resist spoofing with photos and masks.\n\nThe projector and camera work in infrared, so Face ID works in the dark. The Secure Enclave also checks attention: your eyes need to be open and looking at the phone.\n\nApple publishes a false-match figure of about 1 in 1,000,000 for Face ID, against about 1 in 50,000 for Touch ID. Apple also documents higher false-match risk for twins, look-alike siblings and children under 13, and recommends using a passcode for those cases.\n\nSources: Apple Face ID Security Guide (November 2017) and Apple Platform Security, \"Facial matching security\". The dot count and false-match figures are Apple's published figures, not measurements made here. The dot lattice and depth cloud in the film are diagrams, not captures.\n\nEvery frame is rendered from code. No AI video models were used.",
+  "tags": [
+    "face id",
+    "iphone",
+    "truedepth",
+    "infrared",
+    "depth map",
+    "secure enclave",
+    "biometrics",
+    "tech explained"
+  ]
+}

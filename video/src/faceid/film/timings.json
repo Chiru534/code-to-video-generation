@@ -1,0 +1,59 @@
+{
+  "note": "PLACEHOLDER. CI regenerates from measured narration.",
+  "fps": 30,
+  "voice": "af_heart",
+  "speed": 0.95,
+  "scenes": {
+    "s01": {
+      "sec": 13.1,
+      "frames": 393,
+      "text": "Face ID is not looking at your face. It is measuring it. That distinction explains almost everything the sensor does — including why a photograph fails and why the dark does not matter."
+    },
+    "s02": {
+      "sec": 13.1,
+      "frames": 393,
+      "text": "The mental model most people carry is a camera and a stored picture. The phone takes an image, compares it with the one it saved, and decides. That is not what happens."
+    },
+    "s03": {
+      "sec": 11.4,
+      "frames": 342,
+      "text": "The TrueDepth camera contains a dot projector. It fires more than thirty thousand infrared dots at your face. You cannot see them. The pattern is known in advance."
+    },
+    "s04": {
+      "sec": 12.2,
+      "frames": 366,
+      "text": "Your nose, eye sockets, cheekbones and jaw sit at different distances from the phone. So the dot pattern arrives distorted — stretched here, compressed there. The infrared camera reads that distortion."
+    },
+    "s05": {
+      "sec": 14.3,
+      "frames": 429,
+      "text": "From the distortion, the phone computes a depth map: a surface of points, each with a distance. Apple's security guide describes more than thirty thousand dots forming that map, alongside a two-dimensional infrared image."
+    },
+    "s06": {
+      "sec": 17.6,
+      "frames": 528,
+      "text": "A photograph is flat. The dots land on it at one distance, and the depth map comes back as a plane. A mask is harder, but it still has to reproduce the geometry, not just the picture. That is why a photo fails."
+    },
+    "s07": {
+      "sec": 15.5,
+      "frames": 465,
+      "text": "None of this needs visible light. The projector and the camera work in infrared, which is why Face ID works in the dark — and why a screen showing your face is not the same thing as your face."
+    },
+    "s08": {
+      "sec": 19.6,
+      "frames": 588,
+      "text": "The depth map and the infrared image are sent to the Secure Enclave. A neural network turns them into a representation and compares it with the enrolled one. Apple publishes a false-match figure of about one in a million, against one in fifty thousand for Touch ID."
+    },
+    "s09": {
+      "sec": 14.3,
+      "frames": 429,
+      "text": "It also checks attention: your eyes need to be open and looking at the phone. Twins, siblings who look alike, and children under thirteen are the documented weak cases. Apple recommends a passcode for them."
+    },
+    "s10": {
+      "sec": 10.2,
+      "frames": 306,
+      "text": "So the next time it unlocks, remember what happened. It did not recognise your face. It measured its shape, in the dark, thirty thousand times."
+    }
+  },
+  "totalFrames": 4239
+}
