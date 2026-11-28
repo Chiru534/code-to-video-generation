@@ -589,7 +589,12 @@ jobs:
             echo "| render wall clock | ${RENDER_SECONDS:-?}s |"
           } >> "$GITHUB_STEP_SUMMARY"
 
+      # The artifact is the ONLY copy of the render that survives the runner,
+      # so it must not depend on anything that can fail first. A Drive auth
+      # error on 2026-11-28 skipped this step and destroyed a finished,
+      # audited Face ID render. `always()` makes that impossible.
       - uses: actions/upload-artifact@v4
+        if: always()
         with:
           name: ${{ matrix.key }}-${{ matrix.output }}
           path: |
@@ -598,4 +603,5 @@ jobs:
             video/out/*.srt
             video/${{ matrix.audioDir }}/*.wav
             video/${{ matrix.srcDir }}/timings.json
+          if-no-files-found: warn
           retention-days: 30
