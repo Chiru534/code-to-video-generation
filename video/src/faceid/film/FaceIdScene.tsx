@@ -63,7 +63,7 @@ const Wrap: React.FC<{ children: React.ReactNode }> = ({ children }) => {
           alignItems: "center",
           justifyContent: "center",
           gap: 26,
-          padding: `0 ${FILM.pad}px 96px`,
+          padding: `40px ${FILM.pad}px 96px`,
           boxSizing: "border-box",
           transform: `scale(${zoom}) translate(${driftX}px, ${driftY}px)`,
           transformOrigin: "center center",
