@@ -570,7 +570,7 @@ export const FaceIdScene: React.FC<FaceIdSceneProps> = (p) => {
                 fired at your face. You cannot see them.
               </div>
               <Note color={C.amber}>
-                APPLE: “OVER 30,000” — 2017 SECURITY GUIDE
+                APPLE: “OVER 30,000” — 2017 GUIDE
               </Note>
             </div>
             <svg viewBox="0 0 520 600" width={690} height={796} style={{ overflow: "visible" }}>
