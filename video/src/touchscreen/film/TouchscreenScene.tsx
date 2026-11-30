@@ -965,16 +965,6 @@ export const TouchscreenScene: React.FC<TouchscreenSceneProps> = (p) => {
               <svg viewBox={`0 0 ${GW} ${GH}`} width={GW} height={GH}>
                 <Grid cols={cols} rows={rows} pitch={pitch} fingers={[{ x: fx, y: fy }]} sigma={0.7} nodeR={12} />
                 <FingerTop cx={pitch / 2 + fx * pitch} cy={pitch / 2 + fy * pitch} r={62} />
-                {vals.map((v, i) =>
-                  v > 0.12 ? (
-                    <g key={i}>
-                      <rect x={pitch / 2 + (i % cols) * pitch + 14} y={pitch / 2 + Math.floor(i / cols) * pitch - 46} width={44} height={36} rx={6} fill={C.bg} opacity={0.85} />
-                      <SvgText x={pitch / 2 + (i % cols) * pitch + 36} y={pitch / 2 + Math.floor(i / cols) * pitch - 19} anchor="middle" color={C.text} size={26} ls="0">
-                        {`${Math.round(v * 100)}`}
-                      </SvgText>
-                    </g>
-                  ) : null,
-                )}
                 {/* nearest crossing: snaps */}
                 <rect x={pitch / 2 + nx * pitch - 26} y={pitch / 2 + ny * pitch - 26} width={52} height={52} fill="none" stroke={C.dim} strokeWidth={3} strokeDasharray="6 6" />
                 {/* the weighted centre: glides */}
@@ -983,6 +973,16 @@ export const TouchscreenScene: React.FC<TouchscreenSceneProps> = (p) => {
                   <line x1={0} y1={-30} x2={0} y2={30} stroke={C.green} strokeWidth={4} />
                   <circle r={12} fill="none" stroke={C.green} strokeWidth={3} />
                 </g>
+                {vals.map((v, i) =>
+                  v > 0.12 ? (
+                    <g key={i}>
+                      <rect x={pitch / 2 + (i % cols) * pitch + 14} y={pitch / 2 + Math.floor(i / cols) * pitch - 46} width={44} height={36} rx={6} fill={C.bg} opacity={1} />
+                      <SvgText x={pitch / 2 + (i % cols) * pitch + 36} y={pitch / 2 + Math.floor(i / cols) * pitch - 19} anchor="middle" color={C.text} size={26} ls="0">
+                        {`${Math.round(v * 100)}`}
+                      </SvgText>
+                    </g>
+                  ) : null,
+                )}
               </svg>
             </Panel>
             <div style={{ display: "flex", flexDirection: "column", gap: 18, width: 600 }}>
