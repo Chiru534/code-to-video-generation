@@ -736,7 +736,9 @@ export const GpuScene: React.FC<GpuSceneProps> = (p) => {
                   <Tag text="1920 × 1080 · OUR ARITHMETIC" at={d * 0.25} />
                 </div>
               </div>
-              <Tag text="NONE WAITS ON ANOTHER" color={C.green} at={d * 0.42} />
+              <div>
+                <Tag text="NONE WAITS ON ANOTHER" color={C.green} at={d * 0.42} />
+              </div>
             </div>
           </div>
           <Note at={d * 0.48}>SHADED HERE IN A RANDOM ORDER ON PURPOSE: FOR THIS WORK, ORDER DOES NOT MATTER.</Note>
@@ -884,8 +886,8 @@ export const GpuScene: React.FC<GpuSceneProps> = (p) => {
       return (
         <Wrap gap={30}>
           <Kick text="WHERE THIS DESIGN CAME FROM" />
-          <div style={{ display: "flex", gap: 50, alignItems: "center" }}>
-            <div style={{ width: 600 }}>
+          <div style={{ display: "flex", gap: 40, alignItems: "center" }}>
+            <div style={{ width: 640 }}>
               <div style={{ fontFamily: F.mono, fontSize: 36, color: C.amber, letterSpacing: "0.1em" }}>NOVEMBER 2006</div>
               <div style={{ fontFamily: F.sans, fontSize: 78, fontWeight: 800, color: C.text, letterSpacing: "-0.03em", marginTop: 6 }}>
                 GeForce 8800
@@ -893,7 +895,7 @@ export const GpuScene: React.FC<GpuSceneProps> = (p) => {
               <div style={{ fontFamily: F.mono, fontSize: 26, color: C.dim, marginTop: 6 }}>NVIDIA TESLA ARCHITECTURE</div>
               <div style={{ marginTop: 40, opacity: prog(frame, d * 0.42, 18) }}>
                 <div style={{ fontFamily: F.mono, fontSize: 104, fontWeight: 700, color: C.cyan, lineHeight: 1 }}>SIMT</div>
-                <div style={{ fontFamily: F.sans, fontSize: 38, fontWeight: 700, color: C.text, marginTop: 10 }}>
+                <div style={{ fontFamily: F.sans, fontSize: 34, fontWeight: 700, color: C.text, marginTop: 10, whiteSpace: "nowrap" }}>
                   Single instruction, multiple threads
                 </div>
               </div>
@@ -1368,7 +1370,7 @@ export const GpuScene: React.FC<GpuSceneProps> = (p) => {
           </div>
           <div style={{ display: "flex", gap: 28 }}>
             <Stat label="ACTIVE LANES" value="16 / 32" note="50% · OUR ARITHMETIC" color={C.amber} at={d * 0.35} width={520} />
-            <Stat label="TIME" value="2 passes, not 1" note="EQUAL PATHS · OUR ARITHMETIC" color={C.red} at={d * 0.55} width={620} />
+            <Stat label="TIME" value="2 passes, not 1" note="EQUAL PATHS · OUR ARITHMETIC" color={C.red} at={d * 0.42} width={620} />
           </div>
           <Note at={d * 0.15}>
             “THE WARP EXECUTES EACH BRANCH PATH TAKEN, DISABLING THREADS THAT ARE NOT ON THAT PATH.”
