@@ -273,9 +273,9 @@ const CpuDie: React.FC<{ thread?: boolean; glow?: number }> = ({ thread = false,
   /* One thread looping cache -> control -> ALU -> back. */
   const pts: [number, number][] = [
     [360, 322],
-    [240, 126],
-    [520, 80],
-    [630, 170],
+    [415, 196],
+    [516, 78],
+    [628, 173],
     [360, 322],
   ];
   const t = (frame % 54) / 54;
@@ -646,19 +646,19 @@ export const GpuScene: React.FC<GpuSceneProps> = (p) => {
           </div>
         );
       };
-      const ratio = lin(frame, d, 0.55, 0.75);
+      const ratio = lin(frame, d, 0.32, 0.5);
       return (
         <Wrap gap={34}>
           <Kick text="START WITH THE CLOCK" />
           {row("Intel Core i9-14900K", "DESKTOP CPU · MAX TURBO", "6.00 GHz", 50, C.amber, "SPEC FIGURE · INTEL", 4)}
           {row("NVIDIA RTX 4090", "GPU · BOOST CLOCK", "2.52 GHz", 50 * (6.0 / 2.52), C.cyan, "SPEC FIGURE · NVIDIA", 18)}
-          <div style={{ display: "flex", alignItems: "center", gap: 28, opacity: prog(frame, d * 0.5, 18) }}>
+          <div style={{ display: "flex", alignItems: "center", gap: 28, opacity: prog(frame, d * 0.3, 18) }}>
             <div style={{ fontFamily: F.mono, fontSize: 54, fontWeight: 700, color: C.text }}>
               6.00 ÷ 2.52 ≈ {(1 + 1.38 * ratio).toFixed(1)}×
             </div>
-            <Tag text="OUR ARITHMETIC" color={C.amber} at={d * 0.5} />
+            <Tag text="OUR ARITHMETIC" color={C.amber} at={d * 0.3} />
           </div>
-          <Note at={d * 0.62}>
+          <Note at={d * 0.42}>
             EACH CPU CORE TICKS ABOUT 2.4 TIMES AS OFTEN. SO THE GPU HAS TO WIN SOME OTHER WAY.
           </Note>
         </Wrap>
@@ -736,10 +736,10 @@ export const GpuScene: React.FC<GpuSceneProps> = (p) => {
                   <Tag text="1920 × 1080 · OUR ARITHMETIC" at={d * 0.25} />
                 </div>
               </div>
-              <Tag text="NONE WAITS ON ANOTHER" color={C.green} at={d * 0.6} />
+              <Tag text="NONE WAITS ON ANOTHER" color={C.green} at={d * 0.42} />
             </div>
           </div>
-          <Note at={d * 0.66}>SHADED HERE IN A RANDOM ORDER ON PURPOSE: FOR THIS WORK, ORDER DOES NOT MATTER.</Note>
+          <Note at={d * 0.48}>SHADED HERE IN A RANDOM ORDER ON PURPOSE: FOR THIS WORK, ORDER DOES NOT MATTER.</Note>
         </Wrap>
       );
     }
@@ -783,9 +783,9 @@ export const GpuScene: React.FC<GpuSceneProps> = (p) => {
         <g>
           <rect x={6} y={30} width={80} height={50} rx={6} fill={CYAN_FILL} stroke={C.cyan} />
           <SvgText x={46} y={64} anchor="middle" color={C.cyan} ls="0">CORE</SvgText>
-          <rect x={140} y={30} width={84} height={50} rx={6} fill={VIOLET_FILL} stroke={C.violet} />
-          <SvgText x={182} y={64} anchor="middle" color={C.violet} ls="0">$$$</SvgText>
-          <circle cx={92 + shuttle * 42} cy={55} r={7} fill={C.text} />
+          <rect x={124} y={30} width={102} height={50} rx={6} fill={VIOLET_FILL} stroke={C.violet} />
+          <SvgText x={175} y={64} anchor="middle" color={C.violet} ls="0">CACHE</SvgText>
+          <circle cx={94 + shuttle * 24} cy={55} r={7} fill={C.text} />
         </g>
       );
       /* mini 2: a fork, and the predicted path is taken */
@@ -832,7 +832,7 @@ export const GpuScene: React.FC<GpuSceneProps> = (p) => {
             <div style={{ display: "flex", flexDirection: "column", gap: 18 }}>
               {card(0, "Big caches", "KEEP DATA CLOSE TO THE CORE", miniCache)}
               {card(1, "Branch predictors", "GUESS WHERE THE CODE GOES NEXT", miniBranch)}
-              {card(2, "Out-of-order logic", "REORDER INSTRUCTIONS TO SAVE TIME", miniOoo)}
+              {card(2, "Out-of-order logic", "RUNS READY WORK FIRST", miniOoo)}
             </div>
           </div>
           <Note color={C.amber} at={d * 0.68}>
@@ -865,7 +865,7 @@ export const GpuScene: React.FC<GpuSceneProps> = (p) => {
             </div>
             <div style={{ display: "flex", flexDirection: "column", alignItems: "center", opacity: prog(frame, 6, 18) }}>
               <GpuDie />
-              {caption("GPU · built for throughput", C.cyan, d * 0.55)}
+              {caption("GPU · built for throughput", C.cyan, d * 0.4)}
             </div>
           </div>
           <div style={{ display: "flex", gap: 46 }}>
@@ -891,7 +891,7 @@ export const GpuScene: React.FC<GpuSceneProps> = (p) => {
                 GeForce 8800
               </div>
               <div style={{ fontFamily: F.mono, fontSize: 26, color: C.dim, marginTop: 6 }}>NVIDIA TESLA ARCHITECTURE</div>
-              <div style={{ marginTop: 40, opacity: prog(frame, d * 0.55, 18) }}>
+              <div style={{ marginTop: 40, opacity: prog(frame, d * 0.42, 18) }}>
                 <div style={{ fontFamily: F.mono, fontSize: 104, fontWeight: 700, color: C.cyan, lineHeight: 1 }}>SIMT</div>
                 <div style={{ fontFamily: F.sans, fontSize: 38, fontWeight: 700, color: C.text, marginTop: 10 }}>
                   Single instruction, multiple threads
@@ -930,7 +930,7 @@ export const GpuScene: React.FC<GpuSceneProps> = (p) => {
               </div>
             </div>
           </div>
-          <Note at={d * 0.6}>
+          <Note at={d * 0.42}>
             LINDHOLM, NICKOLLS, OBERMAN &amp; MONTRYM · “NVIDIA TESLA: A UNIFIED GRAPHICS AND COMPUTING ARCHITECTURE” · IEEE MICRO, 2008
           </Note>
         </Wrap>
@@ -950,7 +950,7 @@ export const GpuScene: React.FC<GpuSceneProps> = (p) => {
         const x = 0.1 + rnd(i * 3.1 + n * 7.7) * 0.89;
         if (k === 0) return x.toFixed(2);
         if (k === 1) return (x * 0.8).toFixed(2);
-        return "done";
+        return (x * 0.8).toFixed(2);
       };
       const laneW = 86;
       const laneGap = 10;
@@ -996,7 +996,7 @@ export const GpuScene: React.FC<GpuSceneProps> = (p) => {
                   />
                   <rect x={x} y={y} width={laneW} height={laneH} rx={8} fill={C.cyan} opacity={0.08 + flash * 0.3} />
                   <SvgText x={x + laneW / 2} y={y + 36} anchor="middle" color={C.dim} ls="0">{`T${i}`}</SvgText>
-                  <SvgText x={x + laneW / 2} y={y + 84} anchor="middle" size={28} color={C.text} weight={700} ls="0">
+                  <SvgText x={x + laneW / 2} y={y + 84} anchor="middle" size={28} color={k === 2 ? C.green : C.text} weight={700} ls="0">
                     {value(i)}
                   </SvgText>
                 </g>
@@ -1005,7 +1005,7 @@ export const GpuScene: React.FC<GpuSceneProps> = (p) => {
           </svg>
           <div style={{ display: "flex", gap: 24, flexWrap: "wrap", justifyContent: "center" }}>
             <Tag text="WARP = 32 THREADS · SPEC FIGURE · CUDA C++ PROGRAMMING GUIDE" at={d * 0.2} />
-            <Tag text="AMD: “WAVEFRONT”, 32 OR 64 WIDE · AMD RDNA WHITEPAPER" color={C.violet} at={d * 0.75} />
+            <Tag text="AMD: “WAVEFRONT”, 32 OR 64 WIDE · AMD RDNA WHITEPAPER" color={C.violet} at={d * 0.62} />
           </div>
           <Note at={d * 0.4}>SAME INSTRUCTION, 32 DIFFERENT PIECES OF DATA. THE CONTROL LOGIC IS PAID FOR ONCE.</Note>
         </Wrap>
@@ -1133,7 +1133,7 @@ export const GpuScene: React.FC<GpuSceneProps> = (p) => {
             <SvgText x={1400} y={186} anchor="middle" color={C.dim}>OFF-CHIP</SvgText>
             <line x1={300} y1={125} x2={1260} y2={125} stroke={C.panelEdge} strokeWidth={4} strokeDasharray="10 10" strokeDashoffset={-frame * 2} />
             <circle cx={px} cy={125} r={16} fill={out ? C.amber : C.cyan} />
-            <SvgText x={px} y={95} anchor="middle" color={out ? C.amber : C.cyan} ls="0.08em">{out ? "REQUEST" : "DATA"}</SvgText>
+            <SvgText x={Math.max(400, Math.min(1160, px))} y={176} anchor="middle" color={out ? C.amber : C.cyan} ls="0.08em">{out ? "REQUEST" : "DATA"}</SvgText>
           </svg>
           <svg viewBox={`0 0 ${W} 250`} width={W} height={250}>
             <SvgText x={0} y={52} color={C.text}>ADD / MULTIPLY</SvgText>
@@ -1217,7 +1217,7 @@ export const GpuScene: React.FC<GpuSceneProps> = (p) => {
     /* s11 — where the silicon goes: registers, and resident threads. */
     case "registers": {
       const grow = lin(frame, d, 0.04, 0.28);
-      const fill = lin(frame, d, 0.45, 0.85);
+      const fill = lin(frame, d, 0.3, 0.7);
       const threads = Math.round(fill * 196608);
       const tilesFull = Math.floor(fill * 128);
       const BW = 1000;
@@ -1265,7 +1265,7 @@ export const GpuScene: React.FC<GpuSceneProps> = (p) => {
                 value={fmt(threads)}
                 note="128 SMs × 1,536 · OUR ARITHMETIC"
                 color={C.cyan}
-                at={d * 0.4}
+                at={d * 0.28}
                 width={640}
                 valueSize={70}
               />
@@ -1274,7 +1274,7 @@ export const GpuScene: React.FC<GpuSceneProps> = (p) => {
                 value="32 threads"
                 note="SPEC FIGURE · INTEL"
                 color={C.amber}
-                at={d * 0.7}
+                at={d * 0.6}
                 width={640}
                 valueSize={50}
               />
@@ -1368,10 +1368,12 @@ export const GpuScene: React.FC<GpuSceneProps> = (p) => {
           </div>
           <div style={{ display: "flex", gap: 28 }}>
             <Stat label="ACTIVE LANES" value="16 / 32" note="50% · OUR ARITHMETIC" color={C.amber} at={d * 0.35} width={520} />
-            <Stat label="TIME" value="2 passes, not 1" note="EQUAL PATHS · OUR ARITHMETIC" color={C.red} at={d * 0.7} width={620} />
+            <Stat label="TIME" value="2 passes, not 1" note="EQUAL PATHS · OUR ARITHMETIC" color={C.red} at={d * 0.55} width={620} />
           </div>
           <Note at={d * 0.15}>
-            “THE WARP EXECUTES EACH BRANCH PATH TAKEN, DISABLING THREADS THAT ARE NOT ON THAT PATH.” — CUDA GUIDE §4.1
+            “THE WARP EXECUTES EACH BRANCH PATH TAKEN, DISABLING THREADS THAT ARE NOT ON THAT PATH.”
+            <br />
+            CUDA C++ PROGRAMMING GUIDE §4.1
           </Note>
         </Wrap>
       );
@@ -1444,7 +1446,7 @@ export const GpuScene: React.FC<GpuSceneProps> = (p) => {
               </svg>
               <div style={{ fontFamily: F.mono, fontSize: 26, color: C.dim, marginBottom: 14 }}>THE SAME STEP, ALL AT ONCE</div>
               <div style={{ display: "flex", flexDirection: "column", gap: 10 }}>
-                {item("Pixels", d * 0.55, C.cyan)}
+                {item("Pixels", d * 0.45, C.cyan)}
                 {item("Matrices", d * 0.85, C.cyan)}
               </div>
             </Panel>
@@ -1569,7 +1571,7 @@ export const GpuScene: React.FC<GpuSceneProps> = (p) => {
             <IssueChart warps={8} rowH={14} rowGap={5} slotW={18} visible={70} labelW={0} labels={false} speed={0.5} />
           </div>
           <Note at={d * 0.3}>
-            SOURCES: NVIDIA CUDA C++ PROGRAMMING GUIDE · NVIDIA ADA WHITEPAPER · IEEE MICRO 2008 · NIPS 2012 · INTEL
+            SOURCES: NVIDIA CUDA GUIDE · NVIDIA ADA WHITEPAPER · IEEE MICRO 2008 · NIPS 2012 · INTEL
           </Note>
         </Wrap>
       );
