@@ -322,7 +322,13 @@ const T_ALL = 90.02;
 const simFiles = (t: number) =>
   t < T_SMALL ? Math.min(N_SMALL, Math.floor(t / 0.025)) : t >= T_ALL ? N_FILES : N_SMALL;
 const simBytes = (t: number) =>
-  t < T_SMALL ? 20 * t : Math.min(MB_TOTAL, 1000 + Math.max(0, t - 50.02) * 100);
+  t >= T_ALL - 1e-6
+    ? MB_TOTAL
+    : t < T_SMALL
+      ? 20 * t
+      : Math.min(MB_TOTAL, 1000 + Math.max(0, t - 50.02) * 100);
+/* Whole percent, floored, but immune to float dust (4999.9999 / 5000 must read 100). */
+const pctFloor = (x: number) => Math.floor(x * 100 + 1e-6);
 const simRate = (t: number) => (t < T_SMALL ? 20 : 100);
 const simEta = (t: number) => Math.max(0, (MB_TOTAL - simBytes(t)) / simRate(t));
 const simLeft = (t: number) => Math.max(0, T_ALL - t);
@@ -377,7 +383,7 @@ export const ProgressBarScene: React.FC<ProgressBarSceneProps> = (p) => {
   switch (p.kind) {
     /* s01 — the bar says 60 %. It is a guess. */
     case "hook": {
-      const v = 0.585 + 0.03 * lin(frame, d, 0, 1) + 0.006 * Math.sin(frame / 9);
+      const v = 0.6 + 0.0095 * lin(frame, d, 0, 1);
       const etas = ["ABOUT 3 MINUTES", "40 SECONDS", "2 MINUTES", "11 SECONDS", "5 MINUTES", "1 MINUTE"];
       const eta = etas[Math.floor(frame / 34) % etas.length];
       return (
@@ -518,7 +524,7 @@ export const ProgressBarScene: React.FC<ProgressBarSceneProps> = (p) => {
       const W = 1500;
       const colW = W / years.length;
       const xOf = (i: number) => colW * i + colW / 2;
-      const cur = (frame / 40) % (years.length + 1);
+      const cur = (years.length - 0.001) * lin(frame, d, 0.05, 0.6);
       return (
         <Wrap gap={30}>
           <Kick text="ORIGIN · THE NAME MOST OFTEN ATTACHED" />
@@ -527,7 +533,7 @@ export const ProgressBarScene: React.FC<ProgressBarSceneProps> = (p) => {
               <svg width={150} height={210} viewBox="0 0 150 210">
                 <rect x={45} y={10} width={60} height={160} rx={30} fill="#0B0D14" stroke={C.panelEdge} strokeWidth={3} />
                 {(() => {
-                  const lvl = 0.55 + 0.2 * Math.sin(frame / 22);
+                  const lvl = 0.35 + 0.35 * lin(frame, d, 0, 0.9);
                   const h = 140 * lvl;
                   return <rect x={57} y={160 - h} width={36} height={h} rx={14} fill={C.cyan} />;
                 })()}
@@ -655,7 +661,7 @@ export const ProgressBarScene: React.FC<ProgressBarSceneProps> = (p) => {
 
     /* s05 — the catch, in Myers' own paper. */
     case "catch": {
-      const cyc = (frame % 150) / 150;
+      const cyc = lin(frame, d, 0, 0.95);
       const v = 0.08 + 0.84 * cyc;
       const band = 0.32 * (1 - cyc) + 0.04;
       const lo = Math.round(v * 100);
@@ -697,7 +703,7 @@ export const ProgressBarScene: React.FC<ProgressBarSceneProps> = (p) => {
     case "proxies": {
       const durs = [0.4, 2.6, 0.5, 0.3, 1.8, 0.4, 0.6, 3.0, 0.3, 0.6];
       const total = durs.reduce((a, b) => a + b, 0);
-      const tau = total * ((frame / (d * 0.92)) % 1);
+      const tau = total * lin(frame, d, 0, 0.92);
       let done = 0;
       let accT = 0;
       for (const u of durs) {
@@ -709,9 +715,11 @@ export const ProgressBarScene: React.FC<ProgressBarSceneProps> = (p) => {
       const W = 1460;
       const counted = done / durs.length;
       const elapsed = tau / total;
-      const files = 120 + Math.floor((frame * 3.3) % 880);
-      const mb = (frame * 7.9) % 4200;
-      const step = 1 + (Math.floor(frame / 40) % 5);
+      /* Counters only ever rise: a progress counter that runs backwards undercuts the point. */
+      const run = lin(frame, d, 0, 0.92);
+      const files = 120 + Math.floor(880 * run);
+      const mb = 260 + 3940 * run;
+      const step = 1 + Math.floor(4 * run + 1e-6);
       const chips = [
         { k: "FILES FINISHED", v: `${commas(files)} / 1,000` },
         { k: "BYTES WRITTEN", v: `${commas(mb)} / 4,200 MB` },
@@ -800,7 +808,8 @@ export const ProgressBarScene: React.FC<ProgressBarSceneProps> = (p) => {
 
     /* s07 — the copy job, on stated assumptions. */
     case "setup": {
-      const t = T_ALL * ((frame / (d * 0.95) + 0.28) % 1);
+      /* One pass, never wrapping: starts a quarter in so the midpoint shows the video copying. */
+      const t = T_ALL * lin(frame, d, -0.3, 0.85);
       const fDone = simFiles(t);
       const vidP = t < T_SMALL ? 0 : Math.min(1, (t - 50.02) / 40);
       const cols = 100;
@@ -932,7 +941,7 @@ export const ProgressBarScene: React.FC<ProgressBarSceneProps> = (p) => {
       const t = T_ALL * lin(frame, d, 0.02, 0.8);
       const fl = simFiles(t);
       const pct = fl / N_FILES;
-      const shown = Math.floor(pct * 100);
+      const shown = pctFloor(pct);
       const stuck = t >= T_SMALL && t < T_ALL;
       const pulse = stuck ? 0.55 + 0.45 * Math.abs(Math.sin(frame / 8)) : 0;
       return (
@@ -970,7 +979,13 @@ export const ProgressBarScene: React.FC<ProgressBarSceneProps> = (p) => {
           <Row gap={18}>
             <Tag text="OUR ARITHMETIC" color={TAG.ours} />
             <Tag
-              text={stuck ? "2,000 ÷ 2,001 = 99.95% · ONE BIG FILE STILL COPYING" : "SMALL FILES FIRST · 25 MS EACH"}
+              text={
+                stuck
+                  ? "2,000 ÷ 2,001 = 99.95% · ONE BIG FILE STILL COPYING"
+                  : t >= T_ALL
+                    ? "DONE AT 90 S · THE LAST 40 S SAT AT 99%"
+                    : "SMALL FILES FIRST · 25 MS EACH"
+              }
               color={stuck ? C.amber : TAG.diagram}
             />
           </Row>
@@ -1009,7 +1024,7 @@ export const ProgressBarScene: React.FC<ProgressBarSceneProps> = (p) => {
             </Small>
             <PBar w={1040} h={56} v={pct} color={C.cyan} glow />
             <Big size={72} mono color={C.cyan}>
-              {Math.floor(pct * 100)}%
+              {pctFloor(pct)}%
             </Big>
           </div>
           <Row gap={24}>
@@ -1065,7 +1080,8 @@ export const ProgressBarScene: React.FC<ProgressBarSceneProps> = (p) => {
         const base = 0.5 + 0.3 * Math.sin(k / 7) + 0.18 * (wobble(3, k / 3) - 0.5);
         return Math.max(0.08, Math.min(0.98, base));
       };
-      const pts = Array.from({ length: N }, (_, i) => `${((i / (N - 1)) * W).toFixed(1)},${(H - sp(i) * H).toFixed(1)}`).join(" ");
+      const PW = W - 18;
+      const pts = Array.from({ length: N }, (_, i) => `${((i / (N - 1)) * PW).toFixed(1)},${(H - sp(i) * H).toFixed(1)}`).join(" ");
       const now = sp(N - 1);
       const mbps = Math.round(15 + now * 110);
       const left = 2600;
@@ -1117,7 +1133,7 @@ export const ProgressBarScene: React.FC<ProgressBarSceneProps> = (p) => {
               </div>
               <svg width={W} height={H} viewBox={`0 0 ${W} ${H}`} style={{ marginTop: 8 }}>
                 <polyline points={pts} fill="none" stroke={C.cyan} strokeWidth={4} />
-                <circle cx={W} cy={H - now * H} r={9} fill={C.amber} />
+                <circle cx={PW} cy={H - now * H} r={9} fill={C.amber} />
               </svg>
               <Tag text="ILLUSTRATIVE · 2,600 MB LEFT ÷ SPEED NOW" color={TAG.diagram} />
             </Card>
@@ -1137,7 +1153,7 @@ export const ProgressBarScene: React.FC<ProgressBarSceneProps> = (p) => {
         { k: "DISK", x: 1120, c: C.violet },
       ];
       const tail = ["FLUSH THE CACHE", "VERIFY", "CLEAN UP"];
-      const lit = frame / d < 0.38 ? -1 : Math.floor(frame / 24) % 3;
+      const lit = frame / d < 0.38 || frame / d > 0.94 ? -1 : Math.floor(frame / 24) % 3;
       return (
         <Wrap gap={24}>
           <Kick text="WHY IT STALLS AT 99%" />
@@ -1194,7 +1210,7 @@ export const ProgressBarScene: React.FC<ProgressBarSceneProps> = (p) => {
                   border: `2px solid ${i === lit ? C.amber : C.panelEdge}`,
                   color: i === lit ? C.amber : C.dim,
                   background: i === lit ? "rgba(251,191,36,0.1)" : C.panel,
-                  opacity: prog(frame, 0.3 * d + i * 6, 12),
+                  opacity: 0.45 + 0.55 * prog(frame, 0.12 * d + i * 6, 12),
                 }}
               >
                 {s}
@@ -1239,7 +1255,7 @@ export const ProgressBarScene: React.FC<ProgressBarSceneProps> = (p) => {
                 </div>
               ))}
               <div style={{ marginTop: 14 }}>
-                <Small size={26}>ALL THREE TAKE EXACTLY 5.5 S · REAL TIME</Small>
+                <Small size={26}>EACH RUN TAKES EXACTLY 5.5 S · REAL TIME · ON REPEAT</Small>
               </div>
             </Card>
             <Card width={420} at={0.08 * d} pad="20px 24px">
@@ -1306,7 +1322,7 @@ export const ProgressBarScene: React.FC<ProgressBarSceneProps> = (p) => {
             </div>
             <PBar w={1488} h={56} v={vRib} color={C.cyan} ribs={ribOff} glow />
             <div style={{ marginTop: 14, display: "flex", justifyContent: "space-between" }}>
-              <Small size={26}>PLAYED AT 2× SPEED, BOTH FROM THE SAME START</Small>
+              <Small size={26}>2× SPEED · ON REPEAT · BOTH FROM THE SAME START</Small>
               <Tag text="SCHEMATIC" color={TAG.diagram} />
             </div>
           </Card>
@@ -1353,7 +1369,7 @@ export const ProgressBarScene: React.FC<ProgressBarSceneProps> = (p) => {
     /* s14 — spinner vs bar. */
     case "spinner": {
       const angle = (frame * 9) % 360;
-      const v = 0.12 + 0.8 * ((frame % 240) / 240);
+      const v = 0.12 + 0.8 * lin(frame, d, 0, 0.95);
       const freezeAt = 0.4;
       const W = 1420;
       const H = 110;
@@ -1420,9 +1436,9 @@ export const ProgressBarScene: React.FC<ProgressBarSceneProps> = (p) => {
 
     /* s15 — stakes: how to read a bar. */
     case "read": {
-      const cyc = (frame % 120) / 120;
-      const early = cyc < 0.5 ? 40 + Math.floor(rnd(Math.floor(frame / 5)) * 260) : 70 + Math.floor(6 * Math.sin(frame / 7));
-      const rateHi = (frame % 160) / 160 > 0.5;
+      const cyc = lin(frame, d, 0, 0.9);
+      const early = cyc < 0.4 ? 40 + Math.floor(rnd(Math.floor(frame / 5)) * 260) : 70 + Math.floor(6 * Math.sin(frame / 7));
+      const rateHi = frame / d > 0.4;
       const rules = [
         { n: "1", t: "A forecast, not a fuel gauge" },
         { n: "2", t: "Early estimates are the least reliable" },
@@ -1436,7 +1452,7 @@ export const ProgressBarScene: React.FC<ProgressBarSceneProps> = (p) => {
         }
         if (i === 1) {
           return (
-            <Big size={44} mono color={cyc < 0.5 ? C.red : C.green}>
+            <Big size={44} mono color={cyc < 0.4 ? C.red : C.green}>
               {fmtT(early)}
             </Big>
           );
@@ -1493,7 +1509,7 @@ export const ProgressBarScene: React.FC<ProgressBarSceneProps> = (p) => {
     case "end": {
       const proxies = ["FILES", "BYTES", "STEPS", "A GUESS"];
       const pr = proxies[Math.floor(frame / 30) % proxies.length];
-      const v = 0.1 + 0.85 * ((frame % 150) / 150);
+      const v = 0.1 + 0.85 * lin(frame, d, 0, 0.95);
       return (
         <Wrap gap={40}>
           <Statement lines={p.lines ?? []} accent={1} size={88} />
