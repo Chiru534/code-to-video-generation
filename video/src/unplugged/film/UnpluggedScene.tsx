@@ -1084,7 +1084,7 @@ export const UnpluggedScene: React.FC<UnpluggedSceneProps> = (p) => {
                       style={{
                         position: "absolute",
                         inset: 0,
-                        border: `1px dashed ${C.faint}`,
+                        border: `1px dashed ${C.dim}`,
                         borderRadius: 2,
                       }}
                     />
