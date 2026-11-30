@@ -5,10 +5,80 @@
   "speed": 0.95,
   "scenes": {
     "s01": {
-      "sec": 3.0,
-      "frames": 90,
-      "text": "Placeholder line."
+      "sec": 15.4,
+      "frames": 462,
+      "text": "Your phone does not keep a picture of your fingerprint. It scans one, measures it, and throws the picture away. What it keeps is a map, and unlocking is a score, not a comparison of two photos."
+    },
+    "s02": {
+      "sec": 16.6,
+      "frames": 498,
+      "text": "The usual mental model: the phone saved a photo of your finger when you set it up, and every touch is held up against it. Apple's support page says Touch I D does not store any images of your fingerprint."
+    },
+    "s03": {
+      "sec": 17.0,
+      "frames": 510,
+      "text": "The classic design is the capacitive sensor: a grid of tiny metal plates under the glass. Your skin conducts. Where a ridge touches, a plate sees high capacitance. Over a valley there is a gap of air, and the capacitance drops."
+    },
+    "s04": {
+      "sec": 14.6,
+      "frames": 438,
+      "text": "Each plate becomes a pixel. Apple's twenty fourteen security guide described the Touch I D scan as eighty-eight by eighty-eight pixels, at five hundred pixels per inch. A picture drawn in electric charge, not light."
+    },
+    "s05": {
+      "sec": 16.6,
+      "frames": 498,
+      "text": "Sensors under the screen often use light instead. The display lights up your fingertip. Ridges on the glass and valleys holding air reflect it differently, and the light passes through tiny gaps between the pixels to an image sensor below."
+    },
+    "s06": {
+      "sec": 16.6,
+      "frames": 498,
+      "text": "The third kind uses sound. Qualcomm's three D Sonic sensor fires an ultrasonic pulse at your finger and listens to the echoes from ridges and valleys, building a three-dimensional map. Qualcomm says it works even when your finger is wet."
+    },
+    "s07": {
+      "sec": 17.8,
+      "frames": 534,
+      "text": "Which explains the wet finger on a capacitive sensor. Water fills the valleys, and salty water conducts even better than skin, so ridge and valley read the same. A very dry finger fails the other way: ridges barely conduct, and fade toward valleys."
+    },
+    "s08": {
+      "sec": 17.0,
+      "frames": 510,
+      "text": "Cold is mostly about dryness. A Carleton University field test ran fingerprint readers outdoors from minus thirty to plus twenty degrees Celsius, and found no significant link between temperature and accuracy. Apple lists moisture, lotion, sweat, oil, cuts and dry skin."
+    },
+    "s09": {
+      "sec": 17.4,
+      "frames": 522,
+      "text": "Now the part most people miss. In most systems, software traces each ridge and marks where it ends, or splits in two. Those points are called minutiae. Each one gets a position and an angle, and that short list becomes the template."
+    },
+    "s10": {
+      "sec": 15.0,
+      "frames": 450,
+      "text": "The idea is old. In eighteen ninety-two, Francis Galton's book Finger Prints built identification on these ridge details. In nineteen eighty-six, the U S National Bureau of Standards published the first standard for exchanging fingerprint minutiae."
+    },
+    "s11": {
+      "sec": 19.0,
+      "frames": 570,
+      "text": "Apple goes further. Its security guide says the Touch I D scan is analysed inside the Secure Enclave, then discarded. What stays is a map of ridge flow angles, a lossy process that drops the detail needed to rebuild your print. It never leaves the device."
+    },
+    "s12": {
+      "sec": 17.0,
+      "frames": 510,
+      "text": "So nothing compares two photos. The sensor sees only a small section of your finger, pressed a little differently each time. A new map is built and scored against the stored one. If the score clears a threshold, the phone unlocks."
+    },
+    "s13": {
+      "sec": 17.8,
+      "frames": 534,
+      "text": "Apple publishes the odds. For Touch I D, the chance that a random person's finger unlocks your phone is less than one in fifty thousand, with one finger enrolled. Enroll five fingers and it rises to as much as one in ten thousand."
+    },
+    "s14": {
+      "sec": 16.6,
+      "frames": 498,
+      "text": "That threshold is a trade-off. Raise it, and strangers almost never get in, but your own damp or rushed finger gets rejected more often. Lower it, and you get in first time, along with more people who are not you."
+    },
+    "s15": {
+      "sec": 16.2,
+      "frames": 486,
+      "text": "So when your phone rejects a wet thumb, it has not lost your fingerprint. It never had one. It had a map, a score, and a line it would not cross. After five misses, it asks for your passcode."
     }
   },
-  "totalFrames": 90
+  "totalFrames": 7518
 }
