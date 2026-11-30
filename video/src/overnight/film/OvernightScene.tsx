@@ -626,7 +626,7 @@ export const OvernightScene: React.FC<OvernightSceneProps> = (p) => {
             {[0, 1, 2].map((i) => {
               const q = (ringT + i / 3) % 1;
               return (
-                <circle key={i} cx={200} cy={70} r={40 + q * 300} fill="none" stroke={C.violet} strokeWidth={3} opacity={0.5 * (1 - q)} />
+                <circle key={i} cx={200} cy={80} r={30 + q * 70} fill="none" stroke={C.violet} strokeWidth={3} opacity={0.6 * (1 - q)} />
               );
             })}
             <T x={800} y={110} anchor="middle" color={C.text} size={34} mono={false} weight={700}>
@@ -717,7 +717,7 @@ export const OvernightScene: React.FC<OvernightSceneProps> = (p) => {
                 LISTEN ≈ 43 ms
               </T>
               <T x={W / 2 + 40} y={172} color={C.dim} anchor="middle">
-                RADIO MOSTLY ASLEEP ≈ 1,237 ms
+                THEN QUIET UNTIL THE NEXT 1.28 s MARK
               </T>
               <T x={W - 20} y={172} color={C.amber} anchor="end">
                 STUDY FIGURES
@@ -736,7 +736,7 @@ export const OvernightScene: React.FC<OvernightSceneProps> = (p) => {
       const ay = (i: number) => 70 + i * 95;
       const ghost = 1 - ph(frame, d, 0.22, 0.38) * 0.85;
       const shared = ph(frame, d, 0.24, 0.4);
-      const hub = { x: 820, y: 260 };
+      const hub = { x: 720, y: 260 };
       const cloudX = 1260;
       return (
         <Wrap gap={24}>
@@ -765,13 +765,10 @@ export const OvernightScene: React.FC<OvernightSceneProps> = (p) => {
                 return <circle key={k} cx={hub.x + 80 + q * (cloudX - hub.x - 80)} cy={hub.y} r={8} fill={C.cyan} />;
               })}
               <circle cx={hub.x} cy={hub.y} r={80} fill={C.panel} stroke={C.cyan} strokeWidth={3} />
-              <T x={hub.x} y={hub.y - 4} anchor="middle" color={C.text}>
+              <T x={hub.x} y={hub.y + 9} anchor="middle" color={C.text}>
                 PHONE OS
               </T>
-              <T x={hub.x} y={hub.y + 28} anchor="middle" color={C.cyan} size={22}>
-                ONE SOCKET
-              </T>
-              <T x={(hub.x + 80 + cloudX) / 2} y={hub.y - 30} anchor="middle" color={C.cyan}>
+              <T x={(hub.x + 80 + cloudX) / 2} y={hub.y - 34} anchor="middle" color={C.cyan}>
                 ONE SHARED CONNECTION
               </T>
             </g>
@@ -944,11 +941,12 @@ export const OvernightScene: React.FC<OvernightSceneProps> = (p) => {
               </T>
             </g>
             {/* the tail bracket */}
-            <g opacity={done ? prog(frame, 0.48 * d, 14) : 0}>
-              <line x1={x(ev + PROMO_S)} y1={y(TAIL_MW) - 70} x2={x(tEnd)} y2={y(TAIL_MW) - 70} stroke={C.amber} strokeWidth={3} />
-              <line x1={x(tEnd)} y1={y(TAIL_MW) - 84} x2={x(tEnd)} y2={y(TAIL_MW) - 56} stroke={C.amber} strokeWidth={3} />
-              <T x={(x(ev + PROMO_S) + x(tEnd)) / 2 + 120} y={y(TAIL_MW) - 84} anchor="middle" color={C.amber} size={30}>
-                TAIL · 11.6 s AT ≈ 1,060 mW
+            <g opacity={prog(frame, 0.4 * d, 14)}>
+              <T x={(x(ev + PROMO_S) + x(tEnd)) / 2} y={y(TAIL_MW) + 110} anchor="middle" color={C.amber} size={40} weight={700}>
+                THE TAIL
+              </T>
+              <T x={(x(ev + PROMO_S) + x(tEnd)) / 2} y={y(TAIL_MW) + 160} anchor="middle" color={C.amber} size={30}>
+                11.6 s AT ≈ 1,060 mW · WAITING FOR MORE
               </T>
             </g>
             <T x={x(14.8)} y={y(PAGE_MW) - 16} anchor="middle" color={C.cyan} opacity={tc > 14 ? 1 : 0}>
@@ -1088,15 +1086,15 @@ export const OvernightScene: React.FC<OvernightSceneProps> = (p) => {
       return (
         <Wrap gap={24}>
           <Kick text="WEAK SIGNAL MAKES EVERY WAKE DEARER" />
-          <svg viewBox={`0 0 ${W} 330`} width={W} height={330}>
+          <svg viewBox={`0 0 ${W} 350`} width={W} height={350}>
             {[
-              { yy: 90, weak: false, label: "GOOD · −85 dBm", n: 4, tx: txGood, c: C.cyan },
-              { yy: 250, weak: true, label: "WEAK · −105 dBm", n: 1, tx: txWeak, c: C.amber },
+              { yy: 80, weak: false, label: "GOOD · −85 dBm", n: 4, tx: txGood, c: C.cyan },
+              { yy: 240, weak: true, label: "WEAK · −105 dBm", n: 1, tx: txWeak, c: C.amber },
             ].map((L) => (
               <g key={L.label}>
                 <rect x={110} y={L.yy - 56} width={70} height={112} rx={14} fill="#0B0D14" stroke={C.panelEdge} strokeWidth={4} />
                 <SignalBars x={200} y={L.yy - 14} n={L.n} color={L.c} />
-                <T x={110} y={L.yy + 86} color={L.c}>
+                <T x={110} y={L.yy + 92} color={L.c}>
                   {L.label}
                 </T>
                 <line x1={240} y1={L.yy} x2={1320} y2={L.yy} stroke="rgba(255,255,255,0.1)" strokeWidth={2} />
@@ -1107,10 +1105,10 @@ export const OvernightScene: React.FC<OvernightSceneProps> = (p) => {
                 <rect x={1470} y={L.yy + 50 - 100 * L.tx} width={26} height={100 * L.tx} rx={5} fill={L.c} />
               </g>
             ))}
-            <T x={1483} y={326} anchor="middle" color={C.dim} size={22}>
+            <T x={1483} y={326} anchor="middle" color={C.dim} size={26}>
               TX
             </T>
-            <T x={780} y={190} anchor="middle" color={C.red}>
+            <T x={780} y={176} anchor="middle" color={C.red}>
               LOST · RESENT
             </T>
           </svg>
@@ -1288,12 +1286,12 @@ export const OvernightScene: React.FC<OvernightSceneProps> = (p) => {
               const b = xh(windows[i + 1]);
               return cur > windows[i + 1] ? (
                 <g key={i}>
-                  <line x1={a + 6} y1={284} x2={b - 6} y2={284} stroke={C.green} strokeWidth={2} opacity={0.6} />
+                  <line x1={a + 6} y1={210} x2={b - 6} y2={210} stroke={C.green} strokeWidth={2} strokeDasharray="6 8" opacity={0.5} />
                 </g>
               ) : null;
             })}
-            <T x={(xh(windows[3]) + xh(windows[4])) / 2 + 15} y={160} anchor="middle" color={C.green} opacity={cur > windows[2] ? 1 : 0}>
-              WINDOWS DRIFT APART
+            <T x={X1} y={290} anchor="end" color={C.green} opacity={prog(frame, 0.3 * d, 14)}>
+              MAINTENANCE WINDOWS, FURTHER AND FURTHER APART
             </T>
             <line x1={xh(cur)} y1={20} x2={xh(cur)} y2={270} stroke={C.text} strokeWidth={3} opacity={0.7} />
             {[0, 2, 4, 6, 8].map((h) => (
@@ -1368,8 +1366,8 @@ export const OvernightScene: React.FC<OvernightSceneProps> = (p) => {
             </T>
           </svg>
           <div style={{ display: "flex", gap: 30, alignItems: "stretch" }}>
-            <StatBox label="RADIO HELD HIGH · SPREAD OUT" value={`${up1.toFixed(0)} s`} note="OUR ARITHMETIC · 10 × 11.6 s" color={C.amber} width={540} />
-            <StatBox label="RADIO HELD HIGH · BATCHED" value={`${up2.toFixed(1)} s`} note="+ THE WORK ITSELF" color={C.green} width={460} />
+            <StatBox label="RADIO HIGH · SPREAD OUT" value={`${up1.toFixed(0)} s`} note="OUR ARITHMETIC · 10 × 11.6 s" color={C.amber} width={540} />
+            <StatBox label="RADIO HIGH · BATCHED" value={`${up2.toFixed(1)} s`} note="+ THE WORK ITSELF" color={C.green} width={480} />
             <Panel width={560} color={C.violet}>
               <div style={{ fontFamily: F.mono, fontSize: 26, color: C.violet, letterSpacing: "0.12em" }}>iPHONE</div>
               <div style={{ fontFamily: F.sans, fontSize: 32, fontWeight: 700, color: C.text, marginTop: 8, lineHeight: 1.2 }}>
@@ -1391,22 +1389,32 @@ export const OvernightScene: React.FC<OvernightSceneProps> = (p) => {
           <div style={{ display: "flex", gap: 80, alignItems: "center" }}>
             <svg viewBox="0 0 560 560" width={560} height={560}>
               {cards.map((i) => {
-                const top = i === 2;
-                const lift = top ? cyc : 0;
-                const xx = 70 + i * 90 + (top ? 0 : cyc * 90);
-                const yy = 60 - lift * 420;
+                const front = i === 1;
+                const lift = front && cyc < 0.78 ? ph(cyc * 100, 100, 0.15, 0.75) : 0;
+                const back = front ? ph(cyc * 100, 100, 0.8, 1) : 1;
+                const xx = 20 + i * 180;
+                const yy = 170 - lift * 150;
+                const op = front ? (cyc < 0.78 ? 1 - lift : back) : 0.6;
                 return (
-                  <g key={i} opacity={top ? 1 - lift : 0.55 + (i === 1 ? cyc * 0.45 : 0)}>
-                    <rect x={xx} y={yy + 40} width={240} height={430} rx={28} fill={C.panel} stroke={C.panelEdge} strokeWidth={3} />
-                    <rect x={xx + 20} y={yy + 100} width={200} height={20} rx={6} fill="rgba(255,255,255,0.08)" />
-                    <rect x={xx + 20} y={yy + 140} width={150} height={20} rx={6} fill="rgba(255,255,255,0.06)" />
-                    <T x={xx + 120} y={yy + 30} anchor="middle" color={C.dim} size={24}>
+                  <g key={i} opacity={op}>
+                    <rect x={xx} y={yy} width={160} height={300} rx={24} fill={C.panel} stroke={front ? C.dim : C.panelEdge} strokeWidth={3} />
+                    <T x={xx + 80} y={yy + 48} anchor="middle" color={C.text}>
                       {["MAIL", "NEWS", "CHAT"][i]}
+                    </T>
+                    <rect x={xx + 20} y={yy + 80} width={120} height={16} rx={6} fill="rgba(255,255,255,0.08)" />
+                    <rect x={xx + 20} y={yy + 110} width={90} height={16} rx={6} fill="rgba(255,255,255,0.06)" />
+                    <rect x={xx + 22} y={yy + 220} width={116} height={46} rx={10} fill="none" stroke={C.violet} strokeWidth={2} />
+                    <T x={xx + 80} y={yy + 252} anchor="middle" color={C.violet}>
+                      FROZEN
                     </T>
                   </g>
                 );
               })}
-              <T x={280} y={548} anchor="middle" color={C.red}>
+              {/* the swipe */}
+              <g opacity={0.5 + 0.5 * Math.sin(sec * 4)}>
+                <path d="M 280 120 L 280 40 M 256 64 L 280 40 L 304 64" stroke={C.red} strokeWidth={6} fill="none" strokeLinecap="round" strokeLinejoin="round" />
+              </g>
+              <T x={280} y={530} anchor="middle" color={C.red}>
                 SWIPING APPS AWAY
               </T>
             </svg>
