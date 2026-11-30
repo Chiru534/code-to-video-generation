@@ -1290,7 +1290,7 @@ export const OvernightScene: React.FC<OvernightSceneProps> = (p) => {
                 </g>
               ) : null;
             })}
-            <T x={X1} y={290} anchor="end" color={C.green} opacity={prog(frame, 0.3 * d, 14)}>
+            <T x={X1} y={152} anchor="end" color={C.green} opacity={prog(frame, 0.3 * d, 14)}>
               MAINTENANCE WINDOWS, FURTHER AND FURTHER APART
             </T>
             <line x1={xh(cur)} y1={20} x2={xh(cur)} y2={270} stroke={C.text} strokeWidth={3} opacity={0.7} />
@@ -1393,7 +1393,7 @@ export const OvernightScene: React.FC<OvernightSceneProps> = (p) => {
                 const lift = front && cyc < 0.78 ? ph(cyc * 100, 100, 0.15, 0.75) : 0;
                 const back = front ? ph(cyc * 100, 100, 0.8, 1) : 1;
                 const xx = 20 + i * 180;
-                const yy = 170 - lift * 150;
+                const yy = 170 - lift * 70;
                 const op = front ? (cyc < 0.78 ? 1 - lift : back) : 0.6;
                 return (
                   <g key={i} opacity={op}>
@@ -1412,7 +1412,7 @@ export const OvernightScene: React.FC<OvernightSceneProps> = (p) => {
               })}
               {/* the swipe */}
               <g opacity={0.5 + 0.5 * Math.sin(sec * 4)}>
-                <path d="M 280 120 L 280 40 M 256 64 L 280 40 L 304 64" stroke={C.red} strokeWidth={6} fill="none" strokeLinecap="round" strokeLinejoin="round" />
+                <path d="M 280 84 L 280 20 M 258 42 L 280 20 L 302 42" stroke={C.red} strokeWidth={6} fill="none" strokeLinecap="round" strokeLinejoin="round" />
               </g>
               <T x={280} y={530} anchor="middle" color={C.red}>
                 SWIPING APPS AWAY
