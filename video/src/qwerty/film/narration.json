@@ -4,7 +4,67 @@
   "lines": [
     {
       "id": "s01",
-      "text": "Placeholder line."
+      "text": "You have probably heard that the keyboard was designed to slow typists down, so the keys would not jam. It is one of the most repeated stories in tech. The historical record does not support it."
+    },
+    {
+      "id": "s02",
+      "text": "The story goes like this. Early typewriters had metal arms, called typebars, that swung up to strike the paper. Hit two neighbouring keys too fast and they tangled. So the inventor scattered the letters to slow you down."
+    },
+    {
+      "id": "s03",
+      "text": "The inventor was Christopher Latham Sholes, a Milwaukee newspaper man. His patent with Carlos Glidden and Samuel Soule was granted in June, eighteen sixty-eight. That first machine had no QWERTY. Its keys looked like a piano, in alphabetical order."
+    },
+    {
+      "id": "s04",
+      "text": "So who used it first? Not secretaries. Late in eighteen sixty-eight, the first machine went to a telegraph college in Chicago. Many early users were telegraph operators, typing out Morse code as it clicked in."
+    },
+    {
+      "id": "s05",
+      "text": "That breaks the slow-down story. A telegraph receiver must keep pace with the sender, or the message is lost. A keyboard built to slow you down would have failed its first customers. That is the argument of Koichi and Motoko Yasuoka, of Kyoto University."
+    },
+    {
+      "id": "s06",
+      "text": "Their evidence is in the letters. In American Morse, Z is three dots, a short pause, and a dot. S followed by E sounds almost the same. Operators often could not tell which until more arrived. On the keyboard, S sits beside both Z and E."
+    },
+    {
+      "id": "s07",
+      "text": "And the layout was never designed in one go. Alphabetical in eighteen sixty-eight. Vowels pulled into one row around eighteen seventy. Telegraph companies asked for changes. Then Remington's mechanics shuffled it again before it went on sale in eighteen seventy-four."
+    },
+    {
+      "id": "s08",
+      "text": "That machine was the Sholes and Glidden Type-Writer, built by E. Remington and Sons. Its top letter row read Q, W, E, period, T, Y. The R was still down on the bottom row. QWERTY was not finished."
+    },
+    {
+      "id": "s09",
+      "text": "R moved up by eighteen seventy-eight, in a Sholes patent and on Remington's second model. Around eighteen eighty-two, Remington's sales company moved M and swapped C and X, partly to get around older patents. That is the layout you use now."
+    },
+    {
+      "id": "s10",
+      "text": "So what about jamming? One historian argued Sholes put common letter pairs on opposite sides of the typebar ring. The Yasuokas checked surviving machines. T and H, the most common pair, are opposite. But E and R, the next most common, sit side by side."
+    },
+    {
+      "id": "s11",
+      "text": "And the busiest letters were not scattered. E, T, O and I all sit on the top letter row. The slow-down quotes the Yasuokas take apart come from papers of the nineteen-eighties, a century after the machine."
+    },
+    {
+      "id": "s12",
+      "text": "So how did an accident become the standard? Habit, then business. Typing schools built their methods on it in the eighteen-eighties. In eighteen ninety-three, five of the biggest makers joined one trust, the Union Typewriter Company, and they adopted QWERTY."
+    },
+    {
+      "id": "s13",
+      "text": "Teletype machines took up QWERTY in the nineteen-tens, and Teletypes became early computer terminals. That is the road from a Milwaukee workshop to the keyboard on your phone."
+    },
+    {
+      "id": "s14",
+      "text": "Is there a better layout? August Dvorak patented one in nineteen thirty-six. A Navy study in nineteen forty-four looked great for it. But economists Stan Liebowitz and Stephen Margolis found Dvorak himself appears to have run it, and a controlled government test in the nineteen-fifties found switching did not pay off."
+    },
+    {
+      "id": "s15",
+      "text": "Dvorak's supporters dispute that critique, and the argument is still open. Here is what it means for you. Switching costs weeks of retraining your own hands, for a gain nobody has settled. That cost, not a plan to slow you down, keeps QWERTY in place."
+    },
+    {
+      "id": "s16",
+      "text": "The keyboard was not built to slow you down. It was shaped by telegraph operators, a gun maker's factory and patent tactics. It is an accident that stuck."
     }
   ]
 }
