@@ -424,5 +424,71 @@
     "status": "draft",
     "shape": "film",
     "style": "film"
+  },
+  "battery-overnight": {
+    "title": "Why Your Phone Battery Drains Overnight",
+    "srcDir": "src/overnight/film",
+    "audioDir": "public/audio/overnight-film",
+    "composition": "OvernightFilm",
+    "output": "battery-overnight.mp4",
+    "thumbSeconds": 12.0,
+    "status": "draft",
+    "shape": "film",
+    "style": "film"
+  },
+  "laptop-battery": {
+    "title": "Why Your Laptop Battery Wears Out",
+    "srcDir": "src/laptopbattery/film",
+    "audioDir": "public/audio/laptopbattery-film",
+    "composition": "LaptopBatteryFilm",
+    "output": "laptop-battery.mp4",
+    "thumbSeconds": 12.0,
+    "status": "draft",
+    "shape": "film",
+    "style": "film"
+  },
+  "gpu-how": {
+    "title": "How a GPU Actually Works",
+    "srcDir": "src/gpu/film",
+    "audioDir": "public/audio/gpu-film",
+    "composition": "GpuFilm",
+    "output": "gpu-how.mp4",
+    "thumbSeconds": 12.0,
+    "status": "draft",
+    "shape": "film",
+    "style": "film"
+  },
+  "qwerty": {
+    "title": "Why the Keyboard Is QWERTY",
+    "srcDir": "src/qwerty/film",
+    "audioDir": "public/audio/qwerty-film",
+    "composition": "QwertyFilm",
+    "output": "qwerty.mp4",
+    "thumbSeconds": 12.0,
+    "status": "draft",
+    "shape": "film",
+    "style": "film"
+  },
+  "chatgpt-how": {
+    "title": "How ChatGPT Actually Works",
+    "srcDir": "src/chatgpt/film",
+    "audioDir": "public/audio/chatgpt-film",
+    "composition": "ChatgptFilm",
+    "output": "chatgpt-how.mp4",
+    "thumbSeconds": 12.0,
+    "status": "draft",
+    "shape": "film",
+    "style": "film"
+  },
+  "ctrl-alt-del": {
+    "title": "Why Ctrl+Alt+Delete",
+    "srcDir": "src/cad/film",
+    "audioDir": "public/audio/cad-film",
+    "composition": "CtrlAltDelFilm",
+    "output": "ctrl-alt-del.mp4",
+    "thumbSeconds": 12.0,
+    "status": "draft",
+    "shape": "film",
+    "style": "film"
   }
 }

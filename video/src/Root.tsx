@@ -29,6 +29,12 @@ import { FaceIdFilm, DURATION as FACE_ID_DURATION } from "./faceid/film/FaceIdFi
 import { BluetoothFilm, DURATION as BLUETOOTH_DURATION } from "./bluetooth/film/BluetoothFilm";
 import { QrFilm, DURATION as QR_DURATION } from "./qr/film/QrFilm";
 
+import { OvernightFilm, DURATION as OVERNIGHTFILM_DURATION } from "./overnight/film/OvernightFilm";
+import { LaptopBatteryFilm, DURATION as LAPTOPBATTERYFILM_DURATION } from "./laptopbattery/film/LaptopBatteryFilm";
+import { GpuFilm, DURATION as GPUFILM_DURATION } from "./gpu/film/GpuFilm";
+import { QwertyFilm, DURATION as QWERTYFILM_DURATION } from "./qwerty/film/QwertyFilm";
+import { ChatgptFilm, DURATION as CHATGPTFILM_DURATION } from "./chatgpt/film/ChatgptFilm";
+import { CtrlAltDelFilm, DURATION as CTRLALTDELFILM_DURATION } from "./cad/film/CtrlAltDelFilm";
 /* BEGIN GENERATED SHORT IMPORTS */
 import {
   TrainingMemoryShort,
@@ -292,6 +298,54 @@ export const RemotionRoot: React.FC = () => {
         id="QrFilm"
         component={QrFilm}
         durationInFrames={QR_DURATION}
+        fps={30}
+        width={1920}
+        height={1080}
+      />
+      <Composition
+        id="OvernightFilm"
+        component={OvernightFilm}
+        durationInFrames={OVERNIGHTFILM_DURATION}
+        fps={30}
+        width={1920}
+        height={1080}
+      />
+      <Composition
+        id="LaptopBatteryFilm"
+        component={LaptopBatteryFilm}
+        durationInFrames={LAPTOPBATTERYFILM_DURATION}
+        fps={30}
+        width={1920}
+        height={1080}
+      />
+      <Composition
+        id="GpuFilm"
+        component={GpuFilm}
+        durationInFrames={GPUFILM_DURATION}
+        fps={30}
+        width={1920}
+        height={1080}
+      />
+      <Composition
+        id="QwertyFilm"
+        component={QwertyFilm}
+        durationInFrames={QWERTYFILM_DURATION}
+        fps={30}
+        width={1920}
+        height={1080}
+      />
+      <Composition
+        id="ChatgptFilm"
+        component={ChatgptFilm}
+        durationInFrames={CHATGPTFILM_DURATION}
+        fps={30}
+        width={1920}
+        height={1080}
+      />
+      <Composition
+        id="CtrlAltDelFilm"
+        component={CtrlAltDelFilm}
+        durationInFrames={CTRLALTDELFILM_DURATION}
         fps={30}
         width={1920}
         height={1080}
