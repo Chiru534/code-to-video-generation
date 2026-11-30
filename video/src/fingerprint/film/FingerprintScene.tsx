@@ -547,7 +547,10 @@ export const FingerprintScene: React.FC<FingerprintSceneProps> = (p) => {
                 <text x={365} y={200} textAnchor="middle" fill={C.dim} fontFamily={F.sans} fontWeight={800} fontSize={56}>
                   =?
                 </text>
-                <rect x={40 + cmp * 650} y={20} width={4} height={330} fill={C.red} opacity={0.55 * (1 - strike * 0.7)} />
+                {/* one sweep per print, each kept inside its own frame so it never crosses the "=?" */}
+                {[0, 1].map((k) => (
+                  <rect key={`sw${k}`} x={48 + k * 380 + cmp * 250} y={24} width={4} height={322} fill={C.red} opacity={0.55 * (1 - strike * 0.7)} />
+                ))}
               </svg>
             </div>
             <div
@@ -561,8 +564,7 @@ export const FingerprintScene: React.FC<FingerprintSceneProps> = (p) => {
                 display: "flex",
                 flexDirection: "column",
                 gap: 22,
-                opacity: prog(frame, 0.3 * d, 16),
-                transform: `translateY(${(1 - prog(frame, 0.3 * d, 16)) * 16}px)`,
+                opacity: 0.28 + 0.72 * prog(frame, 0.3 * d, 16),
               }}
             >
               <Label text="WHAT APPLE SAYS" color={C.cyan} />
@@ -619,9 +621,6 @@ export const FingerprintScene: React.FC<FingerprintSceneProps> = (p) => {
             </g>
             {/* glass */}
             <rect x={X1} y={yG} width={X2 - X1} height={38} fill="rgba(255,255,255,0.06)" stroke="rgba(255,255,255,0.18)" />
-            <text x={X2 - 12} y={yG + 29} textAnchor="end" fill={C.dim} fontFamily={F.mono} fontSize={26} letterSpacing="0.1em">
-              GLASS
-            </text>
             {/* plates + field lines */}
             {Array.from({ length: NP }, (_, i) => {
               const cx = X1 + (i + 0.5) * pitch;
@@ -657,6 +656,11 @@ export const FingerprintScene: React.FC<FingerprintSceneProps> = (p) => {
               );
             })}
             <rect x={X1 + cursor * pitch} y={244} width={pitch} height={232} fill={C.text} opacity={0.08} />
+            {/* GLASS label drawn after the animated field lines, on its own backing, so no dash crosses it */}
+            <rect x={X2 - 128} y={yG + 4} width={122} height={30} rx={4} fill="#14161E" />
+            <text x={X2 - 12} y={yG + 29} textAnchor="end" fill={C.dim} fontFamily={F.mono} fontSize={26} letterSpacing="0.1em">
+              GLASS
+            </text>
             <line x1={X1} y1={471} x2={X2} y2={471} stroke="rgba(255,255,255,0.2)" />
             <text x={750} y={514} textAnchor="middle" fill={C.text} fontFamily={F.mono} fontSize={27} letterSpacing="0.12em">
               CAPACITANCE MEASURED AT EACH PLATE
@@ -912,7 +916,7 @@ export const FingerprintScene: React.FC<FingerprintSceneProps> = (p) => {
         const title = mode === "normal" ? "NORMAL" : mode === "wet" ? "WET" : "VERY DRY";
         const verdict = mode === "normal" ? "CONTRAST: CLEAR" : "CONTRAST: LOST";
         const col = mode === "normal" ? C.cyan : mode === "wet" ? "#60A5FA" : C.amber;
-        const q = prog(frame, (0.05 + i * 0.12) * d, 18);
+        const q = prog(frame, (0.04 + i * 0.1) * d, 18);
         const shimmer = Math.sin(frame / 9 + i) * 2;
         return (
           <div
@@ -924,8 +928,7 @@ export const FingerprintScene: React.FC<FingerprintSceneProps> = (p) => {
               background: C.panel,
               border: `1px solid ${mode === "normal" ? C.panelEdge : col}`,
               boxSizing: "border-box",
-              opacity: q,
-              transform: `translateY(${(1 - q) * 16}px)`,
+              opacity: 0.3 + 0.7 * q,
               display: "flex",
               flexDirection: "column",
               alignItems: "center",
@@ -993,13 +996,14 @@ export const FingerprintScene: React.FC<FingerprintSceneProps> = (p) => {
         <Wrap gap={26}>
           <Head text="WHAT ABOUT A COLD FINGER?" />
           <svg viewBox="0 0 1400 330" width={1400} height={330}>
-            <text x={X1} y={44} fill={C.text} fontFamily={F.mono} fontSize={28} letterSpacing="0.1em">
+            <text x={X1} y={60} fill={C.text} fontFamily={F.mono} fontSize={28} letterSpacing="0.1em">
               MATCH PERFORMANCE
             </text>
-            <rect x={X1} y={86} width={X2 - X1} height={44} rx={8} fill="rgba(52,211,153,0.12)" stroke={C.green} strokeWidth={2} />
-            <text x={(X1 + X2) / 2} y={117} textAnchor="middle" fill={C.green} fontFamily={F.mono} fontSize={26} letterSpacing="0.08em">
+            {/* the label sits ABOVE the bar: the temperature dot rides inside it */}
+            <text x={X2} y={60} textAnchor="end" fill={C.green} fontFamily={F.mono} fontSize={26} letterSpacing="0.08em">
               NO SIGNIFICANT LINK TO TEMPERATURE
             </text>
+            <rect x={X1} y={86} width={X2 - X1} height={44} rx={8} fill="rgba(52,211,153,0.12)" stroke={C.green} strokeWidth={2} />
             <circle cx={tx(temp)} cy={108} r={14} fill={C.text} opacity={0.9} />
             <line x1={tx(temp)} y1={130} x2={tx(temp)} y2={230} stroke={C.text} strokeWidth={2} strokeDasharray="4 6" opacity={0.6} />
             <line x1={X1} y1={232} x2={X2} y2={232} stroke="rgba(255,255,255,0.35)" strokeWidth={2} />
@@ -1062,7 +1066,12 @@ export const FingerprintScene: React.FC<FingerprintSceneProps> = (p) => {
       }));
       const ROWH = 42;
       const VIS = 9;
-      const scroll = lin(frame, d, 0.5, 1) * Math.max(0, rows.length - VIS) * ROWH;
+      /* Scroll in whole rows: hold, then a quick eased step to the next row,
+       * so no row rests half-cut at the window edge. */
+      const steps = lin(frame, d, 0.5, 0.97) * Math.max(0, rows.length - VIS);
+      const whole = Math.floor(steps);
+      const part = clamp01((steps - whole - 0.75) / 0.25);
+      const scroll = (whole + part * part * (3 - 2 * part)) * ROWH;
       return (
         <Wrap gap={20}>
           <Head text="THE STEP MOST PEOPLE MISS: MINUTIAE" />
@@ -1090,7 +1099,16 @@ export const FingerprintScene: React.FC<FingerprintSceneProps> = (p) => {
                   <span style={{ width: 160 }}>Y</span>
                   <span style={{ width: 200 }}>ANGLE</span>
                 </div>
-                <div style={{ height: ROWH * VIS, overflow: "hidden", position: "relative" }}>
+                <div
+                  style={{
+                    height: ROWH * VIS,
+                    overflow: "hidden",
+                    position: "relative",
+                    maskImage: "linear-gradient(to bottom, transparent 0, black 10px, black calc(100% - 10px), transparent 100%)",
+                    WebkitMaskImage:
+                      "linear-gradient(to bottom, transparent 0, black 10px, black calc(100% - 10px), transparent 100%)",
+                  }}
+                >
                   <div style={{ transform: `translateY(${-scroll}px)` }}>
                     {rows.map((r, i) => (
                       <div
@@ -1465,7 +1483,9 @@ export const FingerprintScene: React.FC<FingerprintSceneProps> = (p) => {
             <div style={{ display: "flex", flexDirection: "column", gap: 20 }}>
               <StatBox label="ONE FINGER ENROLLED" value="< 1 in 50,000" note="VENDOR DOCS · APPLE" color={C.cyan} at={0.08 * d} width={720} valueSize={64} />
               <StatBox label="FIVE FINGERS ENROLLED" value="up to 1 in 10,000" note="VENDOR DOCS · APPLE" color={C.amber} at={0.4 * d} width={720} valueSize={64} />
-              <Label text="5 IN 50,000 = 1 IN 10,000 · OUR ARITHMETIC" color={C.dim} />
+              <div style={{ opacity: prog(frame, 0.4 * d, 16) }}>
+                <Label text="5 IN 50,000 = 1 IN 10,000 · OUR ARITHMETIC" color={C.dim} />
+              </div>
             </div>
           </div>
           <Note at={0.2 * d}>
