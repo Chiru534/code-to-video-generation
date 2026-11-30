@@ -681,7 +681,7 @@ export const UnpluggedScene: React.FC<UnpluggedSceneProps> = (p) => {
             </text>
             <path d={path(fast, upto)} stroke={C.cyan} strokeWidth={5} fill="none" />
             <path d={path(slow, upto)} stroke={C.amber} strokeWidth={5} fill="none" />
-            <text x={x1} y={yTop - 12} textAnchor="end" fill={C.cyan} fontFamily={F.mono} fontSize={26}>
+            <text x={x1} y={yTop - 16} textAnchor="end" fill={C.cyan} fontFamily={F.mono} fontSize={26}>
               EPP 76.5 · CLIMBS EAGERLY
             </text>
             <text x={x1} y={yBot - 60} textAnchor="end" fill={C.amber} fontFamily={F.mono} fontSize={26}>
@@ -862,7 +862,16 @@ export const UnpluggedScene: React.FC<UnpluggedSceneProps> = (p) => {
                   {c}
                 </div>
                 {i < chain.length - 1 ? (
-                  <div style={{ fontFamily: F.mono, fontSize: 34, color: C.faint }}>→</div>
+                  <div
+                    style={{
+                      fontFamily: F.mono,
+                      fontSize: 34,
+                      color: C.faint,
+                      opacity: prog(frame, 0.18 * d + (i + 1) * 6, 14),
+                    }}
+                  >
+                    →
+                  </div>
                 ) : null}
               </React.Fragment>
             ))}
@@ -1186,19 +1195,27 @@ export const UnpluggedScene: React.FC<UnpluggedSceneProps> = (p) => {
       const H = 460;
       const x0 = 60;
       const x1 = W - 20;
-      const rsoc = 1 - lin(frame, d, 0.05, 0.6) * 0.85;
-      const yNom = 110 + (1 - rsoc) * 120;
+      const rsoc = 1 - lin(frame, d, 0.05, 0.42) * 0.85;
+      const sag = 1 - rsoc;
+      /* As charge falls the rail sits lower and the same spike pulls it
+       * down harder. Dashed: that spike with the peak limit unchanged; it
+       * crosses the brownout line late in the scene. Solid: with PL4
+       * lowered, the spike is smaller and the dip stays above the line.
+       * Deepest dashed tip: 186.5 + 207.5 = 394; the label's top is ~416. */
+      const yNom = 110 + sag * 90;
       const yCrit = 380;
+      const rawDepth = 80 + sag * 150;
+      const limDepth = Math.min(rawDepth, yCrit - 26 - yNom);
       const scroll = frame * 4;
-      const N = 120;
-      const path = Array.from({ length: N + 1 }, (_, i) => {
-        const x = x0 + (i / N) * (x1 - x0);
-        const ph = (x + scroll) % 260;
-        const spike = ph > 120 && ph < 150 ? Math.sin(((ph - 120) / 30) * Math.PI) : 0;
-        const depth = 70 + (1 - rsoc) * 140;
-        const y = yNom + spike * depth;
-        return `${i === 0 ? "M" : "L"} ${x.toFixed(1)} ${y.toFixed(1)}`;
-      }).join(" ");
+      const N = 160;
+      const wave = (depth: number) =>
+        Array.from({ length: N + 1 }, (_, i) => {
+          const x = x0 + (i / N) * (x1 - x0);
+          const ph = (x + scroll) % 260;
+          const spike = ph > 120 && ph < 150 ? Math.sin(((ph - 120) / 30) * Math.PI) : 0;
+          const y = yNom + spike * depth;
+          return `${i === 0 ? "M" : "L"} ${x.toFixed(1)} ${y.toFixed(1)}`;
+        }).join(" ");
       const pl4 = 0.4 + rsoc * 0.55;
       return (
         <Wrap gap={22}>
@@ -1206,13 +1223,20 @@ export const UnpluggedScene: React.FC<UnpluggedSceneProps> = (p) => {
           <Row gap={40}>
             <svg viewBox={`0 0 ${W} ${H}`} width={W} height={H}>
               <line x1={x0} y1={yCrit} x2={x1} y2={yCrit} stroke={C.red} strokeWidth={3} strokeDasharray="12 10" />
-              <text x={x1} y={yCrit + 40} textAnchor="end" fill={C.red} fontFamily={F.mono} fontSize={26}>
+              <text x={x1} y={yCrit + 56} textAnchor="end" fill={C.red} fontFamily={F.mono} fontSize={26}>
                 BROWNOUT RISK
               </text>
-              <text x={x0} y={44} fill={C.dim} fontFamily={F.mono} fontSize={26}>
+              <text x={x0} y={40} fill={C.dim} fontFamily={F.mono} fontSize={26}>
                 SYSTEM RAIL VOLTAGE · DIPS AT EACH POWER SPIKE
               </text>
-              <path d={path} stroke={C.cyan} strokeWidth={5} fill="none" />
+              <text x={x0} y={82} fill={C.cyan} fontFamily={F.mono} fontSize={26}>
+                ── WITH PL4 LOWERED
+              </text>
+              <text x={x0 + 420} y={82} fill={C.dim} fontFamily={F.mono} fontSize={26}>
+                - - LIMIT LEFT HIGH
+              </text>
+              <path d={wave(rawDepth)} stroke={C.dim} strokeWidth={3} strokeDasharray="8 8" fill="none" />
+              <path d={wave(limDepth)} stroke={C.cyan} strokeWidth={5} fill="none" />
             </svg>
             <div style={{ display: "flex", flexDirection: "column", gap: 26, width: 420 }}>
               <div>
