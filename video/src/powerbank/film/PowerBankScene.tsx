@@ -476,6 +476,12 @@ export const PowerBankScene: React.FC<PowerBankSceneProps> = (p) => {
       const s = (frame / 200) % 1;
       const dx = x0 + s * (x1 - x0);
       const dy = yV(vOf(s));
+      /* The reading rides above-right of the dot on the gentle slope. On the
+       * steep end it moves below-left, the one region the curve never enters,
+       * so it can neither be clamped under the halo nor hit the nominal label. */
+      const steep = s > 0.86;
+      const lx = steep ? dx - 26 : dx + 20;
+      const ly = steep ? dy + 40 : dy - 26;
       return (
         <Wrap gap={24}>
           <Head text="INSIDE THE BANK: LITHIUM-ION CELLS" />
@@ -513,7 +519,7 @@ export const PowerBankScene: React.FC<PowerBankSceneProps> = (p) => {
               />
               <circle cx={dx} cy={dy} r={22} fill={C.cyan} opacity={0.15} />
               <circle cx={dx} cy={dy} r={10} fill={C.cyan} />
-              <text x={Math.min(dx + 20, x1 - 120)} y={dy - 26} fill={C.text} fontFamily={F.mono} fontSize={28} fontWeight={700}>
+              <text x={lx} y={ly} textAnchor={steep ? "end" : "start"} fill={C.text} fontFamily={F.mono} fontSize={28} fontWeight={700}>
                 {vOf(s).toFixed(2)} V
               </text>
             </svg>
@@ -631,6 +637,10 @@ export const PowerBankScene: React.FC<PowerBankSceneProps> = (p) => {
       const t = 0.5 - 0.5 * Math.cos((frame / 150) * Math.PI * 2);
       const v = 3.7 + (5 - 3.7) * t;
       const ah = BANK_WH / v;
+      /* The readout snaps volts to 0.1 and derives amp-hours from the snapped
+       * value, shown to 2 decimals, so every pair multiplies to 37.0 Wh. */
+      const vShow = Math.round(v * 10) / 10;
+      const ahShow = BANK_WH / vShow;
       return (
         <Wrap gap={24}>
           <Head text="COUNT IN WATT-HOURS: VOLTS × AMP-HOURS" />
@@ -665,7 +675,7 @@ export const PowerBankScene: React.FC<PowerBankSceneProps> = (p) => {
                 AMP-HOURS
               </text>
               <text x={ox + v * sx + 18} y={oy - ah * sy + 30} fill={C.amber} fontFamily={F.mono} fontSize={28} fontWeight={700}>
-                {v.toFixed(1)} V × {ah.toFixed(1)} Ah
+                {vShow.toFixed(1)} V × {ahShow.toFixed(2)} Ah
               </text>
             </svg>
             <div style={{ display: "flex", flexDirection: "column", gap: 20, width: 800 }}>
