@@ -1466,7 +1466,7 @@ export const CadScene: React.FC<CadSceneProps> = (props) => {
                 BILL GATES · HARVARD EVENT · SEPT 2013
               </div>
               <div style={{ fontFamily: F.sans, fontSize: 34, color: C.text, marginTop: 30, lineHeight: 1.35, opacity: q2 }}>
-                His account: they could have had a single button, but IBM's keyboard designer would not give them one.
+                His account: IBM's keyboard designer would not give them a single button.
               </div>
             </Panel>
             <Panel w={600} q={q} pad="30px 34px">
