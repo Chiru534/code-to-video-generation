@@ -1,5 +1,5 @@
 import React from "react";
-import { AbsoluteFill, spring, useCurrentFrame, useVideoConfig } from "remotion";
+import { AbsoluteFill, interpolateColors, spring, useCurrentFrame, useVideoConfig } from "remotion";
 import { C, F } from "../../theme";
 import { FILM, Ground } from "../../kit/film";
 import { lin, ph, prog, rnd } from "../../kit/core";
@@ -496,7 +496,7 @@ export const OvernightScene: React.FC<OvernightSceneProps> = (p) => {
             </div>
             <div style={{ display: "flex", flexDirection: "column", gap: 30, width: 1240 }}>
               <Kick text="WHY YOUR BATTERY DRAINS OVERNIGHT" />
-              <Head lines={p.lines ?? []} size={70} width={1240} />
+              <Head lines={p.lines ?? []} size={62} width={1240} />
               <WakeStrip width={1240} height={210} id="hook" />
               <div style={{ fontFamily: F.mono, fontSize: 26, color: C.dim, letterSpacing: "0.06em" }}>
                 THE RADIO WITH THE SCREEN OFF · DIAGRAM · EVENT TIMES ILLUSTRATIVE
@@ -1150,7 +1150,11 @@ export const OvernightScene: React.FC<OvernightSceneProps> = (p) => {
       };
       const TH = 0.45;
       const cur = level(frame);
-      const below = cur < TH;
+      /* The state changes ONCE: at the frame where the smooth trend (not the
+       * wiggling curve) crosses the threshold, with a 9-frame cross-fade. */
+      const switchT = 0.05 + 0.3 * ((0.82 - TH) / 0.55);
+      const m = Math.min(1, Math.max(0, (frame - switchT * d) / 9));
+      const below = m > 0;
       const CX0 = 980;
       const CX1 = 1560;
       const CY0 = 80;
@@ -1177,14 +1181,15 @@ export const OvernightScene: React.FC<OvernightSceneProps> = (p) => {
             <T x={130} y={250} anchor="middle" color={C.cyan}>
               SERVING CELL
             </T>
-            <line x1={170} y1={110} x2={phone.x - 40} y2={phone.y} stroke={C.cyan} strokeWidth={4} opacity={0.3 + cur * 0.7} strokeDasharray={below ? "8 10" : "0"} />
+            <line x1={170} y1={110} x2={phone.x - 40} y2={phone.y} stroke={C.cyan} strokeWidth={4} opacity={(1 - m) * (0.3 + cur * 0.7)} />
+            <line x1={170} y1={110} x2={phone.x - 40} y2={phone.y} stroke={C.cyan} strokeWidth={4} opacity={m * (0.3 + cur * 0.7)} strokeDasharray="8 10" />
             {nbrs.map((n, i) => {
               const q = (scan + i / 3) % 1;
               return (
                 <g key={i}>
-                  <Tower x={n.x} y={n.y - 20} s={0.6} opacity={below ? 1 : 0.35} />
+                  <Tower x={n.x} y={n.y - 20} s={0.6} opacity={0.35 + 0.65 * m} />
                   {below ? (
-                    <g>
+                    <g opacity={m}>
                       <line x1={phone.x} y1={phone.y} x2={n.x} y2={n.y - 40} stroke={C.violet} strokeWidth={2} strokeDasharray="6 8" opacity={0.7} />
                       <circle cx={phone.x + (n.x - phone.x) * q} cy={phone.y + (n.y - 40 - phone.y) * q} r={8} fill={C.violet} />
                     </g>
@@ -1195,19 +1200,22 @@ export const OvernightScene: React.FC<OvernightSceneProps> = (p) => {
             {below
               ? [0, 1].map((i) => {
                   const q = (scan + i / 2) % 1;
-                  return <circle key={i} cx={phone.x} cy={phone.y} r={50 + q * 70} fill="none" stroke={C.violet} strokeWidth={3} opacity={0.6 * (1 - q)} />;
+                  return <circle key={i} cx={phone.x} cy={phone.y} r={50 + q * 70} fill="none" stroke={C.violet} strokeWidth={3} opacity={0.6 * (1 - q) * m} />;
                 })
               : null}
-            <rect x={phone.x - 32} y={phone.y - 56} width={64} height={112} rx={12} fill="#0B0D14" stroke={below ? C.violet : C.panelEdge} strokeWidth={4} />
-            <T x={phone.x} y={phone.y + 152} anchor="middle" color={C.text}>
-              {below ? "MEASURING NEIGHBOURS" : "RESTING"}
+            <rect x={phone.x - 32} y={phone.y - 56} width={64} height={112} rx={12} fill="#0B0D14" stroke={interpolateColors(m, [0, 1], [C.panelEdge, C.violet])} strokeWidth={4} />
+            <T x={phone.x} y={phone.y + 152} anchor="middle" color={C.text} opacity={1 - m}>
+              RESTING
+            </T>
+            <T x={phone.x} y={phone.y + 152} anchor="middle" color={C.text} opacity={m}>
+              MEASURING NEIGHBOURS
             </T>
             {/* serving level chart */}
             <rect x={CX0} y={CY0} width={CX1 - CX0} height={CY1 - CY0} fill="rgba(255,255,255,0.03)" stroke={C.panelEdge} />
             <rect x={CX0} y={ly(TH)} width={CX1 - CX0} height={CY1 - ly(TH)} fill="rgba(251,113,133,0.10)" />
             <line x1={CX0} y1={ly(TH)} x2={CX1} y2={ly(TH)} stroke={C.red} strokeWidth={3} strokeDasharray="12 8" />
             <polyline points={pts} fill="none" stroke={C.cyan} strokeWidth={4} />
-            <circle cx={CX1} cy={ly(cur)} r={9} fill={below ? C.red : C.cyan} />
+            <circle cx={CX1} cy={ly(cur)} r={9} fill={interpolateColors(m, [0, 1], [C.cyan, C.red])} />
             <T x={CX0} y={CY0 - 22} color={C.dim}>
               SERVING CELL LEVEL
             </T>
@@ -1220,11 +1228,11 @@ export const OvernightScene: React.FC<OvernightSceneProps> = (p) => {
             </T>
           </svg>
           <div style={{ display: "flex", gap: 30 }}>
-            <Panel width={760} color={below ? C.panelEdge : C.cyan}>
+            <Panel width={760} color={interpolateColors(m, [0, 1], [C.cyan, C.panelEdge])}>
               <div style={{ fontFamily: F.mono, fontSize: 26, color: C.cyan, letterSpacing: "0.1em" }}>ABOVE THE THRESHOLD</div>
               <div style={{ fontFamily: F.sans, fontSize: 36, fontWeight: 700, color: C.text, marginTop: 8 }}>May skip measuring neighbours</div>
             </Panel>
-            <Panel width={760} color={below ? C.red : C.panelEdge}>
+            <Panel width={760} color={interpolateColors(m, [0, 1], [C.panelEdge, C.red])}>
               <div style={{ fontFamily: F.mono, fontSize: 26, color: C.red, letterSpacing: "0.1em" }}>BELOW THE THRESHOLD</div>
               <div style={{ fontFamily: F.sans, fontSize: 36, fontWeight: 700, color: C.text, marginTop: 8 }}>Must measure them</div>
             </Panel>
@@ -1444,7 +1452,7 @@ export const OvernightScene: React.FC<OvernightSceneProps> = (p) => {
 
     /* s15 — what actually helps */
     case "fix": {
-      const toggle = ph(frame, d, 0.3, 0.38);
+      const toggle = ph(frame, d, 0.42, 0.5);
       const row = (
         title: string,
         detail: string,
@@ -1452,7 +1460,7 @@ export const OvernightScene: React.FC<OvernightSceneProps> = (p) => {
         at: number,
         widget: React.ReactNode,
       ) => {
-        const q = prog(frame, at, 16);
+        const q = 0.3 + 0.7 * prog(frame, at, 16);
         return (
           <div
             style={{
@@ -1460,18 +1468,17 @@ export const OvernightScene: React.FC<OvernightSceneProps> = (p) => {
               display: "flex",
               alignItems: "center",
               gap: 28,
-              padding: "16px 28px",
+              padding: "26px 32px",
               borderRadius: 18,
               background: C.panel,
-              border: `1px solid ${C.panelEdge}`,
+              border: `1px solid ${q > 0.95 ? color : C.panelEdge}`,
               boxSizing: "border-box",
               opacity: q,
-              transform: `translateY(${(1 - q) * 14}px)`,
             }}
           >
-            <div style={{ width: 10, height: 76, borderRadius: 5, background: color, flex: "0 0 auto" }} />
+            <div style={{ width: 10, height: 84, borderRadius: 5, background: color, flex: "0 0 auto" }} />
             <div style={{ flex: 1 }}>
-              <div style={{ fontFamily: F.sans, fontSize: 38, fontWeight: 700, color: C.text }}>{title}</div>
+              <div style={{ fontFamily: F.sans, fontSize: 42, fontWeight: 700, color: C.text }}>{title}</div>
               <div style={{ fontFamily: F.mono, fontSize: 26, color: C.dim, marginTop: 6, letterSpacing: "0.04em" }}>{detail}</div>
             </div>
             <svg viewBox="0 0 220 90" width={220} height={90}>
@@ -1482,13 +1489,13 @@ export const OvernightScene: React.FC<OvernightSceneProps> = (p) => {
       };
       const bars = [0.35, 0.5, 0.95, 0.3, 0.42];
       return (
-        <Wrap gap={18}>
+        <Wrap gap={24}>
           <Kick text="WHAT HELPS IS FEWER WAKE-UPS" color={C.green} />
           {row(
             "Find the app that ran in the background",
             "SETTINGS → BATTERY → USAGE BY APP",
             C.cyan,
-            0,
+            0.08 * d,
             bars.map((b, i) => {
               const h = (i === 2 ? b * (0.85 + 0.15 * Math.sin(sec * 4)) : b) * 80;
               return <rect key={i} x={20 + i * 40} y={86 - h} width={28} height={h} rx={4} fill={i === 2 ? C.red : C.faint} />;
@@ -1498,7 +1505,7 @@ export const OvernightScene: React.FC<OvernightSceneProps> = (p) => {
             "Restrict it, or turn off its background refresh",
             "ANDROID: RESTRICTED BATTERY USE · iPHONE: BACKGROUND APP REFRESH",
             C.violet,
-            0.08 * d,
+            0.36 * d,
             <g>
               <rect x={60} y={20} width={110} height={52} rx={26} fill={toggle > 0.5 ? "rgba(255,255,255,0.12)" : C.green} />
               <circle cx={146 - toggle * 62} cy={46} r={21} fill={C.text} />
@@ -1509,7 +1516,7 @@ export const OvernightScene: React.FC<OvernightSceneProps> = (p) => {
             "Wi-Fi at home",
             "LONE PACKET: 0.04 J ON WI-FI vs 12.76 J ON 4G · STUDY FIGURE",
             C.green,
-            0.16 * d,
+            0.6 * d,
             <g>
               {[0, 1, 2].map((i) => {
                 const on = (Math.floor(sec * 3) % 4) > i;
@@ -1524,7 +1531,7 @@ export const OvernightScene: React.FC<OvernightSceneProps> = (p) => {
             "Dead zone all night? Airplane mode",
             "STOPS THE TOWER HUNTING · NO CALLS WHILE IT IS ON",
             C.amber,
-            0.24 * d,
+            0.8 * d,
             <g transform={`translate(${30 + ((sec * 50) % 140)} 45)`}>
               <path d="M -30 0 L 30 0 M 0 0 L -14 -26 M 0 0 L -14 26 M -26 0 L -34 -12 M -26 0 L -34 12" stroke={C.amber} strokeWidth={7} strokeLinecap="round" />
             </g>,
