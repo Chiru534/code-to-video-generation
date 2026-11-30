@@ -427,7 +427,7 @@ export const LaptopBatteryScene: React.FC<LaptopBatterySceneProps> = (p) => {
 
     /* s02 — the spec that makes the belief reasonable. */
     case "spec": {
-      const H = 650;
+      const H = 690;
       const cx0 = 720;
       const cx1 = 1560;
       const yOf = (cap: number) => 70 + ((100 - cap) / 30) * 330;
@@ -435,9 +435,9 @@ export const LaptopBatteryScene: React.FC<LaptopBatterySceneProps> = (p) => {
       const cyc = Math.round(t * 1000);
       const dotX = cx0 + t * (cx1 - cx0);
       const dotY = yOf(100 - 20 * t);
-      const day1 = lin(frame, d, 0.5, 0.66);
-      const day2 = lin(frame, d, 0.68, 0.84);
-      const done = prog(frame, 0.85 * d, 14);
+      const day1 = lin(frame, d, 0.3, 0.5);
+      const day2 = lin(frame, d, 0.52, 0.72);
+      const done = ph(frame, d, 0.72, 0.78);
       return (
         <Wrap>
           <Kick text="THE BELIEF HAS A REAL BASIS" />
@@ -501,27 +501,27 @@ export const LaptopBatteryScene: React.FC<LaptopBatterySceneProps> = (p) => {
             </Tx>
 
             {/* what one cycle is */}
-            <Tx x={20} y={600} s={34} w={700} sans c={C.text}>
+            <Tx x={20} y={640} s={34} w={700} sans c={C.text}>
               One cycle
             </Tx>
-            <Tx x={210} y={598} s={34} c={C.dim}>
+            <Tx x={210} y={638} s={34} c={C.dim}>
               =
             </Tx>
-            <Batt x={260} y={565} w={330} h={56} level={0.5 * day1} color={C.amber} />
-            <Tx x={425} y={548} a="middle" c={C.dim}>
+            <Batt x={260} y={605} w={330} h={56} level={0.5 * day1} color={C.amber} />
+            <Tx x={425} y={588} a="middle" c={C.dim}>
               DAY 1 · USE 50%
             </Tx>
-            <Tx x={636} y={602} s={40} a="middle" c={C.dim}>
+            <Tx x={636} y={642} s={40} a="middle" c={C.dim}>
               +
             </Tx>
-            <Batt x={680} y={565} w={330} h={56} level={0.5 * day2} color={C.amber} />
-            <Tx x={845} y={548} a="middle" c={C.dim}>
+            <Batt x={680} y={605} w={330} h={56} level={0.5 * day2} color={C.amber} />
+            <Tx x={845} y={588} a="middle" c={C.dim}>
               DAY 2 · USE 50%
             </Tx>
-            <Tx x={1070} y={602} s={40} a="middle" c={C.dim}>
+            <Tx x={1070} y={642} s={40} a="middle" c={C.dim}>
               =
             </Tx>
-            <Tx x={1110} y={604} s={38} w={700} sans c={C.green} o={0.3 + 0.7 * done}>
+            <Tx x={1110} y={644} s={38} w={700} sans c={C.green} o={0.3 + 0.7 * done}>
               1 full cycle
             </Tx>
           </svg>
@@ -543,7 +543,8 @@ export const LaptopBatteryScene: React.FC<LaptopBatterySceneProps> = (p) => {
               CYCLE AGING
             </Tx>
             <Dial cx={420} cy={270} r={190} angle={slow} color={C.violet} trail={slow} />
-            <Tx x={420} y={380} s={40} a="middle" w={700} c={C.text}>
+            <rect x={350} y={340} width={140} height={56} rx={14} fill={C.panel} stroke={C.violet} strokeWidth={2} />
+            <Tx x={420} y={380} s={36} a="middle" w={700} c={C.text}>
               ≈ 0
             </Tx>
             <Tx x={420} y={520} s={40} a="middle" w={800} sans c={C.text}>
@@ -560,7 +561,8 @@ export const LaptopBatteryScene: React.FC<LaptopBatterySceneProps> = (p) => {
               CALENDAR AGING
             </Tx>
             <Dial cx={1180} cy={270} r={190} angle={fast} color={C.red} trail={70} />
-            <Tx x={1180} y={380} s={34} a="middle" w={700} c={C.text}>
+            <rect x={1075} y={340} width={210} height={56} rx={14} fill={C.panel} stroke={C.red} strokeWidth={2} />
+            <Tx x={1180} y={380} s={32} a="middle" w={700} c={C.text}>
               {`DAY ${dayN}`}
             </Tx>
             <Tx x={1180} y={520} s={40} a="middle" w={800} sans c={C.text}>
@@ -583,7 +585,7 @@ export const LaptopBatteryScene: React.FC<LaptopBatterySceneProps> = (p) => {
       const H = 600;
       const N = 16;
       const period = Math.max(60, d * 0.5);
-      const s = (frame / period) % 1;
+      const s = (frame / period + 0.3) % 1;
       const charging = s < 0.5;
       const c = charging ? s / 0.5 : 1 - (s - 0.5) / 0.5;
       const inAnode = Array.from({ length: N }, (_, i) => Math.max(0, Math.min(1, c * 1.5 - (i / N) * 0.5)));
@@ -802,10 +804,10 @@ export const LaptopBatteryScene: React.FC<LaptopBatterySceneProps> = (p) => {
             <Tx x={1110} y={400} c={C.dim}>
               NAMED THE SEI MODEL
             </Tx>
-            <Tx x={1110} y={470} c={C.faint}>
+            <Tx x={1110} y={470} c={C.dim}>
               J. ELECTROCHEM. SOC.
             </Tx>
-            <Tx x={1110} y={508} c={C.faint}>
+            <Tx x={1110} y={508} c={C.dim}>
               VOL. 126, P. 2047
             </Tx>
           </svg>
@@ -938,14 +940,21 @@ export const LaptopBatteryScene: React.FC<LaptopBatterySceneProps> = (p) => {
               { label: "COOLER", c: C.cyan, y: 70, t: cool },
               { label: "HOTTER", c: C.red, y: 330, t: hot },
             ].map((r, i) => {
-              const base = r.y + 170;
+              const base = r.y + 140;
               return (
                 <g key={r.label}>
                   <Tx x={820} y={r.y + 30} c={r.c} w={700}>
                     {r.label}
                   </Tx>
                   <Crust x0={820} x1={1540} base={base} thick={r.t} seed={7 + i} />
-                  <rect x={820} y={base} width={720} height={40} fill="rgba(34,211,238,0.06)" />
+                  <rect x={820} y={base} width={720} height={70} fill="rgba(34,211,238,0.06)" />
+                  <line x1={820} y1={base + 35} x2={1540} y2={base + 35} stroke={C.cyan} strokeWidth={3} opacity={0.45} />
+                  <Tx x={1530} y={base + 60} a="end" c={C.cyan} o={0.8}>
+                    GRAPHITE
+                  </Tx>
+                  <Tx x={1540} y={r.y + 30} a="end" c={CRUST}>
+                    {`CRUST ${i === 0 ? "GROWS SLOWLY" : "GROWS FASTER"}`}
+                  </Tx>
                   <line x1={820} y1={base} x2={1540} y2={base} stroke={C.cyan} strokeWidth={4} />
                   {Array.from({ length: i === 0 ? 2 : 6 }, (_, k) => {
                     const L = 40 + k * 7;
@@ -976,7 +985,7 @@ export const LaptopBatteryScene: React.FC<LaptopBatterySceneProps> = (p) => {
       const tf = [0.4, 0.7, 1.0];
       const socOf = (k: number) => (k * 100) / 15;
       const sch = (soc: number) => (soc >= 60 ? 1 : 0.3 + 0.1 * (soc / 60));
-      const draw = lin(frame, d, 0.4, 0.8);
+      const draw = lin(frame, d, 0.3, 0.65);
       const chips = [
         "3 CELL TYPES: NCA · NMC · LFP",
         "16 CHARGE LEVELS",
@@ -1052,7 +1061,7 @@ export const LaptopBatteryScene: React.FC<LaptopBatterySceneProps> = (p) => {
 
             {/* schematic of the reported step */}
             <line x1={x0} y1={fy1} x2={x1} y2={fy1} stroke="rgba(255,255,255,0.2)" strokeWidth={2} />
-            <line x1={x0 + 0.6 * (x1 - x0)} y1={370} x2={x0 + 0.6 * (x1 - x0)} y2={fy1} stroke={C.amber} strokeWidth={2} strokeDasharray="6 8" opacity={0.7} />
+            <line x1={x0 + 0.6 * (x1 - x0)} y1={518} x2={x0 + 0.6 * (x1 - x0)} y2={fy1} stroke={C.amber} strokeWidth={2} strokeDasharray="6 8" opacity={0.7} />
             {pts.length > 1 ? <path d={`M ${pts.join(" L ")}`} fill="none" stroke={C.red} strokeWidth={5} /> : null}
             <Tx x={x0 - 30} y={fy0 + 10} a="end" c={C.dim}>
               MORE LOSS
@@ -1086,7 +1095,7 @@ export const LaptopBatteryScene: React.FC<LaptopBatterySceneProps> = (p) => {
         { t: "40°C", a: 85, b: 65, cx: 1350 },
       ];
       const hiPos = interpolate(frame, [0, 0.62 * d, 0.74 * d, d], [900, 900, 1350, 1350], { ...CLAMP });
-      const sweep = lin(frame, d, 0, 1);
+      const shine = (frame % 90) / 90;
       return (
         <Wrap>
           <Kick text="CAPACITY LEFT AFTER ONE YEAR IN STORAGE" />
@@ -1095,16 +1104,16 @@ export const LaptopBatteryScene: React.FC<LaptopBatterySceneProps> = (p) => {
             <Tx x={164} y={41} c={C.text}>
               KEPT AT 40% CHARGE
             </Tx>
-            <rect x={600} y={16} width={30} height={30} rx={6} fill={C.red} />
-            <Tx x={644} y={41} c={C.text}>
+            <rect x={470} y={16} width={30} height={30} rx={6} fill={C.red} />
+            <Tx x={514} y={41} c={C.text}>
               KEPT FULL
             </Tx>
 
             <rect
               x={hiPos - 190}
-              y={70}
+              y={54}
               width={380}
-              height={baseY - 70 + 70}
+              height={baseY - 54 + 74}
               rx={18}
               fill="rgba(251,191,36,0.05)"
               stroke={C.amber}
@@ -1132,6 +1141,7 @@ export const LaptopBatteryScene: React.FC<LaptopBatterySceneProps> = (p) => {
                     return (
                       <g key={b.x}>
                         <rect x={b.x} y={baseY - hOf(v)} width={140} height={hOf(v)} rx={8} fill={b.c} opacity={0.82} />
+                        <rect x={b.x} y={baseY - hOf(v) * shine} width={140} height={6} fill="#ffffff" opacity={0.12 * Math.sin(shine * Math.PI)} />
                         <Tx x={b.x + 70} y={baseY - hOf(v) - 14} s={40} w={700} a="middle" c={C.text}>
                           {`${Math.round(v)}%`}
                         </Tx>
@@ -1144,7 +1154,6 @@ export const LaptopBatteryScene: React.FC<LaptopBatterySceneProps> = (p) => {
                 </g>
               );
             })}
-            <line x1={230 + sweep * 1330} y1={top - 10} x2={230 + sweep * 1330} y2={baseY} stroke={C.cyan} strokeWidth={2} opacity={0.18} />
           </svg>
           <Note at={0.1} color={C.amber}>
             ESTIMATE · BATTERY UNIVERSITY BU-808 · SECONDARY SOURCE · NOT ALL LI-ION CELLS BEHAVE THE SAME
@@ -1278,7 +1287,7 @@ export const LaptopBatteryScene: React.FC<LaptopBatterySceneProps> = (p) => {
               if (r.hover.length === 2) {
                 level = (r.hover[0] + (r.hover[1] - r.hover[0]) * osc) / 100;
               } else {
-                level = 0.9;
+                level = 0.8;
               }
               if (r.v === "ASUS") {
                 const sw = ph(frame, d, 0.62, 0.72);
@@ -1308,23 +1317,30 @@ export const LaptopBatteryScene: React.FC<LaptopBatterySceneProps> = (p) => {
                     height={44}
                     rx={8}
                     fill={C.green}
-                    opacity={r.v === "Dell" ? 0.45 : 0.85}
+                    opacity={0.85}
                   />
                   {r.v === "Dell" ? (
                     <g>
-                      <rect x={innerX + innerW * 0.8} y={y + 48} width={innerW * 0.2} height={44} fill="url(#dellfade)" />
+                      <rect x={innerX + innerW * 0.8 * q} y={y + 48} width={innerW * (0.12 + 0.04 * osc)} height={44} fill="url(#dellfade)" />
                       <line x1={innerX + innerW} y1={y + 32} x2={innerX + innerW} y2={y + 108} stroke={C.red} strokeWidth={4} />
                       <Tx x={innerX + innerW - 8} y={y + 30} a="end" c={C.red}>
                         100% ✕
                       </Tx>
                     </g>
                   ) : null}
+                  {r.v === "Lenovo" ? (
+                    <Tx x={innerX + innerW * 0.775} y={y + 28} a="middle" c={C.text}>
+                      75–80%
+                    </Tx>
+                  ) : null}
                   {r.caps.map((c) => (
                     <g key={c}>
                       <line x1={innerX + innerW * (c / 100)} y1={y + 32} x2={innerX + innerW * (c / 100)} y2={y + 108} stroke={C.text} strokeWidth={3} />
-                      <Tx x={innerX + innerW * (c / 100)} y={y + 28} a="middle" c={C.text}>
-                        {`${c}%`}
-                      </Tx>
+                      {r.v !== "Lenovo" ? (
+                        <Tx x={innerX + innerW * (c / 100)} y={y + 28} a="middle" c={C.text}>
+                          {`${c}%`}
+                        </Tx>
+                      ) : null}
                     </g>
                   ))}
                   <Tx x={1030} y={y + 62} s={30} w={700} c={C.green}>
@@ -1338,7 +1354,7 @@ export const LaptopBatteryScene: React.FC<LaptopBatterySceneProps> = (p) => {
             })}
             <defs>
               <linearGradient id="dellfade" x1="0" x2="1" y1="0" y2="0">
-                <stop offset="0" stopColor={C.green} stopOpacity={0.45} />
+                <stop offset="0" stopColor={C.green} stopOpacity={0.85} />
                 <stop offset="1" stopColor={C.green} stopOpacity={0} />
               </linearGradient>
             </defs>
@@ -1432,7 +1448,7 @@ export const LaptopBatteryScene: React.FC<LaptopBatterySceneProps> = (p) => {
             </Tx>
           </svg>
           <Note at={0.3}>
-            SOURCES: APPLE · PELED 1979 · KEIL ET AL. 2016 · BATTERY UNIVERSITY BU-808 · ASUS · LENOVO · DELL
+            SOURCES: APPLE · PELED 1979 · KEIL ET AL. 2016 · BATTERY UNIVERSITY · ASUS · LENOVO · DELL
           </Note>
         </Wrap>
       );
