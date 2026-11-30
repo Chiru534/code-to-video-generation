@@ -525,7 +525,7 @@
     "style": "film"
   },
   "fingerprint": {
-    "title": "How a Fingerprint Sensor Works",
+    "title": "Your Phone Never Saves Your Fingerprint. It Saves a Map.",
     "srcDir": "src/fingerprint/film",
     "audioDir": "public/audio/fingerprint-film",
     "composition": "FingerprintFilm",
