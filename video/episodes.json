@@ -470,7 +470,7 @@
     "style": "film"
   },
   "chatgpt-how": {
-    "title": "How ChatGPT Actually Works",
+    "title": "ChatGPT Never Writes an Answer. It Predicts One Token at a Time.",
     "srcDir": "src/chatgpt/film",
     "audioDir": "public/audio/chatgpt-film",
     "composition": "ChatgptFilm",
