@@ -589,7 +589,7 @@ export const LaptopBatteryScene: React.FC<LaptopBatterySceneProps> = (p) => {
       const charging = s < 0.5;
       const c = charging ? s / 0.5 : 1 - (s - 0.5) / 0.5;
       const inAnode = Array.from({ length: N }, (_, i) => Math.max(0, Math.min(1, c * 1.5 - (i / N) * 0.5)));
-      const count = inAnode.filter((v) => v > 0.98).length;
+      const count = inAnode.filter((v) => smooth(v) > 0.9).length;
       return (
         <Wrap>
           <Kick text="INSIDE A LITHIUM-ION CELL" />
@@ -631,7 +631,7 @@ export const LaptopBatteryScene: React.FC<LaptopBatterySceneProps> = (p) => {
               const ay = 122.5 + row * 90;
               const e = smooth(v);
               const x = hx + (ax - hx) * e;
-              const y = hy + (ay - hy) * e + Math.sin(e * Math.PI) * 40 * (row % 2 === 0 ? -1 : 1);
+              const y = hy + (ay - hy) * e + Math.sin(e * Math.PI) * 36 * (row === 2 ? 1 : -1);
               return <circle key={i} cx={x} cy={y} r={13} fill={LI} opacity={0.95} />;
             })}
 
@@ -985,7 +985,7 @@ export const LaptopBatteryScene: React.FC<LaptopBatterySceneProps> = (p) => {
       const tf = [0.4, 0.7, 1.0];
       const socOf = (k: number) => (k * 100) / 15;
       const sch = (soc: number) => (soc >= 60 ? 1 : 0.3 + 0.1 * (soc / 60));
-      const draw = lin(frame, d, 0.3, 0.65);
+      const draw = lin(frame, d, 0.12, 0.48);
       const chips = [
         "3 CELL TYPES: NCA · NMC · LFP",
         "16 CHARGE LEVELS",
@@ -1104,8 +1104,8 @@ export const LaptopBatteryScene: React.FC<LaptopBatterySceneProps> = (p) => {
             <Tx x={164} y={41} c={C.text}>
               KEPT AT 40% CHARGE
             </Tx>
-            <rect x={470} y={16} width={30} height={30} rx={6} fill={C.red} />
-            <Tx x={514} y={41} c={C.text}>
+            <rect x={580} y={16} width={30} height={30} rx={6} fill={C.red} />
+            <Tx x={624} y={41} c={C.text}>
               KEPT FULL
             </Tx>
 
