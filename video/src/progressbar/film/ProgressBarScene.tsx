@@ -411,7 +411,8 @@ export const ProgressBarScene: React.FC<ProgressBarSceneProps> = (p) => {
       const v = 0.15 + 0.75 * lin(frame, d, 0, 1);
       const speeds = ["38 MB/S", "112 MB/S", "9 MB/S", "71 MB/S", "3 MB/S", "54 MB/S"];
       const sp = speeds[Math.floor(frame / 16) % speeds.length];
-      const net = speeds[(Math.floor(frame / 21) + 3) % speeds.length];
+      const nets = ["4 MB/S", "27 MB/S", "0.6 MB/S", "12 MB/S", "41 MB/S"];
+      const net = nets[Math.floor(frame / 21) % nets.length];
       const rows: { k: string; v: string; s: string; c: string }[] = [
         { k: "FILES TO COPY", v: "2,001", s: "KNOWN", c: C.green },
         { k: "BYTES TO COPY", v: "5.0 GB", s: "KNOWN", c: C.green },
@@ -462,6 +463,11 @@ export const ProgressBarScene: React.FC<ProgressBarSceneProps> = (p) => {
               <div style={{ marginTop: 16 }}>
                 <Small size={26}>WORK UNITS, ASSUMED EQUAL</Small>
               </div>
+              <div style={{ marginTop: 26 }}>
+                <Small color={C.text} size={28}>
+                  True only if every unit takes the same time, at a speed known in advance.
+                </Small>
+              </div>
             </Card>
             <Card width={820} at={0.12 * d} color={C.cyan} pad="28px 34px">
               <Small color={C.cyan} size={26}>
@@ -504,16 +510,15 @@ export const ProgressBarScene: React.FC<ProgressBarSceneProps> = (p) => {
     /* s03 — origin: Myers, CHI '85. */
     case "myers": {
       const years = [
-        { y: 1976, t: "COUNT-DOWN CLOCK", s: "SPENCE, CITED BY MYERS", c: C.dim },
+        { y: 1976, t: "COUNT-DOWN CLOCK", s: "CITED BY MYERS", c: C.dim },
         { y: 1985, t: "MYERS, CHI '85", s: "THE PAPER", c: C.cyan },
         { y: 2007, t: "HARRISON ET AL.", s: "UIST '07", c: C.violet },
-        { y: 2010, t: "HARRISON, YEO, HUDSON", s: "CHI 2010", c: C.violet },
+        { y: 2010, t: "HARRISON ET AL.", s: "CHI 2010", c: C.violet },
       ];
       const W = 1500;
-      const x0 = 80;
-      const x1 = W - 80;
-      const xOf = (y: number) => x0 + ((y - 1974) / (2012 - 1974)) * (x1 - x0);
-      const cur = 1974 + ((frame / 3) % 38);
+      const colW = W / years.length;
+      const xOf = (i: number) => colW * i + colW / 2;
+      const cur = (frame / 40) % (years.length + 1);
       return (
         <Wrap gap={30}>
           <Kick text="ORIGIN · THE NAME MOST OFTEN ATTACHED" />
@@ -551,23 +556,29 @@ export const ProgressBarScene: React.FC<ProgressBarSceneProps> = (p) => {
             </div>
           </Card>
           <svg width={W} height={170} viewBox={`0 0 ${W} 170`} style={{ opacity: prog(frame, 0.15 * d, 16) }}>
-            <line x1={x0} y1={50} x2={x1} y2={50} stroke={C.panelEdge} strokeWidth={4} />
-            <line x1={x0} y1={50} x2={xOf(Math.min(2012, cur))} y2={50} stroke={C.cyan} strokeWidth={4} opacity={0.6} />
+            <line x1={xOf(0)} y1={50} x2={xOf(years.length - 1)} y2={50} stroke={C.panelEdge} strokeWidth={4} />
+            <line
+              x1={xOf(0)}
+              y1={50}
+              x2={xOf(Math.min(years.length - 1, cur))}
+              y2={50}
+              stroke={C.cyan}
+              strokeWidth={4}
+              opacity={0.6}
+            />
             {years.map((e, i) => {
-              const x = xOf(e.y);
-              const anchor = i === 0 ? "start" : i === years.length - 1 ? "end" : "middle";
-              const tx = i === 0 ? x - 14 : i === years.length - 1 ? x + 14 : x;
-              const lit = cur >= e.y;
+              const x = xOf(i);
+              const lit = cur >= i;
               return (
                 <g key={e.y}>
                   <circle cx={x} cy={50} r={lit ? 14 : 10} fill={lit ? e.c : C.panelEdge} />
-                  <text x={tx} y={26} textAnchor={anchor} fill={e.c} fontFamily={F.mono} fontSize={28} fontWeight={700}>
+                  <text x={x} y={26} textAnchor="middle" fill={e.c} fontFamily={F.mono} fontSize={28} fontWeight={700}>
                     {e.y}
                   </text>
-                  <text x={tx} y={104} textAnchor={anchor} fill={C.text} fontFamily={F.mono} fontSize={26}>
+                  <text x={x} y={104} textAnchor="middle" fill={C.text} fontFamily={F.mono} fontSize={26}>
                     {e.t}
                   </text>
-                  <text x={tx} y={142} textAnchor={anchor} fill={C.dim} fontFamily={F.mono} fontSize={26}>
+                  <text x={x} y={142} textAnchor="middle" fill={C.dim} fontFamily={F.mono} fontSize={26}>
                     {e.s}
                   </text>
                 </g>
@@ -618,13 +629,17 @@ export const ProgressBarScene: React.FC<ProgressBarSceneProps> = (p) => {
           </Row>
           <Card width={1474} at={0.22 * d} pad="20px 30px">
             <div style={{ display: "flex", alignItems: "center", gap: 24 }}>
-              <Small color={C.text} size={28}>
-                QUERY {k + 1}
-              </Small>
-              <PBar w={860} h={44} v={v} color={C.violet} />
-              <Small color={C.amber} size={28}>
-                WAIT {dur.toFixed(1)} S
-              </Small>
+              <div style={{ whiteSpace: "nowrap", width: 170 }}>
+                <Small color={C.text} size={28}>
+                  QUERY {k + 1}
+                </Small>
+              </div>
+              <PBar w={700} h={44} v={v} color={C.violet} />
+              <div style={{ whiteSpace: "nowrap", width: 230 }}>
+                <Small color={C.amber} size={28}>
+                  WAIT {dur.toFixed(1)} S
+                </Small>
+              </div>
               <Tag text="SCHEMATIC · 4× SPEED" color={TAG.diagram} />
             </div>
           </Card>
@@ -652,7 +667,7 @@ export const ProgressBarScene: React.FC<ProgressBarSceneProps> = (p) => {
             <Big size={70}>“…exact times can only rarely be determined.”</Big>
             <div style={{ marginTop: 20, display: "flex", gap: 18, alignItems: "center" }}>
               <Small color={C.text} size={30}>
-                Brad A. Myers, CHI '85, on why the bar is drawn, not printed
+                Brad A. Myers, CHI '85
               </Small>
               <Tag text="PAPER QUOTE" color={TAG.paper} />
             </div>
@@ -785,7 +800,7 @@ export const ProgressBarScene: React.FC<ProgressBarSceneProps> = (p) => {
 
     /* s07 — the copy job, on stated assumptions. */
     case "setup": {
-      const t = T_ALL * ((frame / (d * 0.95)) % 1);
+      const t = T_ALL * ((frame / (d * 0.95) + 0.28) % 1);
       const fDone = simFiles(t);
       const vidP = t < T_SMALL ? 0 : Math.min(1, (t - 50.02) / 40);
       const cols = 100;
@@ -830,6 +845,21 @@ export const ProgressBarScene: React.FC<ProgressBarSceneProps> = (p) => {
                 }}
               >
                 <div style={{ position: "absolute", left: 0, top: 0, bottom: 0, width: `${vidP * 100}%`, background: C.violet }} />
+                <div
+                  style={{
+                    position: "absolute",
+                    inset: 0,
+                    display: "flex",
+                    alignItems: "center",
+                    justifyContent: "center",
+                    fontFamily: F.mono,
+                    fontSize: 34,
+                    fontWeight: 700,
+                    color: C.text,
+                  }}
+                >
+                  {vidP > 0 ? `${Math.floor(vidP * 100)}%` : "QUEUED"}
+                </div>
               </div>
             </div>
           </Row>
@@ -954,7 +984,7 @@ export const ProgressBarScene: React.FC<ProgressBarSceneProps> = (p) => {
       const b = simBytes(t);
       const pct = b / MB_TOTAL;
       const fast = t >= T_SMALL;
-      const CW = 1440;
+      const CW = 1400;
       const CH = 250;
       const yMax = 260;
       const X = (s: number) => (s / T_ALL) * CW;
@@ -996,7 +1026,7 @@ export const ProgressBarScene: React.FC<ProgressBarSceneProps> = (p) => {
                 ━ ACTUAL TIME LEFT
               </Small>
             </div>
-            <svg width={CW + 60} height={CH + 50} viewBox={`-50 -10 ${CW + 60} ${CH + 50}`} style={{ marginTop: 8 }}>
+            <svg width={CW + 30} height={CH + 50} viewBox={`-80 -10 ${CW + 90} ${CH + 50}`} style={{ marginTop: 8 }}>
               <line x1={0} y1={CH} x2={CW} y2={CH} stroke={C.panelEdge} strokeWidth={2} />
               <line x1={0} y1={0} x2={0} y2={CH} stroke={C.panelEdge} strokeWidth={2} />
               <line x1={X(T_SMALL)} y1={0} x2={X(T_SMALL)} y2={CH} stroke={C.faint} strokeWidth={2} strokeDasharray="8 8" />
@@ -1173,8 +1203,8 @@ export const ProgressBarScene: React.FC<ProgressBarSceneProps> = (p) => {
             <Tag text="SCHEMATIC" color={TAG.diagram} />
           </Row>
           <Row gap={16}>
-            <Tag text="BUG REPORT · GNOME NAUTILUS #579085" color={TAG.vendor} at={0.2 * d} />
-            <Tag text="MICROSOFT UX GUIDE: SHOOT TO 99% AND STAY = “PARTICULARLY UNINFORMATIVE”" color={TAG.vendor} at={0.3 * d} />
+            <Tag text="BUG REPORT · GNOME #579085" color={TAG.vendor} at={0.2 * d} />
+            <Tag text="MICROSOFT UX GUIDE: 99% AND STAYING = “UNINFORMATIVE”" color={TAG.vendor} at={0.3 * d} />
           </Row>
         </Wrap>
       );
@@ -1324,12 +1354,12 @@ export const ProgressBarScene: React.FC<ProgressBarSceneProps> = (p) => {
     case "spinner": {
       const angle = (frame * 9) % 360;
       const v = 0.12 + 0.8 * ((frame % 240) / 240);
-      const freezeAt = 0.5;
+      const freezeAt = 0.4;
       const W = 1420;
       const H = 110;
       const N = 90;
       const pts = Array.from({ length: N }, (_, i) => {
-        const tt = (frame / d) - (N - 1 - i) / (N * 4);
+        const tt = frame / d - (N - 1 - i) / (N * 2.5);
         const alive = tt < freezeAt;
         const y = alive ? 0.5 + 0.38 * Math.sin(i * 0.9 + frame / 4) * wobble(9, i + frame / 5) : 0.5;
         return `${((i / (N - 1)) * W).toFixed(1)},${(H - y * H).toFixed(1)}`;
@@ -1397,7 +1427,7 @@ export const ProgressBarScene: React.FC<ProgressBarSceneProps> = (p) => {
         { n: "1", t: "A forecast, not a fuel gauge" },
         { n: "2", t: "Early estimates are the least reliable" },
         { n: "3", t: "Time left jumped? The speed changed" },
-        { n: "4", t: "Stuck at 99%? Uncounted work finishing" },
+        { n: "4", t: "Stuck at 99%? Uncounted work" },
       ];
       const viz = (i: number) => {
         if (i === 0) {
