@@ -1259,7 +1259,23 @@ export const CadScene: React.FC<CadSceneProps> = (props) => {
             </T>
             <circle cx={pos[0]} cy={pos[1]} r={22} fill={col} opacity={0.2} />
             <circle cx={pos[0]} cy={pos[1]} r={11} fill={col} />
-            <T x={pos[0] + 24} y={pos[1] - 18} size={26} weight={700} color={col}>
+            {/* The travelling label must never cross a fixed label. The chord's
+                label fades before it reaches HOOK / WINLOGON; the ordinary key's
+                label sits on the left of its column and fades before it enters
+                the fake window. */}
+            <T
+              x={isChord ? pos[0] + 24 : pos[0] - 24}
+              y={pos[1] - 18}
+              size={26}
+              weight={700}
+              color={col}
+              anchor={isChord ? "start" : "end"}
+              opacity={
+                isChord
+                  ? Math.max(0, Math.min(1, (840 - pos[0]) / 80))
+                  : Math.max(0, Math.min(1, (pos[1] - 140) / 60))
+              }
+            >
               {isChord ? "CTRL+ALT+DEL" : "ANY OTHER KEY"}
             </T>
           </svg>
