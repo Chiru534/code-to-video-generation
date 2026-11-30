@@ -1427,7 +1427,7 @@ export const ChatgptScene: React.FC<ChatgptSceneProps> = (p) => {
             </Card>
           </div>
           <Note at={0.3 * d} color={C.amber}>
-            PAPER FIGURE · OPENAI, “WHY LANGUAGE MODELS HALLUCINATE”, SEPT 2025 (FROM THE GPT-5 SYSTEM CARD)
+            PAPER FIGURE · OPENAI 2025, “WHY LANGUAGE MODELS HALLUCINATE” · VIA GPT-5 SYSTEM CARD
           </Note>
         </Wrap>
       );
