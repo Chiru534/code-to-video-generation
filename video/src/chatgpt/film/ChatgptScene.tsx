@@ -325,7 +325,7 @@ const ProbRow: React.FC<{
         />
       </div>
       <div style={{ width: 94, fontFamily: F.mono, fontSize: 30, color: hot ? C.text : C.dim, textAlign: "right" }}>
-        {pct(p * grow)}
+        {pct(p)}
       </div>
     </div>
   );
@@ -629,8 +629,6 @@ export const ChatgptScene: React.FC<ChatgptSceneProps> = (p) => {
           </div>
         );
       };
-      const v200 = Math.round(lin(frame, d, 0.45, 0.7) * 200);
-      const v100 = Math.round(lin(frame, d, 0.6, 0.8) * 100);
       return (
         <Wrap gap={22}>
           <Kick text="STEP ONE: CUT THE TEXT INTO TOKENS" />
@@ -643,18 +641,18 @@ export const ChatgptScene: React.FC<ChatgptSceneProps> = (p) => {
           <div style={{ display: "flex", gap: 36 }}>
             <StatBox
               label="o200k_base · GPT-4o, GPT-5"
-              value={`≈ ${v200}K TOKENS`}
+              value="≈ 200K TOKENS"
               note="SPEC FIGURE · TIKTOKEN"
               color={C.cyan}
-              at={0.42 * d}
+              at={0.4 * d}
               width={640}
             />
             <StatBox
               label="cl100k_base · GPT-4"
-              value={`≈ ${v100}K TOKENS`}
+              value="≈ 100K TOKENS"
               note="SPEC FIGURE · TIKTOKEN"
               color={C.violet}
-              at={0.58 * d}
+              at={0.52 * d}
               width={640}
             />
           </div>
@@ -795,7 +793,7 @@ export const ChatgptScene: React.FC<ChatgptSceneProps> = (p) => {
             <Card width={960} at={-1}>
               <div style={{ display: "flex", justifyContent: "space-between", marginBottom: 16 }}>
                 <Label text="CHANCES AT THIS TEMPERATURE" color={C.cyan} />
-                <Label text="TOP 6, RENORMALISED" color={C.dim} />
+                <Label text="TOP 6" color={C.dim} />
               </div>
               <div style={{ display: "flex", flexDirection: "column", gap: 16 }}>
                 {list.map((c, i) => (
@@ -803,12 +801,12 @@ export const ChatgptScene: React.FC<ChatgptSceneProps> = (p) => {
                 ))}
               </div>
               <div style={{ marginTop: 18 }}>
-                <Tag text="OUR ARITHMETIC ON ILLUSTRATIVE SCORES" />
+                <Tag text="OUR ARITHMETIC · ILLUSTRATIVE SCORES, RENORMALISED" />
               </div>
             </Card>
           </div>
           <Note at={0.3 * d}>
-            OPENAI API: TEMPERATURE 0 TO 2. LOWER IS MORE FOCUSED, HIGHER IS MORE RANDOM. (OPENAI API DOCS)
+            OPENAI API DOCS: TEMPERATURE RUNS 0 TO 2. LOWER = MORE FOCUSED. HIGHER = MORE RANDOM.
           </Note>
         </Wrap>
       );
@@ -996,8 +994,6 @@ export const ChatgptScene: React.FC<ChatgptSceneProps> = (p) => {
 
     /* s08 — scale: GPT-3's published numbers; today's are not published. */
     case "scale": {
-      const c175 = Math.round(lin(frame, d, 0.12, 0.32) * 175);
-      const c300 = Math.round(lin(frame, d, 0.22, 0.42) * 300);
       const sweep = (frame % 70) / 70;
       const Redacted: React.FC<{ label: string; at: number }> = ({ label, at }) => (
         <Card width={760} edge={C.red} at={at} pad="20px 26px">
@@ -1039,7 +1035,7 @@ export const ChatgptScene: React.FC<ChatgptSceneProps> = (p) => {
           <div style={{ display: "flex", gap: 40 }}>
             <StatBox
               label="PARAMETERS"
-              value={`${c175} BILLION`}
+              value="175 BILLION"
               note="PAPER FIGURE · BROWN ET AL. 2020"
               color={C.cyan}
               at={0.08 * d}
@@ -1048,7 +1044,7 @@ export const ChatgptScene: React.FC<ChatgptSceneProps> = (p) => {
             />
             <StatBox
               label="TRAINING TOKENS"
-              value={`≈ ${c300} BILLION`}
+              value="≈ 300 BILLION"
               note="PAPER FIGURE · BROWN ET AL. 2020"
               color={C.cyan}
               at={0.18 * d}
@@ -1056,10 +1052,12 @@ export const ChatgptScene: React.FC<ChatgptSceneProps> = (p) => {
               valueSize={64}
             />
           </div>
-          <Label text="THE MODELS BEHIND CHATGPT TODAY" color={C.red} size={30} />
+          <div style={{ opacity: prog(frame, 0.48 * d, 16) }}>
+            <Label text="THE MODELS BEHIND CHATGPT TODAY" color={C.red} size={30} />
+          </div>
           <div style={{ display: "flex", gap: 40 }}>
-            <Redacted label="PARAMETERS" at={0.55 * d} />
-            <Redacted label="TRAINING TOKENS" at={0.62 * d} />
+            <Redacted label="PARAMETERS" at={0.5 * d} />
+            <Redacted label="TRAINING TOKENS" at={0.56 * d} />
           </div>
           <Note at={0.7 * d}>
             GPT-4 TECHNICAL REPORT (2023): NO FURTHER DETAILS ON ARCHITECTURE, INCLUDING MODEL SIZE.
@@ -1211,13 +1209,13 @@ export const ChatgptScene: React.FC<ChatgptSceneProps> = (p) => {
             ))}
           </div>
           <div style={{ display: "flex", gap: 30 }}>
-            <StatBox label="LABELERS HIRED" value="≈ 40" note="PAPER FIGURE · OUYANG ET AL. 2022" color={C.amber} at={0.45 * d} width={620} />
+            <StatBox label="LABELERS HIRED" value="≈ 40" note="PAPER FIGURE · OUYANG ET AL. 2022" color={C.amber} at={0.4 * d} width={700} />
             <StatBox
               label="CHATGPT LAUNCH"
               value="NOV 30, 2022"
               note="OPENAI: SAME METHOD AS INSTRUCTGPT"
               color={C.cyan}
-              at={0.65 * d}
+              at={0.6 * d}
               width={720}
             />
           </div>
@@ -1309,10 +1307,11 @@ export const ChatgptScene: React.FC<ChatgptSceneProps> = (p) => {
         { t: " a", p: 0.03 },
         { t: " located", p: 0.02 },
       ];
-      const MONTHS = [" March", " June", " October", " July", " May"];
-      const rare = [0.23, 0.21, 0.2, 0.19, 0.17];
+      /* twelve months, nearly flat; the top four are drawn */
+      const MONTHS = [" March", " June", " October", " July"];
+      const rare = [0.1, 0.09, 0.09, 0.08];
       const k = Math.floor(frame / 50);
-      const pick = pickBy(rare, rnd(k * 5.3 + 2));
+      const pick = pickBy(rare.map((r) => r / 0.36), rnd(k * 5.3 + 2));
       const hot = Math.floor(frame / 12) % 3;
       return (
         <Wrap>
@@ -1334,9 +1333,10 @@ export const ChatgptScene: React.FC<ChatgptSceneProps> = (p) => {
               <Label text="A RARE FACT · A STRANGER'S BIRTHDAY" color={C.red} />
               <div style={{ fontFamily: F.mono, fontSize: 32, color: C.text, marginTop: 10 }}>They were born in _</div>
               <div style={{ display: "flex", flexDirection: "column", gap: 10, marginTop: 18 }}>
-                {MONTHS.slice(0, 3).map((m, i) => (
+                {MONTHS.map((m, i) => (
                   <ProbRow key={m} t={m} p={rare[i]} max={1} width={720} labelW={180} hot={pick === i} color={C.red} />
                 ))}
+                <Label text="… AND 8 MORE MONTHS, ALMOST AS LIKELY" color={C.dim} />
               </div>
               <div style={{ fontFamily: F.sans, fontSize: 36, fontWeight: 700, color: C.text, marginTop: 24 }}>
                 “They were born in{MONTHS[pick]}.”
@@ -1356,7 +1356,7 @@ export const ChatgptScene: React.FC<ChatgptSceneProps> = (p) => {
 
     /* s13 — grading rewards guessing. SimpleQA figures from OpenAI (2025). */
     case "grading": {
-      const grow = lin(frame, d, 0.35, 0.65);
+      const grow = lin(frame, d, 0.25, 0.5);
       const sweep = Math.floor(frame / 30) % 3;
       const ROWS = [
         { m: "ABSTAINED (I DON'T KNOW)", a: 0.52, b: 0.01 },
@@ -1369,7 +1369,7 @@ export const ChatgptScene: React.FC<ChatgptSceneProps> = (p) => {
           <div style={{ width: 420, height: 30, background: "rgba(255,255,255,0.05)", borderRadius: 5 }}>
             <div style={{ width: `${Math.max(0.5, v * 100 * grow)}%`, height: 30, borderRadius: 5, background: color, opacity: hotRow ? 0.95 : 0.6 }} />
           </div>
-          <div style={{ width: 80, fontFamily: F.mono, fontSize: 30, color: C.text }}>{Math.round(v * 100 * grow)}%</div>
+          <div style={{ width: 80, fontFamily: F.mono, fontSize: 30, color: C.text }}>{Math.round(v * 100)}%</div>
         </div>
       );
       return (
