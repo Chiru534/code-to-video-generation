@@ -35,6 +35,11 @@ import { GpuFilm, DURATION as GPUFILM_DURATION } from "./gpu/film/GpuFilm";
 import { QwertyFilm, DURATION as QWERTYFILM_DURATION } from "./qwerty/film/QwertyFilm";
 import { ChatgptFilm, DURATION as CHATGPTFILM_DURATION } from "./chatgpt/film/ChatgptFilm";
 import { CtrlAltDelFilm, DURATION as CTRLALTDELFILM_DURATION } from "./cad/film/CtrlAltDelFilm";
+import { TouchscreenFilm, DURATION as TOUCHSCREENFILM_DURATION } from "./touchscreen/film/TouchscreenFilm";
+import { ProgressBarFilm, DURATION as PROGRESSBARFILM_DURATION } from "./progressbar/film/ProgressBarFilm";
+import { PowerBankFilm, DURATION as POWERBANKFILM_DURATION } from "./powerbank/film/PowerBankFilm";
+import { FingerprintFilm, DURATION as FINGERPRINTFILM_DURATION } from "./fingerprint/film/FingerprintFilm";
+import { UnpluggedFilm, DURATION as UNPLUGGEDFILM_DURATION } from "./unplugged/film/UnpluggedFilm";
 /* BEGIN GENERATED SHORT IMPORTS */
 import {
   TrainingMemoryShort,
@@ -346,6 +351,46 @@ export const RemotionRoot: React.FC = () => {
         id="CtrlAltDelFilm"
         component={CtrlAltDelFilm}
         durationInFrames={CTRLALTDELFILM_DURATION}
+        fps={30}
+        width={1920}
+        height={1080}
+      />
+      <Composition
+        id="TouchscreenFilm"
+        component={TouchscreenFilm}
+        durationInFrames={TOUCHSCREENFILM_DURATION}
+        fps={30}
+        width={1920}
+        height={1080}
+      />
+      <Composition
+        id="ProgressBarFilm"
+        component={ProgressBarFilm}
+        durationInFrames={PROGRESSBARFILM_DURATION}
+        fps={30}
+        width={1920}
+        height={1080}
+      />
+      <Composition
+        id="PowerBankFilm"
+        component={PowerBankFilm}
+        durationInFrames={POWERBANKFILM_DURATION}
+        fps={30}
+        width={1920}
+        height={1080}
+      />
+      <Composition
+        id="FingerprintFilm"
+        component={FingerprintFilm}
+        durationInFrames={FINGERPRINTFILM_DURATION}
+        fps={30}
+        width={1920}
+        height={1080}
+      />
+      <Composition
+        id="UnpluggedFilm"
+        component={UnpluggedFilm}
+        durationInFrames={UNPLUGGEDFILM_DURATION}
         fps={30}
         width={1920}
         height={1080}

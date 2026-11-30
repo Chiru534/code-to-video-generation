@@ -490,5 +490,60 @@
     "status": "draft",
     "shape": "film",
     "style": "film"
+  },
+  "touchscreen-film": {
+    "title": "How a Touchscreen Feels Your Finger",
+    "srcDir": "src/touchscreen/film",
+    "audioDir": "public/audio/touchscreen-film",
+    "composition": "TouchscreenFilm",
+    "output": "touchscreen-film.mp4",
+    "thumbSeconds": 12.0,
+    "status": "draft",
+    "shape": "film",
+    "style": "film"
+  },
+  "progress-bar": {
+    "title": "Why the Progress Bar Lies",
+    "srcDir": "src/progressbar/film",
+    "audioDir": "public/audio/progressbar-film",
+    "composition": "ProgressBarFilm",
+    "output": "progress-bar.mp4",
+    "thumbSeconds": 12.0,
+    "status": "draft",
+    "shape": "film",
+    "style": "film"
+  },
+  "power-bank": {
+    "title": "Why Your Power Bank Delivers Less Than Its Label",
+    "srcDir": "src/powerbank/film",
+    "audioDir": "public/audio/powerbank-film",
+    "composition": "PowerBankFilm",
+    "output": "power-bank.mp4",
+    "thumbSeconds": 12.0,
+    "status": "draft",
+    "shape": "film",
+    "style": "film"
+  },
+  "fingerprint": {
+    "title": "How a Fingerprint Sensor Works",
+    "srcDir": "src/fingerprint/film",
+    "audioDir": "public/audio/fingerprint-film",
+    "composition": "FingerprintFilm",
+    "output": "fingerprint.mp4",
+    "thumbSeconds": 12.0,
+    "status": "draft",
+    "shape": "film",
+    "style": "film"
+  },
+  "laptop-unplugged": {
+    "title": "Why Your Laptop Slows Down When Unplugged",
+    "srcDir": "src/unplugged/film",
+    "audioDir": "public/audio/unplugged-film",
+    "composition": "UnpluggedFilm",
+    "output": "laptop-unplugged.mp4",
+    "thumbSeconds": 12.0,
+    "status": "draft",
+    "shape": "film",
+    "style": "film"
   }
 }

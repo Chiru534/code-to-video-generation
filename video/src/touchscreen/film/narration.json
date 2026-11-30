@@ -1,0 +1,10 @@
+{
+  "voice": "af_heart",
+  "speed": 0.95,
+  "lines": [
+    {
+      "id": "s01",
+      "text": "Placeholder line."
+    }
+  ]
+}
