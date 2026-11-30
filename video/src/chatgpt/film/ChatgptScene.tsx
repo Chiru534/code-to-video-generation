@@ -1052,12 +1052,12 @@ export const ChatgptScene: React.FC<ChatgptSceneProps> = (p) => {
               valueSize={64}
             />
           </div>
-          <div style={{ opacity: prog(frame, 0.48 * d, 16) }}>
+          <div style={{ opacity: prog(frame, 0.44 * d, 16) }}>
             <Label text="THE MODELS BEHIND CHATGPT TODAY" color={C.red} size={30} />
           </div>
           <div style={{ display: "flex", gap: 40 }}>
-            <Redacted label="PARAMETERS" at={0.5 * d} />
-            <Redacted label="TRAINING TOKENS" at={0.56 * d} />
+            <Redacted label="PARAMETERS" at={0.46 * d} />
+            <Redacted label="TRAINING TOKENS" at={0.5 * d} />
           </div>
           <Note at={0.7 * d}>
             GPT-4 TECHNICAL REPORT (2023): NO FURTHER DETAILS ON ARCHITECTURE, INCLUDING MODEL SIZE.
@@ -1426,7 +1426,7 @@ export const ChatgptScene: React.FC<ChatgptSceneProps> = (p) => {
               </div>
             </Card>
           </div>
-          <Note at={0.5 * d} color={C.amber}>
+          <Note at={0.3 * d} color={C.amber}>
             PAPER FIGURE · OPENAI, “WHY LANGUAGE MODELS HALLUCINATE”, SEPT 2025 (FROM THE GPT-5 SYSTEM CARD)
           </Note>
         </Wrap>
