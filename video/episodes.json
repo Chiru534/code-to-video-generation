@@ -503,7 +503,7 @@
     "style": "film"
   },
   "progress-bar": {
-    "title": "Why the Progress Bar Lies",
+    "title": "The Progress Bar Isn't a Measurement. It's a Guess.",
     "srcDir": "src/progressbar/film",
     "audioDir": "public/audio/progressbar-film",
     "composition": "ProgressBarFilm",
@@ -514,7 +514,7 @@
     "style": "film"
   },
   "power-bank": {
-    "title": "Why Your Power Bank Delivers Less Than Its Label",
+    "title": "Your Power Bank Isn't Losing Capacity. It's Counting at 3.7 Volts.",
     "srcDir": "src/powerbank/film",
     "audioDir": "public/audio/powerbank-film",
     "composition": "PowerBankFilm",
@@ -536,7 +536,7 @@
     "style": "film"
   },
   "laptop-unplugged": {
-    "title": "Why Your Laptop Slows Down When Unplugged",
+    "title": "Your Laptop Isn't Weaker on Battery. It's Rationing Power.",
     "srcDir": "src/unplugged/film",
     "audioDir": "public/audio/unplugged-film",
     "composition": "UnpluggedFilm",
