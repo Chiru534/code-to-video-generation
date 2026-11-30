@@ -5,10 +5,75 @@
   "speed": 0.95,
   "scenes": {
     "s01": {
-      "sec": 3.0,
-      "frames": 90,
-      "text": "Placeholder line."
+      "sec": 20.6,
+      "frames": 618,
+      "text": "Most people think a laptop battery wears out from use. Every charge, a little more of it gone. That is only half the story. A battery also ages while you are not using it at all, and the hardest place to keep one is plugged in, at a hundred percent."
+    },
+    "s02": {
+      "sec": 17.4,
+      "frames": 522,
+      "text": "The belief has a real basis. Apple says many Mac laptops are designed to keep up to eighty percent of their original capacity at one thousand charge cycles. One cycle is a full battery's worth of use, even spread over several days."
+    },
+    "s03": {
+      "sec": 16.6,
+      "frames": 498,
+      "text": "Now count the cycles on a laptop that never leaves its desk. Almost none. Its battery still fades, because a lithium-ion cell has two clocks. One counts use. The other counts time, and it keeps running even on a shelf."
+    },
+    "s04": {
+      "sec": 18.2,
+      "frames": 546,
+      "text": "Inside the cell, lithium ions shuttle between two electrodes. Charging pulls them out of the cathode, a metal oxide, and packs them into the anode, which is layers of graphite. Your capacity is simply how many ions are still free to make that trip."
+    },
+    "s05": {
+      "sec": 16.6,
+      "frames": 498,
+      "text": "At full charge, the graphite is crowded with lithium, and it sits at a very low voltage, close to that of pure lithium metal. The liquid electrolyte is not stable there. Where it touches the graphite, it slowly breaks down."
+    },
+    "s06": {
+      "sec": 17.0,
+      "frames": 510,
+      "text": "The breakdown products form a thin crust on the graphite, called the solid electrolyte interphase. The idea was named in nineteen seventy-nine by the electrochemist Emanuel Peled. The crust is useful. It blocks most further reaction. But not all of it."
+    },
+    "s07": {
+      "sec": 17.8,
+      "frames": 534,
+      "text": "So the crust keeps growing, and every bit of new crust is built partly out of lithium. That lithium is locked away for good. Researchers call this loss of lithium inventory, and in a resting cell it is the main way capacity disappears."
+    },
+    "s08": {
+      "sec": 13.8,
+      "frames": 414,
+      "text": "Heat speeds up chemical reactions, and this one is no exception. A laptop that is charging, working hard, or sitting in a warm bag holds its battery hotter, and the crust grows faster."
+    },
+    "s09": {
+      "sec": 23.4,
+      "frames": 702,
+      "text": "In twenty sixteen, researchers at the Technical University of Munich stored three kinds of lithium-ion cells for nine to ten months, at sixteen charge levels and three temperatures. Every type aged faster when it was hotter. And the loss did not rise smoothly. It jumped in a step, near sixty percent charge for two of the types."
+    },
+    "s10": {
+      "sec": 17.0,
+      "frames": 510,
+      "text": "A widely quoted estimate from Battery University puts numbers on the pattern. After a year at twenty-five degrees, a cell kept at forty percent keeps about ninety-six percent of its capacity. Kept full, about eighty. At forty degrees, eighty-five against sixty-five."
+    },
+    "s11": {
+      "sec": 16.2,
+      "frames": 486,
+      "text": "Now picture the laptop that never leaves the desk. Plugged in, held at a hundred percent, warmed by its own charger and processor. Almost no cycles. It is parked in the worst corner of that table: full, and warm."
+    },
+    "s12": {
+      "sec": 19.0,
+      "frames": 570,
+      "text": "That is why laptop makers ship a fix. Apple can hold a Mac at eighty percent until you need it. ASUS offers limits at eighty and sixty. Lenovo's conservation mode keeps some models between seventy-five and eighty. Dell has a mode that never charges to full."
+    },
+    "s13": {
+      "sec": 19.4,
+      "frames": 582,
+      "text": "What helps is simple. If your laptop lives on a charger, turn on the charge limit. Keep it out of hot cars, and off blankets that trap heat. And you do not need to drain it to zero. The middle of the range is the gentle part."
+    },
+    "s14": {
+      "sec": 19.4,
+      "frames": 582,
+      "text": "Cycles still count. Every battery wears with use. But the other clock is always running, and it runs fastest when the cell is full and warm. Your battery is not only worn out by what you do with it. It is aged by how you leave it."
     }
   },
-  "totalFrames": 90
+  "totalFrames": 7572
 }
