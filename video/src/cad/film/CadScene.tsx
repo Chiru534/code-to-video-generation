@@ -544,7 +544,7 @@ export const CadScene: React.FC<CadSceneProps> = (props) => {
       const s1 = ph(frame, d, 0.16, 0.26);
       const s2 = ph(frame, d, 0.2, 0.3);
       const r1 = prog(frame, 0.3 * d, 16);
-      const r2 = prog(frame, 0.55 * d, 16);
+      const r2 = prog(frame, 0.4 * d, 16);
       const t = (frame % 60) / 60;
       const strikeLine = (s: number) => (
         <div
@@ -575,7 +575,7 @@ export const CadScene: React.FC<CadSceneProps> = (props) => {
           <Row gap={40} align="stretch">
             <Panel w={600}>
               <Lab text="THE BELIEF" />
-              <div style={{ marginTop: 26, fontFamily: F.sans, fontSize: 54, fontWeight: 800, color: C.text, lineHeight: 1.15 }}>
+              <div style={{ marginTop: 26, fontFamily: F.sans, fontSize: 46, fontWeight: 800, color: C.text, lineHeight: 1.2, whiteSpace: "nowrap" }}>
                 <div style={{ position: "relative", display: "inline-block" }}>
                   An emergency button{strikeLine(s1)}
                 </div>
@@ -656,14 +656,14 @@ export const CadScene: React.FC<CadSceneProps> = (props) => {
             </div>
             <svg viewBox={`0 0 ${W} ${H}`} width={W} height={H}>
               {/* the ROM chip */}
-              {Array.from({ length: 12 }, (_, i) => (
+              {Array.from({ length: 18 }, (_, i) => (
                 <g key={i}>
-                  <rect x={262 + i * 26} y={20} width={12} height={22} fill={C.dim} opacity={0.6} />
-                  <rect x={262 + i * 26} y={186} width={12} height={22} fill={C.dim} opacity={0.6} />
+                  <rect x={144 + i * 30} y={20} width={14} height={22} fill={C.dim} opacity={0.6} />
+                  <rect x={144 + i * 30} y={186} width={14} height={22} fill={C.dim} opacity={0.6} />
                 </g>
               ))}
-              <rect x={240} y={42} width={340} height={144} rx={10} fill="#11131B" stroke={C.amber} strokeWidth={2.5} />
-              <circle cx={264} cy={66} r={8} fill={C.faint} />
+              <rect x={120} y={42} width={580} height={144} rx={10} fill="#11131B" stroke={C.amber} strokeWidth={2.5} />
+              <circle cx={146} cy={66} r={8} fill={C.faint} />
               <T x={410} y={108} size={40} anchor="middle" weight={700} color={C.amber}>
                 ROM BIOS
               </T>
@@ -970,7 +970,7 @@ export const CadScene: React.FC<CadSceneProps> = (props) => {
             </T>
             <NodeBox x={1250} y={30} w={380} h={120} lines={["KEY GOES TO", "THE PROGRAM"]} color={C.cyan} />
             <Arrow x1={dx} y1={dy + hh} x2={dx} y2={310} color={C.amber} />
-            <T x={dx + 20} y={262} size={26} color={C.amber}>
+            <T x={dx - 22} y={262} size={26} anchor="end" color={C.amber}>
               YES
             </T>
             <NodeBox x={780} y={310} w={390} h={120} lines={["WRITE 1234h", "AT 0040:0072"]} color={C.amber} glow={isChord && t > 0.45 && t < 0.62 ? 1 : 0} />
@@ -981,9 +981,15 @@ export const CadScene: React.FC<CadSceneProps> = (props) => {
             {/* the travelling key */}
             <circle cx={pos[0]} cy={pos[1]} r={22} fill={col} opacity={0.18} />
             <circle cx={pos[0]} cy={pos[1]} r={11} fill={col} />
-            <T x={pos[0]} y={pos[1] - 32} size={28} anchor="middle" weight={700} color={col}>
-              {keyLabel}
-            </T>
+            {pos[0] === dx && pos[1] > dy + 4 && pos[1] < 368 ? (
+              <T x={pos[0] + 30} y={pos[1] + 10} size={28} weight={700} color={col}>
+                {keyLabel}
+              </T>
+            ) : (
+              <T x={Math.max(110, pos[0])} y={pos[1] < 200 ? 16 : 296} size={28} anchor="middle" weight={700} color={col}>
+                {keyLabel}
+              </T>
+            )}
             <T x={W / 2} y={482} size={26} anchor="middle" color={C.dim}>
               1234h IS THE WARM-RESTART MARKER: THE STARTUP CODE SEES IT AND SKIPS THE SLOW TEST
             </T>
@@ -1009,8 +1015,8 @@ export const CadScene: React.FC<CadSceneProps> = (props) => {
         const ty = 260 + Math.sin(a) * rr * 200;
         const m = Math.min(1, age / 36);
         const e = 1 - Math.pow(1 - m, 3);
-        const x = src[0] + 160 + (tx - src[0] - 160) * e;
-        const y = src[1] + (ty - src[1]) * e;
+        const x = 660 + (tx - 660) * e;
+        const y = 250 + (ty - 250) * e;
         const tw = 0.55 + 0.45 * Math.sin(frame / 11 + i);
         return <circle key={i} cx={x} cy={y} r={6} fill={C.text} opacity={0.35 + 0.5 * tw * m} />;
       });
@@ -1194,7 +1200,7 @@ export const CadScene: React.FC<CadSceneProps> = (props) => {
     /* s10 — the secure attention sequence path */
     case "sas": {
       const W = 1600;
-      const H = 500;
+      const H = 512;
       const period = 80;
       const k = Math.floor(frame / period);
       const isChord = k % 2 === 1;
@@ -1362,7 +1368,7 @@ export const CadScene: React.FC<CadSceneProps> = (props) => {
       const bob = Math.sin(frame / 8) * 5;
       const q1 = prog(frame, 0.05 * d, 16);
       const q2 = prog(frame, 0.3 * d, 16);
-      const qs = prog(frame, 0.55 * d, 18);
+      const qs = prog(frame, 0.42 * d, 18);
       const card = (
         icon: React.ReactNode,
         year: string,
@@ -1400,7 +1406,7 @@ export const CadScene: React.FC<CadSceneProps> = (props) => {
               </svg>,
               "1981",
               "The reboot key",
-              "Pressing it killed the machine,",
+              "It killed the machine,",
               "so no program used it.",
               C.amber,
               q1,
@@ -1453,11 +1459,11 @@ export const CadScene: React.FC<CadSceneProps> = (props) => {
           <Row gap={44} align="stretch">
             <Panel w={900} edge={C.violet} q={q} pad="34px 40px">
               <Lab text="INTERVIEW STATEMENT · NOT A DOCUMENT" color={C.violet} />
-              <div style={{ fontFamily: F.sans, fontSize: 96, fontWeight: 800, color: C.text, marginTop: 22, letterSpacing: "-0.03em" }}>
+              <div style={{ fontFamily: F.sans, fontSize: 80, fontWeight: 800, color: C.text, marginTop: 22, whiteSpace: "nowrap", letterSpacing: "-0.03em" }}>
                 “It was a mistake.”
               </div>
               <div style={{ fontFamily: F.mono, fontSize: 26, color: C.dim, letterSpacing: "0.08em", marginTop: 14 }}>
-                BILL GATES · HARVARD CAMPAIGN EVENT · SEPT 2013
+                BILL GATES · HARVARD EVENT · SEPT 2013
               </div>
               <div style={{ fontFamily: F.sans, fontSize: 34, color: C.text, marginTop: 30, lineHeight: 1.35, opacity: q2 }}>
                 His account: they could have had a single button, but IBM's keyboard designer would not give them one.
@@ -1487,7 +1493,7 @@ export const CadScene: React.FC<CadSceneProps> = (props) => {
       const active = Math.floor((frame % period) / 50);
       const sel = Math.floor(frame / 24) % 5;
       const opts = ["Lock", "Switch user", "Sign out", "Change a password", "Task Manager"];
-      const card = (i: number, head: string, body: React.ReactNode) => {
+      const card = (i: number, head: React.ReactNode, body: React.ReactNode) => {
         const on = active === i;
         return (
           <div
@@ -1519,7 +1525,7 @@ export const CadScene: React.FC<CadSceneProps> = (props) => {
           <Row gap={22}>
             {card(
               0,
-              "1 · A SIGN-IN BOX YOU DID NOT EXPECT",
+              <>1 · A SIGN-IN BOX<br />YOU DID NOT EXPECT</>,
               <svg viewBox="0 0 420 330" width={420} height={330}>
                 <SignIn x={20} y={10} w={380} h={310} dots={Math.floor(frame / 8) % 7} fake pulse={frame} caret={false} />
               </svg>,
@@ -1527,7 +1533,7 @@ export const CadScene: React.FC<CadSceneProps> = (props) => {
             <div style={{ fontFamily: F.mono, fontSize: 48, color: C.faint }}>→</div>
             {card(
               1,
-              "2 · PRESS CTRL + ALT + DEL FIRST",
+              <>2 · THEN PRESS<br />CTRL + ALT + DEL</>,
               <div style={{ marginTop: 70 }}>
                 <Chord period={50} w={118} h={110} size={28} />
               </div>,
@@ -1535,7 +1541,7 @@ export const CadScene: React.FC<CadSceneProps> = (props) => {
             <div style={{ fontFamily: F.mono, fontSize: 48, color: C.faint }}>→</div>
             {card(
               2,
-              "3 · THE REAL SECURE SCREEN TAKES OVER",
+              <>3 · THE REAL SECURE<br />SCREEN TAKES OVER</>,
               <div style={{ display: "flex", flexDirection: "column", gap: 8, width: "100%" }}>
                 {opts.map((o, i) => (
                   <div
@@ -1555,7 +1561,7 @@ export const CadScene: React.FC<CadSceneProps> = (props) => {
               </div>,
             )}
           </Row>
-          <Note color={C.text} at={0.5 * d}>
+          <Note color={C.text} at={0.3 * d}>
             THE FAKE STAYS BEHIND ON THE APPLICATION DESKTOP. IT CANNOT FOLLOW YOU.
           </Note>
           <Tag text="MICROSOFT DOCS · CTRL+ALT+DEL GIVES A TRUSTED PATH FOR YOUR PASSWORD" color={C.cyan} />
@@ -1567,7 +1573,7 @@ export const CadScene: React.FC<CadSceneProps> = (props) => {
     case "end": {
       const W = 1400;
       const H = 140;
-      const xs = [150, 700, 1250];
+      const xs = [240, 700, 1160];
       const labels = ["1981 · BIOS SHORTCUT", "1993 · SECURE ATTENTION", "TODAY · TRUSTED PATH"];
       const t = (frame % 120) / 120;
       return (
@@ -1587,7 +1593,7 @@ export const CadScene: React.FC<CadSceneProps> = (props) => {
             <circle cx={xs[0] + (xs[2] - xs[0]) * t} cy={40} r={8} fill={C.text} />
           </svg>
           <Note at={0.4 * d}>
-            SOURCES: IBM PC HISTORY · MICROSOFT LEARN (WINLOGON, SAS POLICY) · OSTERMAN 2005 · GATES 2013
+            SOURCES: IBM PC HISTORY · MICROSOFT LEARN · OSTERMAN 2005 · GATES 2013
           </Note>
         </Wrap>
       );
