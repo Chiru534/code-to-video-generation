@@ -5,10 +5,85 @@
   "speed": 0.95,
   "scenes": {
     "s01": {
-      "sec": 3.0,
-      "frames": 90,
-      "text": "Placeholder line."
+      "sec": 14.2,
+      "frames": 426,
+      "text": "That bar on your screen says sixty percent. It looks like a measurement. It is not. Almost every progress bar you have watched is a guess, built from something easier to count than time."
+    },
+    "s02": {
+      "sec": 15.0,
+      "frames": 450,
+      "text": "Most of us assume the bar shows how much of the work is done. But software rarely knows how long a job will take. Disks slow down and networks stall. So the bar counts something else."
+    },
+    "s03": {
+      "sec": 13.0,
+      "frames": 390,
+      "text": "The name most often attached to the progress bar is Brad Myers. In nineteen eighty-five, at the University of Toronto, he published a paper called The Importance of Percent-Done Progress Indicators."
+    },
+    "s04": {
+      "sec": 15.8,
+      "frames": 474,
+      "text": "He tested forty-eight people on a slow database task, with waits of up to seventeen seconds. Eighty-six percent said they liked the progress indicator. He never claimed to invent it. His paper says the idea was not new."
+    },
+    "s05": {
+      "sec": 13.8,
+      "frames": 414,
+      "text": "And the same paper names the catch. Myers wrote that a drawn bar signals an approximate estimate, because exact times can only rarely be determined. From the start, the bar was a guess."
+    },
+    "s06": {
+      "sec": 14.2,
+      "frames": 426,
+      "text": "So what does a bar actually count? Usually a proxy. Files finished. Bytes written. Steps done from a list. Each one tracks time only if every unit takes equally long. They almost never do."
+    },
+    "s07": {
+      "sec": 17.0,
+      "frames": 510,
+      "text": "Here is our own arithmetic. Copy two thousand small files, half a megabyte each, then one four gigabyte video. Assume every file costs twenty milliseconds of overhead, and the disk writes one hundred megabytes a second. The job takes ninety seconds."
+    },
+    "s08": {
+      "sec": 16.2,
+      "frames": 486,
+      "text": "Count files, and the small ones fly by. After fifty seconds, two thousand of two thousand and one files are done, and the bar reads ninety-nine percent. Then it sits there for forty more seconds while the video copies."
+    },
+    "s09": {
+      "sec": 17.8,
+      "frames": 534,
+      "text": "Count bytes, and the opposite happens. The small files crawl at twenty megabytes a second, so at fifty seconds the bar shows twenty percent, and the estimate says over three minutes left. Then the video starts, and the estimate drops to forty seconds."
+    },
+    "s10": {
+      "sec": 15.8,
+      "frames": 474,
+      "text": "Microsoft engineer Raymond Chen put it plainly. The copy dialog is just guessing. It knows how many files and bytes there are, but not how fast they will move, so every change in speed forces a new forecast."
+    },
+    "s11": {
+      "sec": 16.2,
+      "frames": 486,
+      "text": "Then there is the stall at ninety-nine. Writes often land in a memory cache first, so the bar fills before the data reaches the disk. Flushing that cache, verifying, and cleaning up come last, and often nothing counted them."
+    },
+    "s12": {
+      "sec": 17.4,
+      "frames": 522,
+      "text": "Because the bar is a guess, its shape is a choice. In two thousand seven, Chris Harrison and colleagues showed twenty-two people pairs of bars. Bars that sped up near the end felt faster. Bars that paused near the end felt slower."
+    },
+    "s13": {
+      "sec": 17.0,
+      "frames": 510,
+      "text": "In twenty ten, Harrison's team added ripples that run backwards against the fill. People judged a rippled bar of sixteen point seven five seconds equal to a plain bar of fifteen. Their summary: about eleven percent faster, with the same work."
+    },
+    "s14": {
+      "sec": 18.6,
+      "frames": 558,
+      "text": "When software truly cannot estimate, the honest choice is a spinner. It promises only that something is running. Apple and Microsoft both say to switch to a real bar once the total is known. And a spinner can keep turning after the work has frozen."
+    },
+    "s15": {
+      "sec": 17.0,
+      "frames": 510,
+      "text": "So read a bar like a weather forecast, not a fuel gauge. Early estimates are the least reliable. A jump in the time left usually means the speed changed. And a long stall at ninety-nine often means uncounted work is finishing."
+    },
+    "s16": {
+      "sec": 11.4,
+      "frames": 342,
+      "text": "The progress bar was never a measurement of your wait. It is a guess about it, drawn as a line. Now you know what it is counting."
     }
   },
-  "totalFrames": 90
+  "totalFrames": 7512
 }
