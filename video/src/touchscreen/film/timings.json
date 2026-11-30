@@ -5,10 +5,80 @@
   "speed": 0.95,
   "scenes": {
     "s01": {
-      "sec": 3.0,
-      "frames": 90,
-      "text": "Placeholder line."
+      "sec": 17.4,
+      "frames": 522,
+      "text": "You tap your phone, and it feels as if the glass felt you press. It did not. The sensor under that glass cannot measure pressure, and your skin never reaches it. It measures electric charge, and notices when your finger steals some."
+    },
+    "s02": {
+      "sec": 17.4,
+      "frames": 522,
+      "text": "The feeling of pressing comes from older screens. A resistive screen really does need force. Two conductive layers sit apart, and your push squeezes them together to close a circuit. That is why a fingernail or a gloved hand works on one."
+    },
+    "s03": {
+      "sec": 17.4,
+      "frames": 522,
+      "text": "Your phone works another way. Under the cover glass is a grid of indium tin oxide, a conductor so thin it is almost transparent. One set of lines runs across, another runs down, with insulation in between. Nothing moves, and nothing closes."
+    },
+    "s04": {
+      "sec": 17.4,
+      "frames": 522,
+      "text": "The idea is older than the phone. In nineteen sixty-five, Eric Johnson of the Royal Radar Establishment in England described a touch display for air traffic control. His patent used the operator's own capacitance to earth. A bare finger was the pointer."
+    },
+    "s05": {
+      "sec": 18.2,
+      "frames": 546,
+      "text": "In nineteen seventy-two, Bent Stumpe at CERN proposed a transparent capacitive screen for a new accelerator's control room. In May nineteen seventy-three, he and Frank Beck described it in a CERN report. A finger near a button raised its capacitance by about ten percent."
+    },
+    "s06": {
+      "sec": 18.2,
+      "frames": 546,
+      "text": "Today's screens scan a grid. The controller pulses one drive line at a time. Wherever it crosses a sense line, a little charge couples across, and every sense line is read at once. Then the next drive line fires, and the sweep starts over."
+    },
+    "s07": {
+      "sec": 19.0,
+      "frames": 570,
+      "text": "Now bring a finger close. Your body is a large conductor, coupled to the ground around you. At the crossings under your fingertip, it draws part of the field away, so less charge arrives. Apple's multi-touch patent says the finger shunts some of the field away."
+    },
+    "s08": {
+      "sec": 19.4,
+      "frames": 582,
+      "text": "Those crossings sit about four to five millimetres apart, yet a touch lands far more precisely. Your fingertip dims several crossings at once. The controller weighs how much each one lost, and computes the centre. Infineon says five sensor segments can resolve at least a hundred positions."
+    },
+    "s09": {
+      "sec": 19.8,
+      "frames": 594,
+      "text": "And it repeats this constantly. Samsung says many displays scan a finger up to one hundred and twenty times a second, and the Galaxy S twenty scans up to two hundred and forty. Apple says its pencil devices record touches at up to two hundred and forty hertz."
+    },
+    "s10": {
+      "sec": 17.0,
+      "frames": 510,
+      "text": "Put numbers on it. A phone screen seven centimetres by fifteen, with a crossing every five millimetres, has about four hundred and twenty crossings. Read two hundred and forty times a second, that is roughly a hundred thousand measurements, every second."
+    },
+    "s11": {
+      "sec": 18.6,
+      "frames": 558,
+      "text": "This is why a winter glove fails. It adds insulation and distance, and the field cannot reach your finger. One glove patent says non-conductive layers thicker than half a millimetre block it. A fingernail fails too. It holds the conductive fingertip away from the glass."
+    },
+    "s12": {
+      "sec": 19.4,
+      "frames": 582,
+      "text": "Water is the opposite problem, because it conducts. A droplet sitting across a crossing can pull the field away just like a finger. Infineon's design guide warns that it can look like a touch. So a wet screen taps by itself, while a gloved finger taps nothing."
+    },
+    "s13": {
+      "sec": 19.8,
+      "frames": 594,
+      "text": "Reading every crossing is also what lets you pinch. A cheaper method, self capacitance, measures whole rows and whole columns. Two fingers light two rows and two columns, which cross at four points. Two are real. Two are ghosts. Mutual capacitance reads each crossing, so ghosts never form."
+    },
+    "s14": {
+      "sec": 17.0,
+      "frames": 510,
+      "text": "So the screen never felt your press. The touch grid has no way to measure force. It watches charge flowing through hundreds of crossings, hundreds of times a second, and when some goes missing, it works out where you must be."
+    },
+    "s15": {
+      "sec": 11.0,
+      "frames": 330,
+      "text": "Every tap you have ever made was measured by what it took away. Your phone does not feel your finger. It notices the charge you steal."
     }
   },
-  "totalFrames": 90
+  "totalFrames": 8010
 }
