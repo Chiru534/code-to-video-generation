@@ -297,22 +297,32 @@ const Keys: React.FC<{
       {chars.map((ch) => {
         const pa = A.pos[ch];
         const pb = B.pos[ch];
+        /* No key ever flies across the board: flying keys pass over each
+         * other and put text on text. A key that changes place fades out of
+         * its old slot and then into its new one, in a left-to-right wave.
+         * Each slot uses its own x for its timing, and "out" finishes
+         * (local 0.45) before "in" starts (local 0.55), so an outgoing and an
+         * incoming key are never visible in the same spot at once. */
+        const local = (sx: number) => Math.max(0, Math.min(1, (t - 0.35 * (sx / W)) / 0.65));
+        const outOp = (sx: number) => 1 - Math.max(0, Math.min(1, local(sx) / 0.45));
+        const inOp = (sx: number) => Math.max(0, Math.min(1, (local(sx) - 0.55) / 0.45));
+        const oa = pa ? { x: ax + pa.x, y: ay + pa.y } : null;
+        const ob = pb ? { x: bx + pb.x, y: by + pb.y } : null;
+        const still = oa && ob && Math.abs(oa.x - ob.x) < 1 && Math.abs(oa.y - ob.y) < 1;
         let x: number;
         let y: number;
         let op = 1;
-        if (pa && pb) {
-          x = ax + pa.x + (bx + pb.x - ax - pa.x) * t;
-          y = ay + pa.y + (by + pb.y - ay - pa.y) * t;
-          /* an arc, so crossing keys do not slide through each other */
-          y -= Math.sin(t * Math.PI) * Math.min(60, Math.abs(bx + pb.x - ax - pa.x) * 0.12);
-        } else if (pa) {
-          x = ax + pa.x;
-          y = ay + pa.y;
-          op = 1 - t;
+        if (still || (oa && !b)) {
+          x = oa!.x;
+          y = oa!.y;
+        } else if (oa && (!ob || outOp(oa.x) > 0)) {
+          x = oa.x;
+          y = oa.y;
+          op = outOp(oa.x);
         } else {
-          x = bx + pb!.x;
-          y = by + pb!.y;
-          op = t;
+          x = ob!.x;
+          y = ob!.y;
+          op = inOp(ob!.x);
         }
         const lk = look ? look(ch) : {};
         const press = lk.press ?? 0;
@@ -525,7 +535,7 @@ export const QwertyScene: React.FC<QwertySceneProps> = (p) => {
                 </g>
               );
             })}
-            <text x={P.x + 70} y={P.y + 70} fill={C.red} fontFamily={F.mono} fontSize={34} fontWeight={700} opacity={jamOn ? 1 : 0}>
+            <text x={P.x} y={P.y - 25} textAnchor="middle" fill={C.red} fontFamily={F.mono} fontSize={30} fontWeight={700} opacity={jamOn ? 1 : 0}>
               JAM
             </text>
           </svg>
@@ -805,9 +815,6 @@ export const QwertyScene: React.FC<QwertySceneProps> = (p) => {
       const frag = L(["Q W E .", "Z S D F"], [0, 0.25]);
       const ks = 96;
       const kg = 12;
-      const S = keyCenter(frag, "S", ks, kg, KW, KH);
-      const Z = keyCenter(frag, "Z", ks, kg, KW, KH);
-      const E = keyCenter(frag, "E", ks, kg, KW, KH);
       const pulse = 0.55 + 0.45 * Math.sin(frame / 7);
       const look = (ch: string): Look =>
         ch === "S" || ch === "Z" || ch === "E"
@@ -832,10 +839,7 @@ export const QwertyScene: React.FC<QwertySceneProps> = (p) => {
               <Small>AMERICAN MORSE · SPACING SIMPLIFIED</Small>
             </div>
             <div style={{ display: "flex", flexDirection: "column", gap: 12, alignItems: "center" }}>
-              <Keys a={frag} size={ks} gap={kg} W={KW} H={KH} look={look}>
-                <line x1={S.x} y1={S.y} x2={Z.x} y2={Z.y} stroke={C.amber} strokeWidth={4} opacity={pulse} />
-                <line x1={S.x} y1={S.y} x2={E.x} y2={E.y} stroke={C.amber} strokeWidth={4} opacity={pulse} />
-              </Keys>
+              <Keys a={frag} size={ks} gap={kg} W={KW} H={KH} look={look} />
               <Small>SHOLES &amp; GLIDDEN ROWS, 1874</Small>
             </div>
           </div>
@@ -853,7 +857,7 @@ export const QwertyScene: React.FC<QwertySceneProps> = (p) => {
     case "evolve": {
       const m1 = ph(frame, d, 0.22, 0.36);
       const m2 = ph(frame, d, 0.66, 0.8);
-      const stage = frame < 0.29 * d ? 0 : frame < 0.73 * d ? 1 : 2;
+      const stage = frame < 0.22 * d ? 0 : frame < 0.66 * d ? 1 : 2;
       const a = m2 > 0 ? L1870 : L1868;
       const b = m2 > 0 ? L1874 : L1870;
       const t = m2 > 0 ? m2 : m1;
@@ -953,7 +957,7 @@ export const QwertyScene: React.FC<QwertySceneProps> = (p) => {
     case "finish": {
       const m1 = ph(frame, d, 0.12, 0.3);
       const m2 = ph(frame, d, 0.6, 0.78);
-      const stage = frame < 0.21 * d ? 0 : frame < 0.69 * d ? 1 : 2;
+      const stage = frame < 0.12 * d ? 0 : frame < 0.6 * d ? 1 : 2;
       const a = m2 > 0 ? L1878L : L1874L;
       const b = m2 > 0 ? LMOD : L1878L;
       const t = m2 > 0 ? m2 : m1;
@@ -1144,7 +1148,10 @@ export const QwertyScene: React.FC<QwertySceneProps> = (p) => {
         { y: 1898, t: "DE FACTO STANDARD", up: false },
       ];
       const makers = ["REMINGTON", "CALIGRAPH", "YOST", "DENSMORE", "SMITH PREMIER"];
-      const merge = ph(frame, d, 0.6, 0.82);
+      /* The chips fade out where they stand (a small inward drift, never
+       * enough to touch), and only then does the trust card fade in. */
+      const chipsOut = ph(frame, d, 0.58, 0.66);
+      const cardIn = ph(frame, d, 0.66, 0.78);
       const pulse = 0.5 + 0.5 * Math.sin(frame / 8);
       return (
         <Wrap gap={24}>
@@ -1177,15 +1184,15 @@ export const QwertyScene: React.FC<QwertySceneProps> = (p) => {
           <div style={{ position: "relative", width: 1500, height: 190 }}>
             {makers.map((m, i) => {
               const x0 = i * 304;
-              const x1 = 450 + i * 12;
-              const x = x0 + (x1 - x0) * merge;
+              const x = x0 + (610 - x0) * 0.05 * chipsOut;
+              if (chipsOut > 0.99) return null;
               return (
                 <div
                   key={m}
                   style={{
                     position: "absolute",
                     left: x,
-                    top: 10 + merge * 20,
+                    top: 20,
                     width: 280,
                     padding: "14px 0",
                     textAlign: "center",
@@ -1195,7 +1202,7 @@ export const QwertyScene: React.FC<QwertySceneProps> = (p) => {
                     fontFamily: F.mono,
                     fontSize: 27,
                     color: C.text,
-                    opacity: 1 - merge * 0.85,
+                    opacity: 1 - chipsOut,
                   }}
                 >
                   {m}
@@ -1205,20 +1212,23 @@ export const QwertyScene: React.FC<QwertySceneProps> = (p) => {
             <div
               style={{
                 position: "absolute",
-                left: 400,
+                left: 250,
                 top: 0,
-                width: 700,
-                padding: "22px 0",
+                width: 1000,
+                padding: "22px 30px",
+                boxSizing: "border-box",
                 textAlign: "center",
                 borderRadius: 16,
                 background: C.panel,
                 border: `3px solid ${C.cyan}`,
                 boxShadow: `0 0 ${30 * pulse}px rgba(34,211,238,0.35)`,
-                opacity: merge,
+                opacity: cardIn,
               }}
             >
               <Big size={40}>Union Typewriter Company</Big>
-              <Small color={C.cyan}>1893 · FIVE MAKERS · ONE LAYOUT: QWERTY</Small>
+              <div style={{ whiteSpace: "nowrap" }}>
+                <Small color={C.cyan}>1893 · FIVE MAKERS · ONE LAYOUT: QWERTY</Small>
+              </div>
             </div>
           </div>
           <div style={{ display: "flex", gap: 18 }}>
@@ -1231,19 +1241,23 @@ export const QwertyScene: React.FC<QwertySceneProps> = (p) => {
 
     /* s13 — the road from the workshop to the phone. */
     case "teletype": {
+      /* The chain starts at the workshop (alphabetical keys) and shows the
+       * order fixed only from the settled c.1882 layout on, matching s03,
+       * s07 and s09. */
       const W = 1560;
       const H = 420;
       const nodes = [
-        { y: "1868", t: "MILWAUKEE", t2: "WORKSHOP" },
-        { y: "1874", t: "REMINGTON", t2: "FACTORY" },
-        { y: "1910s", t: "TELETYPE", t2: "MACHINES" },
-        { y: "1940s–70s", t: "COMPUTER", t2: "TERMINALS" },
-        { y: "TODAY", t: "LAPTOP", t2: "& PHONE" },
+        { y: "1868", t: "MILWAUKEE", t2: "ALPHABETICAL", keys: "ABCDEF", dev: "paper" },
+        { y: "c.1882", t: "QWERTY", t2: "SETTLED", keys: "QWERTY", dev: "paper" },
+        { y: "1910s", t: "TELETYPE", t2: "MACHINES", keys: "QWERTY", dev: "roll" },
+        { y: "1940s–70s", t: "COMPUTER", t2: "TERMINALS", keys: "QWERTY", dev: "screen" },
+        { y: "TODAY", t: "LAPTOP", t2: "& PHONE", keys: "QWERTY", dev: "phone" },
       ];
-      const nx = (i: number) => 140 + i * 320;
+      const nx = (i: number) => 150 + i * 315;
       const travel = (frame / (d * 0.5)) % 1;
       const px = nx(0) + travel * (nx(4) - nx(0));
       const reached = lin(frame, d, 0.0, 0.85) * 4;
+      const typingKey = Math.floor(frame / 7) % 6;
       return (
         <Wrap gap={24}>
           <Kicker text="FROM A WORKSHOP TO YOUR PHONE" />
@@ -1254,32 +1268,40 @@ export const QwertyScene: React.FC<QwertySceneProps> = (p) => {
             {nodes.map((n, i) => {
               const on = reached >= i - 0.05;
               const x = nx(i);
+              const old = i === 0;
+              const accent = old ? C.amber : C.cyan;
               return (
                 <g key={i}>
-                  <rect x={x - 120} y={70} width={240} height={160} rx={18} fill={C.panel} stroke={on ? C.cyan : C.panelEdge} strokeWidth={2.5} />
-                  {i < 4 ? (
-                    Array.from({ length: 3 }, (_, r) =>
-                      Array.from({ length: 6 - r }, (_, c) => (
-                        <rect key={`${r}-${c}`} x={x - 92 + r * 14 + c * 32} y={100 + r * 34} width={26} height={26} rx={4} fill={on && (c + r + Math.floor(frame / 6)) % 5 === 0 ? C.cyan : "#1E2230"} />
-                      )),
-                    )
+                  <rect x={x - 130} y={70} width={260} height={160} rx={n.dev === "phone" ? 30 : 18} fill={C.panel} stroke={on ? accent : C.panelEdge} strokeWidth={2.5} />
+                  {n.dev === "screen" || n.dev === "phone" ? (
+                    <g>
+                      <rect x={x - 100} y={84} width={200} height={56} rx={8} fill="#0B0D14" stroke={on ? C.dim : C.panelEdge} strokeWidth={2} />
+                      <rect x={x - 86 + ((frame / 6) % 8) * 10} y={102} width={8} height={20} fill={C.cyan} opacity={on && Math.floor(frame / 10) % 2 === 0 ? 0.9 : 0.15} />
+                    </g>
                   ) : (
                     <g>
-                      <rect x={x - 48} y={82} width={96} height={136} rx={14} fill="#0B0D14" stroke={on ? C.cyan : C.dim} strokeWidth={3} />
-                      {Array.from({ length: 3 }, (_, r) =>
-                        Array.from({ length: 5 }, (_, c) => (
-                          <rect key={`${r}-${c}`} x={x - 38 + c * 16} y={160 + r * 16} width={12} height={12} rx={2} fill={on && (c + r + Math.floor(frame / 6)) % 4 === 0 ? C.cyan : "#2A2E3A"} />
-                        )),
-                      )}
+                      <rect x={x - 80} y={84} width={160} height={56} rx={4} fill={on ? "#D9DCE5" : "#2A2E3A"} opacity={0.85} />
+                      {n.dev === "roll" ? <rect x={x - 96} y={136} width={192} height={10} rx={5} fill={C.dim} /> : null}
                     </g>
                   )}
-                  <text x={x} y={290} textAnchor="middle" fill={on ? C.cyan : C.dim} fontFamily={F.mono} fontWeight={700} fontSize={30}>
+                  {n.keys.split("").map((ch, c) => {
+                    const lit = on && c === typingKey;
+                    return (
+                      <g key={c}>
+                        <rect x={x - 111 + c * 38} y={158} width={34} height={38} rx={5} fill={lit ? accent : "#1E2230"} stroke={C.panelEdge} strokeWidth={1.5} />
+                        <text x={x - 94 + c * 38} y={186} textAnchor="middle" fill={lit ? C.bg : on ? C.text : C.dim} fontFamily={F.mono} fontWeight={700} fontSize={26}>
+                          {ch}
+                        </text>
+                      </g>
+                    );
+                  })}
+                  <text x={x} y={290} textAnchor="middle" fill={on ? accent : C.dim} fontFamily={F.mono} fontWeight={700} fontSize={30}>
                     {n.y}
                   </text>
                   <text x={x} y={334} textAnchor="middle" fill={on ? C.text : C.dim} fontFamily={F.mono} fontSize={27}>
                     {n.t}
                   </text>
-                  <text x={x} y={370} textAnchor="middle" fill={on ? C.text : C.dim} fontFamily={F.mono} fontSize={27}>
+                  <text x={x} y={370} textAnchor="middle" fill={on ? (old ? C.amber : C.text) : C.dim} fontFamily={F.mono} fontSize={27}>
                     {n.t2}
                   </text>
                 </g>
@@ -1287,7 +1309,7 @@ export const QwertyScene: React.FC<QwertySceneProps> = (p) => {
             })}
           </svg>
           <div style={{ display: "flex", gap: 18, alignItems: "center" }}>
-            <Big size={38}>Same letter order the whole way.</Big>
+            <Big size={38}>Same letter order from c.1882 on.</Big>
             <Tag text="TELETYPE DATES · YASUOKA" color={TAG.scholar} />
           </div>
         </Wrap>
