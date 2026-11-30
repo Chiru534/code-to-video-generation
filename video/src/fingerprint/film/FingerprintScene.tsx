@@ -251,8 +251,8 @@ const buildPrint = () => {
     if (rnd(k * 1.7 + 0.3) > 0.45) continue;
     const th = rnd(k * 5.1 + 2) * TAU;
     const [x, y] = ptOn(k, th);
-    if (!insideTip(x, y, 0.62)) continue;
-    const half = 8 / (k * SP);
+    if (!insideTip(x, y, 0.72)) continue;
+    const half = 13 / (k * SP);
     gaps[k].push({ mid: th, half });
     for (const e of [th - half, th + half]) {
       const [ex, ey] = ptOn(k, e);
@@ -263,9 +263,9 @@ const buildPrint = () => {
     if (rnd(k * 2.9 + 7) > 0.55) continue;
     const phi = rnd(k * 8.3 + 1) * TAU;
     const [x, y] = ptOn(k + 1, phi);
-    if (!insideTip(x, y, 0.62)) continue;
-    if (clash(k + 1, phi) || clash(k, phi)) continue;
-    const a = 11 / ((k + 1) * SP);
+    if (!insideTip(x, y, 0.72)) continue;
+    if (clash(k + 1, phi) || clash(k, phi) || clash(k + 2, phi) || clash(k - 1, phi)) continue;
+    const a = 15 / ((k + 1) * SP);
     gaps[k + 1].push({ mid: phi, half: a });
     const p0 = ptOn(k, phi - a);
     const pc = ptOn(k + 0.55, phi);
@@ -314,8 +314,8 @@ const PRINT = buildPrint();
 const MIN = PRINT.minutiae;
 
 const MinMark: React.FC<{ m: Minutia; s: number; q: number }> = ({ m, s, q }) => {
-  const w = 2.6 / s;
-  const r = 7 / s;
+  const w = Math.max(1.4, 2.2 / s);
+  const r = 4.3;
   const col = m.kind === "end" ? C.amber : C.green;
   const rad = (m.ang * Math.PI) / 180;
   return (
@@ -328,8 +328,8 @@ const MinMark: React.FC<{ m: Minutia; s: number; q: number }> = ({ m, s, q }) =>
       <line
         x1={m.x}
         y1={m.y}
-        x2={m.x + Math.cos(rad) * r * 2.6}
-        y2={m.y + Math.sin(rad) * r * 2.6}
+        x2={m.x + Math.cos(rad) * r * 2.3}
+        y2={m.y + Math.sin(rad) * r * 2.3}
         stroke={col}
         strokeWidth={w}
         strokeLinecap="round"
@@ -573,11 +573,11 @@ export const FingerprintScene: React.FC<FingerprintSceneProps> = (p) => {
                 Only a mathematical representation is kept.
               </div>
               <div>
-                <Tag text="VENDOR DOCS · APPLE SUPPORT: ABOUT TOUCH ID" at={0.36 * d} />
+                <Tag text="VENDOR DOCS · APPLE SUPPORT" at={0.36 * d} />
               </div>
             </div>
           </div>
-          <Note at={0.5 * d}>THE PHOTO IS A STEP ALONG THE WAY. IT IS NOT WHAT GETS SAVED.</Note>
+          <Note at={0.42 * d}>THE PHOTO IS A STEP ALONG THE WAY. IT IS NOT WHAT GETS SAVED.</Note>
         </Wrap>
       );
     }
@@ -724,11 +724,11 @@ export const FingerprintScene: React.FC<FingerprintSceneProps> = (p) => {
             <div style={{ display: "flex", flexDirection: "column", gap: 18 }}>
               <StatBox label="RASTER SCAN" value="88 × 88 px" note="VENDOR DOCS · APPLE, 2014" color={C.cyan} at={0.1 * d} width={470} />
               <StatBox label="RESOLUTION" value="500 ppi" note="VENDOR DOCS · APPLE, 2014" color={C.cyan} at={0.18 * d} width={470} />
-              <StatBox label="AREA SEEN" value="≈ 4.5 mm" note="OUR ARITHMETIC · 88 ÷ 500 IN" color={C.amber} at={0.26 * d} width={470} />
+              <StatBox label="SQUARE SEEN" value="≈ 4.5 mm" note="OUR ARITHMETIC" color={C.amber} at={0.26 * d} width={470} />
             </div>
           </div>
           <Note at={0.3 * d}>
-            APPLE iOS SECURITY GUIDE, FEB 2014. EACH PIXEL IS A CHARGE READING, NOT A PHOTO.
+            APPLE iOS SECURITY GUIDE, FEB 2014 · 88 PX ÷ 500 PPI ≈ 0.18 IN ≈ 4.5 MM · CHARGE, NOT LIGHT
           </Note>
         </Wrap>
       );
@@ -976,7 +976,7 @@ export const FingerprintScene: React.FC<FingerprintSceneProps> = (p) => {
             {panel("dry", 2)}
           </div>
           <Note at={0.25 * d}>WET: SALTY WATER IN THE VALLEYS CONDUCTS BETTER THAN SKIN. EVERY PLATE READS HIGH.</Note>
-          <Note at={0.55 * d} color={C.amber}>DRY: THE OUTER SKIN BARELY CONDUCTS. RIDGES READ LIKE VALLEYS.</Note>
+          <Note at={0.46 * d} color={C.amber}>DRY: THE OUTER SKIN BARELY CONDUCTS. RIDGES READ LIKE VALLEYS.</Note>
           <Tag text="PATENT RECORD · IDEX, US 7,606,398: SENSOR FOR WET AND DRY FINGERS" at={0.3 * d} />
         </Wrap>
       );
@@ -1020,7 +1020,7 @@ export const FingerprintScene: React.FC<FingerprintSceneProps> = (p) => {
             <Label text="WHAT APPLE LISTS AS AFFECTING TOUCH ID" color={C.text} size={28} />
             <div style={{ display: "flex", gap: 16 }}>
               {chips.map((c, i) => {
-                const q = prog(frame, (0.4 + i * 0.04) * d, 14);
+                const q = prog(frame, (0.28 + i * 0.025) * d, 14);
                 const hot = c === "DRY SKIN";
                 return (
                   <div
@@ -1042,7 +1042,7 @@ export const FingerprintScene: React.FC<FingerprintSceneProps> = (p) => {
                 );
               })}
             </div>
-            <Tag text="VENDOR DOCS · APPLE SUPPORT: IF TOUCH ID ISN'T WORKING" at={0.45 * d} />
+            <Tag text="VENDOR DOCS · APPLE SUPPORT: IF TOUCH ID ISN'T WORKING" at={0.34 * d} />
           </div>
         </Wrap>
       );
@@ -1134,7 +1134,7 @@ export const FingerprintScene: React.FC<FingerprintSceneProps> = (p) => {
         {
           year: "1892",
           title: "Galton's Finger Prints",
-          detail: "RIDGE DETAILS AS IDENTITY",
+          detail: "RIDGE DETAILS",
           tag: "BOOK · MACMILLAN, LONDON",
         },
         {
@@ -1156,7 +1156,7 @@ export const FingerprintScene: React.FC<FingerprintSceneProps> = (p) => {
           <Head text="WHERE MINUTIAE COME FROM" />
           <div style={{ display: "flex", gap: 40 }}>
             {nodes.map((n, i) => {
-              const q = prog(frame, (0.04 + i * 0.2) * d, 18);
+              const q = prog(frame, (0.04 + i * 0.14) * d, 18);
               return (
                 <div
                   key={n.year}
@@ -1206,7 +1206,7 @@ export const FingerprintScene: React.FC<FingerprintSceneProps> = (p) => {
                   </svg>
                   <Label text={n.detail} color={C.dim} size={26} />
                   <div>
-                    <Tag text={n.tag} at={(0.1 + i * 0.2) * d} color={i === 0 ? C.amber : C.cyan} />
+                    <Tag text={n.tag} at={(0.08 + i * 0.14) * d} color={i === 0 ? C.amber : C.cyan} />
                   </div>
                 </div>
               );
@@ -1219,7 +1219,7 @@ export const FingerprintScene: React.FC<FingerprintSceneProps> = (p) => {
             ))}
             <circle cx={253 + travel * 1094} cy={30} r={7} fill={C.text} />
           </svg>
-          <Note at={0.5 * d}>EXAMINERS STILL CALL THESE POINTS &quot;GALTON DETAILS&quot;.</Note>
+          <Note at={0.4 * d}>EXAMINERS STILL CALL THESE POINTS &quot;GALTON DETAILS&quot;.</Note>
         </Wrap>
       );
     }
@@ -1311,7 +1311,7 @@ export const FingerprintScene: React.FC<FingerprintSceneProps> = (p) => {
               ["APPLE", 200],
               ["BACKUPS", 360],
             ].map(([t, y]) => (
-              <g key={t as string} opacity={prog(frame, 0.55 * d, 18)}>
+              <g key={t as string} opacity={prog(frame, 0.4 * d, 18)}>
                 <line x1={1220} y1={(y as number) + 40} x2={1360} y2={(y as number) + 40} stroke={C.dim} strokeWidth={2} strokeDasharray="6 8" />
                 <rect x={1360} y={y as number} width={260} height={80} rx={14} fill={C.panel} stroke={C.panelEdge} strokeWidth={2} />
                 <text x={1490} y={(y as number) + 50} textAnchor="middle" fill={C.dim} fontFamily={F.mono} fontSize={28}>
@@ -1321,7 +1321,7 @@ export const FingerprintScene: React.FC<FingerprintSceneProps> = (p) => {
                 <line x1={1311} y1={(y as number) + 22} x2={1275} y2={(y as number) + 58} stroke={C.red} strokeWidth={5} />
               </g>
             ))}
-            <g opacity={prog(frame, 0.62 * d, 18)}>
+            <g opacity={prog(frame, 0.44 * d, 18)}>
               <text x={1490} y={530} textAnchor="middle" fill={C.text} fontFamily={F.mono} fontSize={28}>
                 NEVER LEAVES
               </text>
@@ -1338,14 +1338,14 @@ export const FingerprintScene: React.FC<FingerprintSceneProps> = (p) => {
     /* ---------------------------------------------------------------- s12 */
     case "score": {
       const s = 1.38;
-      const ox = 330;
+      const ox = 300;
       const oy = 330;
       const WIN = { cx: 8, cy: 25, half: 80 };
       const inWin = MIN.filter((m) => Math.abs(m.x - WIN.cx) < WIN.half && Math.abs(m.y - WIN.cy) < WIN.half);
       const al = ph(frame, d, 0.12, 0.5);
       const jit = (1 - al) * 1 + 0.25;
       const rot = ((1 - al) * 22 * Math.PI) / 180;
-      const tx = (1 - al) * 330 + Math.sin(frame / 13) * 3 * jit;
+      const tx = (1 - al) * 200 + Math.sin(frame / 13) * 3 * jit;
       const ty = (1 - al) * -40 + Math.cos(frame / 17) * 3 * jit;
       const place = (x: number, y: number): [number, number] => {
         const dx = x - WIN.cx;
@@ -1368,7 +1368,7 @@ export const FingerprintScene: React.FC<FingerprintSceneProps> = (p) => {
         <Wrap gap={22}>
           <Head text="UNLOCKING IS A SCORE" />
           <div style={{ display: "flex", gap: 40, alignItems: "center" }}>
-            <svg viewBox="0 0 900 660" width={900} height={660}>
+            <svg viewBox="0 0 720 660" width={720} height={660}>
               <ellipse cx={ox} cy={oy} rx={FW * s} ry={FH * s} fill="rgba(244,114,182,0.04)" stroke="rgba(244,114,182,0.4)" strokeWidth={2} />
               <g transform={`translate(${ox} ${oy}) scale(${s})`}>
                 {MIN.map((m, i) => (
@@ -1390,7 +1390,7 @@ export const FingerprintScene: React.FC<FingerprintSceneProps> = (p) => {
                   </g>
                 );
               })}
-              <text x={Math.min(840, corners[1][0])} y={Math.max(34, corners[0][1] - 16)} textAnchor="end" fill={C.amber} fontFamily={F.mono} fontSize={26} letterSpacing="0.08em">
+              <text x={Math.min(700, corners[1][0])} y={Math.max(34, corners[0][1] - 16)} textAnchor="end" fill={C.amber} fontFamily={F.mono} fontSize={26} letterSpacing="0.08em">
                 TODAY&apos;S PRESS
               </text>
             </svg>
@@ -1415,7 +1415,7 @@ export const FingerprintScene: React.FC<FingerprintSceneProps> = (p) => {
                 {fill >= TH ? "Above the line: unlock" : "Scoring…"}
               </div>
               <div>
-                <Tag text="VENDOR DOCS · APPLE: SENSOR READS SMALL SECTIONS" at={0.2 * d} />
+                <Tag text="VENDOR DOCS · APPLE SUPPORT" at={0.2 * d} />
               </div>
             </div>
           </div>
@@ -1430,7 +1430,7 @@ export const FingerprintScene: React.FC<FingerprintSceneProps> = (p) => {
       const cell = 2.6;
       const W = COLS * cell;
       const H = ROWS * cell;
-      const five = ph(frame, d, 0.55, 0.65);
+      const five = ph(frame, d, 0.4, 0.48);
       const picks = Array.from({ length: 5 }, (_, i) => [
         Math.floor(rnd(i * 4.1 + 9) * COLS),
         Math.floor(rnd(i * 7.7 + 3) * ROWS),
@@ -1464,7 +1464,7 @@ export const FingerprintScene: React.FC<FingerprintSceneProps> = (p) => {
             </div>
             <div style={{ display: "flex", flexDirection: "column", gap: 20 }}>
               <StatBox label="ONE FINGER ENROLLED" value="< 1 in 50,000" note="VENDOR DOCS · APPLE" color={C.cyan} at={0.08 * d} width={720} valueSize={64} />
-              <StatBox label="FIVE FINGERS ENROLLED" value="up to 1 in 10,000" note="VENDOR DOCS · APPLE" color={C.amber} at={0.5 * d} width={720} valueSize={64} />
+              <StatBox label="FIVE FINGERS ENROLLED" value="up to 1 in 10,000" note="VENDOR DOCS · APPLE" color={C.amber} at={0.4 * d} width={720} valueSize={64} />
               <Label text="5 IN 50,000 = 1 IN 10,000 · OUR ARITHMETIC" color={C.dim} />
             </div>
           </div>
