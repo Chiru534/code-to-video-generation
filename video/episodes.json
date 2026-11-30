@@ -426,7 +426,7 @@
     "style": "film"
   },
   "battery-overnight": {
-    "title": "Why Your Phone Battery Drains Overnight",
+    "title": "Your Phone Isn't Asleep Overnight. It Wakes Up Thousands of Times.",
     "srcDir": "src/overnight/film",
     "audioDir": "public/audio/overnight-film",
     "composition": "OvernightFilm",
@@ -448,7 +448,7 @@
     "style": "film"
   },
   "gpu-how": {
-    "title": "How a GPU Actually Works",
+    "title": "A GPU Isn't a Faster Processor. It's One That Never Waits.",
     "srcDir": "src/gpu/film",
     "audioDir": "public/audio/gpu-film",
     "composition": "GpuFilm",
@@ -459,7 +459,7 @@
     "style": "film"
   },
   "qwerty": {
-    "title": "Why the Keyboard Is QWERTY",
+    "title": "QWERTY Wasn't Designed to Slow You Down. It's an Accident That Stuck.",
     "srcDir": "src/qwerty/film",
     "audioDir": "public/audio/qwerty-film",
     "composition": "QwertyFilm",
@@ -481,7 +481,7 @@
     "style": "film"
   },
   "ctrl-alt-del": {
-    "title": "Why Ctrl+Alt+Delete",
+    "title": "Ctrl+Alt+Delete Isn't a Panic Button. It's Proof You're Talking to Windows.",
     "srcDir": "src/cad/film",
     "audioDir": "public/audio/cad-film",
     "composition": "CtrlAltDelFilm",
