@@ -816,7 +816,12 @@ export const GpuScene: React.FC<GpuSceneProps> = (p) => {
       );
       /* mini 3: instructions reordered */
       const swap = (Math.floor(frame / 40) % 2) === 1;
-      const k = prog(frame % 40, 0, 16);
+      /* Sequenced swap: lift (0-0.3), slide (0.3-0.7), drop (0.7-1).
+       * Chips only move sideways while fully separated vertically
+       * (2 x 28 = 56 px > 46 px chip + gap), so outlines never cross. */
+      const sw = clamp01((frame % 40) / 26);
+      const lifted = sw < 0.3 ? prog(sw, 0, 0.3) : sw < 0.7 ? 1 : 1 - prog(sw, 0.7, 0.3);
+      const k = sw < 0.3 ? 0 : sw < 0.7 ? prog(sw, 0.3, 0.4) : 1;
       const orderA = [0, 1, 2, 3];
       const orderB = [1, 0, 3, 2];
       const miniOoo = (
@@ -826,7 +831,7 @@ export const GpuScene: React.FC<GpuSceneProps> = (p) => {
             const to = (swap ? orderB : orderA).indexOf(i);
             const pos = from + (to - from) * k;
             /* swapping chips pass over/under each other, never through */
-            const lift = from === to ? 0 : Math.sin(k * Math.PI) * 26 * (to > from ? -1 : 1);
+            const lift = from === to ? 0 : lifted * 28 * (to > from ? -1 : 1);
             return (
               <g key={i}>
                 <rect x={8 + pos * 55} y={32 + lift} width={46} height={46} rx={6} fill={AMBER_FILL} stroke={C.amber} />
@@ -1383,10 +1388,14 @@ export const GpuScene: React.FC<GpuSceneProps> = (p) => {
             </div>
           </div>
           <div style={{ display: "flex", gap: 28 }}>
-            <Stat label="ACTIVE LANES" value="16 / 32" note="50% · OUR ARITHMETIC" color={C.amber} at={d * 0.35} width={520} />
-            <Stat label="TIME" value="2 passes, not 1" note="EQUAL PATHS · OUR ARITHMETIC" color={C.red} at={d * 0.42} width={620} />
+            <div style={{ opacity: 0.4 + 0.6 * prog(frame, d * 0.3, 16) }}>
+              <Stat label="ACTIVE LANES" value="16 / 32" note="50% · OUR ARITHMETIC" color={C.amber} at={4} width={520} />
+            </div>
+            <div style={{ opacity: 0.4 + 0.6 * prog(frame, d * 0.42, 16) }}>
+              <Stat label="TIME" value="2 passes, not 1" note="EQUAL PATHS · OUR ARITHMETIC" color={C.red} at={10} width={620} />
+            </div>
           </div>
-          <Note at={d * 0.15}>
+          <Note at={8}>
             “THE WARP EXECUTES EACH BRANCH PATH TAKEN, DISABLING THREADS THAT ARE NOT ON THAT PATH.”
             <br />
             CUDA C++ PROGRAMMING GUIDE §4.1
