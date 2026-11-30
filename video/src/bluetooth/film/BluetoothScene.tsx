@@ -161,9 +161,12 @@ const Strip: React.FC<{
   );
 };
 
-/* A dot that hops, with a short trail. The real rate is 1,600 hops a second;
- * at 30 fps that is 53 hops per frame, so the animation is slowed to a
- * readable rate and labelled as a diagram. */
+/* A dot that hops. The real rate is 1,600 hops a second; at 30 fps that is
+ * 53 hops per frame, so the animation is slowed to a readable rate and
+ * labelled as a diagram.
+ *
+ * No motion trail: a hop is a teleport, not a slide. A trail drawn between
+ * two far-apart channels reads as two dots and looks like a defect. */
 const hopAt = (k: number) => Math.floor(rnd(k * 7.3 + 1.7) * NCH);
 
 const HopDot: React.FC<{
@@ -172,7 +175,9 @@ const HopDot: React.FC<{
   hopsPerSecond?: number;
   stateOf?: (i: number) => "ok" | "wifi" | "bad";
   onlyOk?: boolean;
-}> = ({ width, y, hopsPerSecond = 9, stateOf, onlyOk = false }) => {
+  markTop?: number;
+  markH?: number;
+}> = ({ width, y, hopsPerSecond = 9, stateOf, onlyOk = false, markTop, markH }) => {
   const frame = useCurrentFrame();
   const pad = 24;
   const span = width - pad * 2;
@@ -188,31 +193,23 @@ const HopDot: React.FC<{
     }
   }
   const cx = pad + idx * step;
-  const trail = [1, 2, 3, 4].map((b) => {
-    let t = hopAt(k - b);
-    if (onlyOk && stateOf) {
-      let guard = 0;
-      while (stateOf(t) === "bad" && guard < NCH) {
-        t = (t + 1) % NCH;
-        guard++;
-      }
-    }
-    return pad + t * step;
-  });
+  const pulse = 1 + 0.18 * Math.sin(frame * 0.5);
   return (
     <g>
-      {trail.map((tx, i) => (
-        <circle
-          key={i}
-          cx={tx}
-          cy={y}
-          r={7 - i}
+      {markTop !== undefined && markH ? (
+        <rect
+          x={cx - 5}
+          y={markTop}
+          width={10}
+          height={markH}
+          rx={3}
           fill={C.cyan}
-          opacity={0.28 - i * 0.05}
+          opacity={0.22}
         />
-      ))}
-      <circle cx={cx} cy={y} r={22} fill={C.cyan} opacity={0.12} />
+      ) : null}
+      <circle cx={cx} cy={y} r={22 * pulse} fill={C.cyan} opacity={0.13} />
       <circle cx={cx} cy={y} r={9} fill={C.cyan} />
+      <circle cx={cx} cy={y} r={3.4} fill={C.bg} opacity={0.55} />
     </g>
   );
 };
@@ -292,6 +289,9 @@ export const BluetoothScene: React.FC<BluetoothSceneProps> = (p) => {
 
     case "assumption": {
       const strike = prog(frame, 0.4 * d, 20);
+      /* Illustrative packet losses: the point is that loss happens with the
+       * phone sitting still, so distance cannot be the whole story. */
+      const packets = Array.from({ length: 44 }, (_, i) => rnd(i * 3.1 + 5) < 0.24);
       return (
         <Wrap>
           <Kicker text="THE MODEL MOST PEOPLE CARRY" />
@@ -309,16 +309,29 @@ export const BluetoothScene: React.FC<BluetoothSceneProps> = (p) => {
               }}
             >
               <Label text="THE ASSUMED MODEL" color={C.dim} />
-              <div
-                style={{
-                  fontFamily: F.sans,
-                  fontSize: 34,
-                  fontWeight: 800,
-                  color: C.text,
-                  marginTop: 18,
-                }}
-              >
-                Closer is stronger
+              <div style={{ position: "relative", display: "inline-block", marginTop: 18 }}>
+                <div
+                  style={{
+                    fontFamily: F.sans,
+                    fontSize: 34,
+                    fontWeight: 800,
+                    color: C.text,
+                  }}
+                >
+                  Closer is stronger
+                </div>
+                <div
+                  style={{
+                    position: "absolute",
+                    left: -6,
+                    right: -6,
+                    top: "52%",
+                    height: 4,
+                    background: C.red,
+                    transform: `scaleX(${strike})`,
+                    transformOrigin: "left center",
+                  }}
+                />
               </div>
               <svg viewBox="0 0 700 150" width={690} height={148}>
                 {Array.from({ length: 12 }, (_, i) => {
@@ -406,8 +419,50 @@ export const BluetoothScene: React.FC<BluetoothSceneProps> = (p) => {
                   </div>
                 ))}
               </div>
-            </div>
-          </div>
+              {/* packets, ten seconds, phone stationary */}
+              <div style={{ marginTop: 26 }}>
+                <div
+                  style={{
+                    fontFamily: F.mono,
+                    fontSize: 15,
+                    letterSpacing: "0.16em",
+                    color: C.faint,
+                    marginBottom: 8,
+                  }}
+                >
+                  PACKETS — PHONE SITTING STILL
+                </div>
+                <div style={{ display: "flex", alignItems: "flex-end", gap: 4, height: 58 }}>
+                  {packets.map((lost, i) => {
+                    const q = prog(frame, 26 + i * 0.6, 12);
+                    return (
+                      <div
+                        key={i}
+                        style={{
+                          flex: 1,
+                          height: lost ? 16 : 46,
+                          borderRadius: 2,
+                          background: lost ? C.red : C.cyan,
+                          opacity: (lost ? 0.85 : 0.55) * q,
+                        }}
+                      />
+                    );
+                  })}
+                </div>
+                <div
+                  style={{
+                    fontFamily: F.mono,
+                    fontSize: 15,
+                    letterSpacing: "0.12em",
+                    color: C.red,
+                    marginTop: 8,
+                    opacity: prog(frame, 40, 14),
+                  }}
+                >
+                  LOST WHILE NOTHING MOVED
+                </div>
+              </div>
+            </div>          </div>
           <Note at={34}>
             DISTANCE IS REAL. IT IS JUST NOT THE ONLY THING THAT REMOVES A PACKET.
           </Note>
@@ -437,6 +492,18 @@ export const BluetoothScene: React.FC<BluetoothSceneProps> = (p) => {
                 stroke="rgba(34,211,238,0.45)"
                 strokeWidth={2}
               />
+              {/* the 79 Bluetooth channels, drawn inside the band */}
+              {Array.from({ length: NCH }, (_, i) => (
+                <rect
+                  key={`ch-${i}`}
+                  x={x(2402 + i) - 2.5}
+                  y={86}
+                  width={5}
+                  height={78}
+                  fill={C.cyan}
+                  opacity={0.18}
+                />
+              ))}
               {/* three Wi-Fi channels */}
               {[
                 [2402, 2422, "CH 1"],
@@ -452,7 +519,7 @@ export const BluetoothScene: React.FC<BluetoothSceneProps> = (p) => {
                       width={x(b[1] as number) - x(b[0] as number)}
                       height={70}
                       rx={6}
-                      fill="rgba(167,139,250,0.22)"
+                      fill="rgba(167,139,250,0.16)"
                       stroke={C.violet}
                       strokeWidth={2}
                     />
@@ -576,7 +643,7 @@ export const BluetoothScene: React.FC<BluetoothSceneProps> = (p) => {
           </div>
           <svg viewBox={`0 0 ${W} 220`} width={W} height={220}>
             <Strip width={W} height={220} stateOf={() => "ok"} tickH={90} y={55} />
-            <HopDot width={W} y={100} hopsPerSecond={9} />
+            <HopDot width={W} y={100} hopsPerSecond={9} markTop={55} markH={90} />
             <text
               x={W / 2}
               y={196}
@@ -666,7 +733,7 @@ export const BluetoothScene: React.FC<BluetoothSceneProps> = (p) => {
           <Kicker text="ADAPTIVE FREQUENCY HOPPING" />
           <svg viewBox={`0 0 ${W} 220`} width={W} height={220}>
             <Strip width={W} height={220} stateOf={stateOf} tickH={90} y={50} />
-            <HopDot width={W} y={95} hopsPerSecond={9} stateOf={stateOf} onlyOk />
+            <HopDot width={W} y={95} hopsPerSecond={9} stateOf={stateOf} onlyOk markTop={50} markH={90} />
             <text
               x={W / 2}
               y={192}
@@ -803,113 +870,137 @@ export const BluetoothScene: React.FC<BluetoothSceneProps> = (p) => {
     }
 
     case "body": {
-      const rays = Array.from({ length: 16 }, (_, i) => i);
+      const W = 1400;
+      const H = 440;
+      const py = 210;
+      const bodyL = 545;
+      const bodyR = 855;
+      /* The bar drops as the body is pushed into the path, so the cause and
+       * the effect are visibly the same event. */
+      const drop = lin(frame, d, 0.15, 0.5);
       return (
         <Wrap>
           <Kicker text="THE SECOND CAUSE IS YOU" />
-          <svg viewBox="0 0 1180 540" width={1360} height={622}>
-            <rect
-              x={0}
-              y={0}
-              width={1180}
-              height={540}
-              rx={22}
-              fill="#07080C"
-              stroke={C.panelEdge}
+          <svg viewBox={`0 0 ${W} ${H}`} width={W} height={H}>
+            <line
+              x1={258}
+              y1={py}
+              x2={1195}
+              y2={py}
+              stroke="rgba(34,211,238,0.14)"
               strokeWidth={2}
             />
-            {/* torso, back pocket, phone */}
-            <path
-              d="M 300 120 C 250 150 236 230 240 330 C 243 430 252 500 258 540 L 470 540 C 476 500 484 430 487 330 C 491 230 477 150 427 120 Z"
-              fill="rgba(34,211,238,0.035)"
-              stroke="rgba(34,211,238,0.35)"
-              strokeWidth={3}
+            {/* the body: a slab standing in the path */}
+            <rect
+              x={bodyL}
+              y={70}
+              width={bodyR - bodyL}
+              height={280}
+              rx={18}
+              fill="rgba(34,211,238,0.055)"
+              stroke="rgba(34,211,238,0.42)"
+              strokeWidth={2}
+              strokeDasharray="7 7"
             />
             <text
-              x={363}
-              y={92}
+              x={(bodyL + bodyR) / 2}
+              y={112}
               textAnchor="middle"
-              fill={C.faint}
+              fill={C.cyan}
               fontFamily={F.mono}
-              fontSize={15}
+              fontSize={17}
               letterSpacing="0.16em"
             >
               MOSTLY WATER
             </text>
-            {/* phone in the pocket */}
-            <rect
-              x={300}
+            <text
+              x={(bodyL + bodyR) / 2}
               y={330}
-              width={92}
-              height={176}
+              textAnchor="middle"
+              fill={C.amber}
+              fontFamily={F.mono}
+              fontSize={15}
+              letterSpacing="0.12em"
+            >
+              ABSORBS 2.4 GHZ
+            </text>
+            {/* phone */}
+            <rect
+              x={170}
+              y={130}
+              width={84}
+              height={160}
               rx={14}
               fill="#0B0D14"
               stroke={C.panelEdge}
               strokeWidth={3}
             />
-            <rect
-              x={310}
-              y={342}
-              width={72}
-              height={152}
-              rx={8}
-              fill="rgba(34,211,238,0.08)"
-            />
-            <circle cx={346} cy={354} r={4} fill={C.cyan} />
-            {/* earbud on the far side */}
-            <g>
-              <circle cx={880} cy={196} r={26} fill="#0B0D14" stroke={C.cyan} strokeWidth={3} />
-              <circle cx={880} cy={196} r={9} fill={C.cyan} />
-              <text
-                x={880}
-                y={152}
-                textAnchor="middle"
-                fill={C.cyan}
-                fontFamily={F.mono}
-                fontSize={15}
-                letterSpacing="0.14em"
-              >
-                EARBUD
-              </text>
-            </g>
-            {/* the path, partly absorbed */}
-            {rays.map((i) => {
-              const t0 = 0.45 + (i / rays.length) * 0.2;
-              const ty = 160 + (i / (rays.length - 1)) * 250;
-              const t = (frame * 0.012 + i * 0.06) % 1;
-              const x = 392 + (880 - 392) * t;
-              const y = 400 + (ty - 400) * t;
-              const dim = t > t0 ? 0.25 : 0.9;
-              return (
-                <g key={i}>
-                  <line
-                    x1={392}
-                    y1={400}
-                    x2={880}
-                    y2={ty}
-                    stroke="rgba(34,211,238,0.10)"
-                    strokeWidth={1}
-                  />
-                  <circle cx={x} cy={y} r={3.4} fill={C.cyan} opacity={dim} />
-                </g>
-              );
-            })}
+            <rect x={180} y={142} width={64} height={136} rx={8} fill="rgba(34,211,238,0.08)" />
+            <circle cx={212} cy={152} r={4} fill={C.cyan} />
             <text
-              x={636}
-              y={466}
+              x={212}
+              y={318}
               textAnchor="middle"
-              fill={C.amber}
+              fill={C.faint}
               fontFamily={F.mono}
-              fontSize={16}
+              fontSize={15}
               letterSpacing="0.14em"
             >
-              THE BODY IS IN THE PATH
+              PHONE
             </text>
+            {/* earbud */}
+            <circle cx={1195} cy={py} r={26} fill="#0B0D14" stroke={C.cyan} strokeWidth={3} />
+            <circle cx={1195} cy={py} r={9} fill={C.cyan} />
+            <text
+              x={1195}
+              y={160}
+              textAnchor="middle"
+              fill={C.cyan}
+              fontFamily={F.mono}
+              fontSize={15}
+              letterSpacing="0.14em"
+            >
+              EARBUD
+            </text>
+            {/* packets crossing; they shrink and warm inside the body */}
+            {Array.from({ length: 10 }, (_, i) => {
+              const tt = (frame * 0.016 + i / 10) % 1;
+              const x = 258 + (1195 - 258) * tt;
+              const inside = x > bodyL && x < bodyR;
+              return (
+                <circle
+                  key={i}
+                  cx={x}
+                  cy={py}
+                  r={inside ? 2.4 : 4.6}
+                  fill={inside ? C.amber : C.cyan}
+                  opacity={inside ? 0.32 : 0.95}
+                />
+              );
+            })}
           </svg>
-          <div style={{ display: "flex", gap: 48 }}>
-            <Label text="2.4 GHZ" color={C.cyan} size={19} />
-            <Label text="ABSORBED BY WATER" color={C.amber} size={19} />
-            <Label text="SAME REASON A MICROWAVE HEATS FOOD" color={C.faint} size={19} />
+          <div style={{ width: 1060 }}>
+            <div style={{ display: "flex", justifyContent: "space-between", marginBottom: 8 }}>
+              <Label text="SIGNAL REACHING THE EARBUD" color={C.faint} size={16} />
+              <Label text="ATTENUATED · ILLUSTRATIVE" color={C.amber} size={16} />
+            </div>
+            <div
+              style={{
+                height: 24,
+                borderRadius: 6,
+                background: "rgba(255,255,255,0.06)",
+                overflow: "hidden",
+              }}
+            >
+              <div
+                style={{
+                  width: `${70 - 36 * drop}%`,
+                  height: 24,
+                  background: C.amber,
+                  opacity: 0.8,
+                }}
+              />
+            </div>
           </div>
           <Note at={26}>
             THE SAME FREQUENCY THAT HEATS YOUR LUNCH IS THE ONE CARRYING YOUR MUSIC.
