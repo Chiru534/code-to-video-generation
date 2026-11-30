@@ -5,10 +5,85 @@
   "speed": 0.95,
   "scenes": {
     "s01": {
-      "sec": 3.0,
-      "frames": 90,
-      "text": "Placeholder line."
+      "sec": 12.39,
+      "frames": 372,
+      "text": "You set your phone down at night, screen off, and by morning a chunk of the battery is gone. It did nothing. Or so it seems. A locked phone is not asleep. It wakes up thousands of times a night."
+    },
+    "s02": {
+      "sec": 10.27,
+      "frames": 308,
+      "text": "Most of us picture a light switch. Screen on, the phone is working. Screen off, it is sleeping. That is half right. The screen is off. The radio never is."
+    },
+    "s03": {
+      "sec": 12.5,
+      "frames": 375,
+      "text": "Start with the cellular modem. To ring you, the network has to find you, so an idle phone keeps listening on a schedule. On the network one study measured, it woke every one point two eight seconds."
+    },
+    "s04": {
+      "sec": 10.66,
+      "frames": 320,
+      "text": "Each listen lasts about forty milliseconds. Cheap, by design. But eight hours of it is over twenty-two thousand wake-ups, before a single app has done anything."
+    },
+    "s05": {
+      "sec": 15.46,
+      "frames": 464,
+      "text": "Then come the apps. Messages, mail and news all want to reach you instantly. If each kept its own connection open, the phone would never rest. So they share one: Firebase Cloud Messaging on Android, Apple's push service on iPhone."
+    },
+    "s06": {
+      "sec": 15.38,
+      "frames": 461,
+      "text": "But a notification is only the knock. Apps also wake themselves, to sync mail or back up a photo. On Android, a wake lock keeps the processor running with the screen off. Google flags apps whose wake locks add up to two hours a day."
+    },
+    "s07": {
+      "sec": 16.51,
+      "frames": 495,
+      "text": "Here is the surprise. The data is tiny. The cost is waking the radio. After even one small packet, it stays at high power in case more is coming. In a twenty twelve study of four G, that tail lasted eleven and a half seconds, at about a watt."
+    },
+    "s08": {
+      "sec": 14.35,
+      "frames": 430,
+      "text": "The same study priced one lonely packet. Over four G, it cost about twelve point eight joules. Over Wi-Fi, four hundredths of a joule. Apple's developer guide says it plainly: networking has a high fixed cost."
+    },
+    "s09": {
+      "sec": 13.62,
+      "frames": 409,
+      "text": "Now do the sum. One app checking in every five minutes, all night, wakes the radio ninety-six times. At those study numbers, that is about two percent of a typical battery. From one app, for almost no data."
+    },
+    "s10": {
+      "sec": 13.44,
+      "frames": 403,
+      "text": "Weak signal makes every wake dearer. The phone has to transmit louder, and resend what did not arrive. One study measured the same download costing fifty-two percent more energy on weak three G signal."
+    },
+    "s11": {
+      "sec": 14.42,
+      "frames": 433,
+      "text": "Weak signal changes the rules at rest, too. On a strong cell, the standard lets a phone skip measuring its neighbours. Below a threshold, it must measure them. A phone in a basement spends the night hunting for a better tower."
+    },
+    "s12": {
+      "sec": 16.4,
+      "frames": 492,
+      "text": "This is exactly why Google built Doze, in Android six, in twenty fifteen. When a phone sits unplugged, still, with the screen off, apps lose the network and their jobs wait. Maintenance windows open, further and further apart as the night goes on."
+    },
+    "s13": {
+      "sec": 14.4,
+      "frames": 432,
+      "text": "The idea is batching. Wake the radio once, let every app do its work together, and pay for one tail instead of ten. iPhones get there their own way: background apps are suspended, and the system decides when they refresh."
+    },
+    "s14": {
+      "sec": 11.98,
+      "frames": 359,
+      "text": "So what does not help? Swiping apps away. A suspended app is already frozen, and Apple's own advice is to close an app only if it stops responding. We have a short on that one."
+    },
+    "s15": {
+      "sec": 16.05,
+      "frames": 481,
+      "text": "What helps is fewer wake-ups. Find the app the battery screen says ran in the background, and restrict it, or turn off its background refresh. Wi-Fi at home takes that traffic off the cellular radio. In a dead zone, airplane mode stops the hunting."
+    },
+    "s16": {
+      "sec": 10.93,
+      "frames": 328,
+      "text": "So the phone on your nightstand is not sleeping. It is listening, checking in, and waking for every app that asks. The battery you lose overnight is the price of being reachable."
     }
   },
-  "totalFrames": 90
+  "totalFrames": 6562
 }
