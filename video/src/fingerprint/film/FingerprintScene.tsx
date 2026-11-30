@@ -315,7 +315,7 @@ const MIN = PRINT.minutiae;
 
 const MinMark: React.FC<{ m: Minutia; s: number; q: number }> = ({ m, s, q }) => {
   const w = Math.max(1.4, 2.2 / s);
-  const r = 4.3;
+  const r = Math.max(4.3, 6 / s);
   const col = m.kind === "end" ? C.amber : C.green;
   const rad = (m.ang * Math.PI) / 180;
   return (
@@ -1219,7 +1219,7 @@ export const FingerprintScene: React.FC<FingerprintSceneProps> = (p) => {
             ))}
             <circle cx={253 + travel * 1094} cy={30} r={7} fill={C.text} />
           </svg>
-          <Note at={0.4 * d}>EXAMINERS STILL CALL THESE POINTS &quot;GALTON DETAILS&quot;.</Note>
+          <Note at={0.4 * d}>MINUTIAE ARE ALSO KNOWN AS &quot;GALTON DETAILS&quot;.</Note>
         </Wrap>
       );
     }
