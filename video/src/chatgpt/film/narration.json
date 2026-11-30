@@ -2,9 +2,20 @@
   "voice": "af_heart",
   "speed": 0.95,
   "lines": [
-    {
-      "id": "s01",
-      "text": "Placeholder line."
-    }
+    {"id": "s01", "text": "You ask Chat G P T a question, and it seems to look up the answer and write it out. It does neither. It never holds a finished reply. It picks one piece of text, then the next. The answer only exists after the last piece."},
+    {"id": "s02", "text": "Most people picture a search engine with good manners: a stored answer, found and reworded. There is no stored answer. Even when it searches the web, the results are just more text placed in front of it, and the reply is built the same way."},
+    {"id": "s03", "text": "Start with what it reads. Your text is cut into tokens: words, pieces of words, punctuation. OpenAI's tokenizer for G P T 4 o and G P T 5 has about two hundred thousand of them. The one for G P T 4 had about one hundred thousand."},
+    {"id": "s04", "text": "The network does one thing with those tokens. It scores every token in that vocabulary, and the scores become probabilities. That is the whole output. Not a sentence. A list of chances for what comes next."},
+    {"id": "s05", "text": "Then one token is drawn from that list. Usually a likely one, but not always. A setting called temperature controls the draw. Turn it down, and the favourite almost always wins. Turn it up, and long shots get a chance. It is one reason the same question gets different replies."},
+    {"id": "s06", "text": "The chosen token is added to the end of the text, and everything goes back in. Another trip through every layer, another list of chances, another draw. A five hundred word reply is roughly seven hundred of these trips."},
+    {"id": "s07", "text": "The design comes from two papers. In twenty seventeen, researchers at Google introduced the transformer. In twenty eighteen, OpenAI trained one on a single task: read a huge amount of text, and predict the next token."},
+    {"id": "s08", "text": "Then they scaled it. G P T 3, in twenty twenty, had one hundred seventy-five billion parameters, trained on about three hundred billion tokens. For the models behind Chat G P T today, those numbers are not published."},
+    {"id": "s09", "text": "But a model trained only to continue text is not an assistant. It learned to predict the next token on a web page, and on a web page, a question is not always followed by an answer."},
+    {"id": "s10", "text": "So OpenAI added a second stage. About forty hired labelers wrote example answers and ranked the model's replies. The model was then tuned toward the replies people preferred. Chat G P T, launched in November twenty twenty-two, was trained the same way."},
+    {"id": "s11", "text": "The evidence is striking. Labelers preferred a tuned model with one point three billion parameters over the original G P T 3, with one hundred seventy-five billion. More than a hundred times smaller. The tuning did not add size. It changed which tokens were likely."},
+    {"id": "s12", "text": "Now the mistakes make sense. Nothing in that loop checks a fact. A true sentence and a fluent false one come from the same draw. When a fact is rare, like a stranger's birthday, the likeliest token can be wrong, and it sounds just as sure."},
+    {"id": "s13", "text": "OpenAI's own research, in twenty twenty-five, blames part of this on grading. A guess can score points. Saying I don't know scores zero. In one test, a model that almost never abstained got seventy-five percent wrong. One that abstained more often got twenty-six percent wrong."},
+    {"id": "s14", "text": "So use it the way it works. A reply is the likeliest continuation of your words, not a fact pulled from a shelf. Give it the source, and it continues from the source. Ask for a detail it never saw, and it still sounds sure. Check what matters."},
+    {"id": "s15", "text": "Chat G P T never had the answer waiting. It had a list of chances, two hundred thousand long, and it drew from it, one token at a time, until it drew the token that means stop."}
   ]
 }
