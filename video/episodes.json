@@ -437,7 +437,7 @@
     "style": "film"
   },
   "laptop-battery": {
-    "title": "Why Your Laptop Battery Wears Out",
+    "title": "Your Laptop Battery Isn't Only Wearing Out. It's Aging at 100%.",
     "srcDir": "src/laptopbattery/film",
     "audioDir": "public/audio/laptopbattery-film",
     "composition": "LaptopBatteryFilm",
