@@ -361,19 +361,8 @@ export const BluetoothScene: React.FC<BluetoothSceneProps> = (p) => {
                   DISTANCE →
                 </text>
               </svg>
-              <div
-                style={{
-                  position: "absolute",
-                  left: 24,
-                  right: 24,
-                  top: "56%",
-                  height: 4,
-                  background: C.red,
-                  transform: `scaleX(${strike})`,
-                  transformOrigin: "left center",
-                  opacity: 0.9,
-                }}
-              />
+              {/* the old strike-through lives on the headline above;
+               * a second red rule here read as a data line, so it is gone. */}
             </div>
 
             <div
