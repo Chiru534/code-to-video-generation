@@ -568,7 +568,7 @@ export const QwertyScene: React.FC<QwertySceneProps> = (p) => {
                   </Big>
                 </div>
                 <div style={{ marginTop: 12 }}>
-                  <Small size={28}>C. LATHAM SHOLES · CARLOS GLIDDEN · SAMUEL W. SOULE · MILWAUKEE</Small>
+                  <Small size={28}>C. L. SHOLES · C. GLIDDEN · S. W. SOULE · MILWAUKEE</Small>
                 </div>
               </div>
               <Tag text="PATENT RECORD" color={TAG.patent} />
@@ -671,10 +671,10 @@ export const QwertyScene: React.FC<QwertySceneProps> = (p) => {
             {/* receiver: a typewriter */}
             <rect x={1160} y={wy - 60} width={300} height={150} rx={16} fill="#10131B" stroke={C.cyan} strokeWidth={2.5} />
             {Array.from({ length: 3 }, (_, r) =>
-              Array.from({ length: 7 }, (_, c) => {
+              Array.from({ length: 6 }, (_, c) => {
                 const lit = (Math.floor(frame / 5) * 7 + r * 3 + c * 5) % 17 === 0;
                 return (
-                  <rect key={`${r}-${c}`} x={1182 + c * 38 + r * 10} y={wy - 40 + r * 38} width={30} height={30} rx={5} fill={lit ? C.cyan : "#1A1D27"} />
+                  <rect key={`${r}-${c}`} x={1186 + c * 40 + r * 12} y={wy - 40 + r * 38} width={30} height={30} rx={5} fill={lit ? C.cyan : "#1A1D27"} />
                 );
               }),
             )}
@@ -703,25 +703,32 @@ export const QwertyScene: React.FC<QwertySceneProps> = (p) => {
         const rx = 1240;
         const travel = 2.2; // seconds on the wire
         const n = Math.floor(sec * rate) + 1;
+        /* simulate: each word arrives after `travel` seconds and waits for
+         * the receiver, which handles one word per 1/consume seconds */
         let lastDone = -1;
-        const blocks: React.ReactNode[] = [];
-        let queue = 0;
+        const st: { born: number; arrive: number; done: number }[] = [];
         for (let i = 0; i < n; i++) {
           const born = i / rate;
           const arrive = born + travel;
           const start = Math.max(arrive, lastDone);
           const done = start + 1 / consume;
           lastDone = done;
-          if (sec < arrive) {
-            const x = 60 + ((sec - born) / travel) * (rx - 60 - 60);
-            blocks.push(<rect key={i} x={x} y={yy - 16} width={52} height={32} rx={6} fill={color} opacity={0.85} />);
-          } else if (sec < done) {
-            const pos = queue;
-            queue++;
-            const x = rx - 64 - pos * 58;
-            if (x > 60) blocks.push(<rect key={i} x={x} y={yy - 16} width={52} height={32} rx={6} fill={pos > 0 ? C.red : color} opacity={0.9} />);
-          }
+          st.push({ born, arrive, done });
         }
+        const waiting = st.filter((w) => sec >= w.arrive && sec < w.done);
+        const queue = waiting.length;
+        const blocks: React.ReactNode[] = [];
+        const slot = (k: number) => rx - 64 - k * 58;
+        waiting.forEach((w, k) => {
+          const x = slot(k);
+          if (x > 60) blocks.push(<rect key={`q${k}`} x={x} y={yy - 16} width={52} height={32} rx={6} fill={k > 0 ? C.red : color} opacity={0.9} />);
+        });
+        st.forEach((w, i) => {
+          if (sec >= w.arrive) return;
+          const tail = slot(queue) ;
+          const x = Math.min(60 + ((sec - w.born) / travel) * (rx - 124), tail);
+          blocks.push(<rect key={i} x={x} y={yy - 16} width={52} height={32} rx={6} fill={color} opacity={0.85} />);
+        });
         const backlog = Math.max(0, queue - 1);
         return (
           <g>
@@ -815,10 +822,10 @@ export const QwertyScene: React.FC<QwertySceneProps> = (p) => {
                 {row(80, z, "Z", C.cyan)}
                 {row(220, se, "S E", C.amber)}
                 <line x1={hx} y1={30} x2={hx} y2={270} stroke={C.text} strokeWidth={2} opacity={0.5} />
-                <text x={x0 + 6.5 * u} y={150} textAnchor="middle" fill={C.dim} fontFamily={F.mono} fontSize={26}>
-                  ↕ ONLY THE PAUSE DIFFERS
+                <text x={x0 + 5 * u} y={300} textAnchor="middle" fill={C.dim} fontFamily={F.mono} fontSize={26}>
+                  ONLY THE LAST PAUSE DIFFERS
                 </text>
-                <text x={W - 20} y={H - 10} textAnchor="end" fill={unsure ? C.cyan : C.amber} fontFamily={F.mono} fontWeight={700} fontSize={32}>
+                <text x={x0 + 10 * u + 40} y={162} textAnchor="start" fill={unsure ? C.cyan : C.amber} fontFamily={F.mono} fontWeight={700} fontSize={32}>
                   {unsure ? "Z … ?" : "S E … ?"}
                 </text>
               </svg>
@@ -928,8 +935,8 @@ export const QwertyScene: React.FC<QwertySceneProps> = (p) => {
             ))}
           </div>
           <Keys a={L1874} size={88} gap={12} W={W} H={H} look={look}>
-            <text x={r.x - 60} y={r.y + 82} textAnchor="end" fill={C.red} fontFamily={F.mono} fontWeight={700} fontSize={30}>
-              R IS STILL DOWN HERE →
+            <text x={r.x + 44} y={r.y + 82} textAnchor="end" fill={C.red} fontFamily={F.mono} fontWeight={700} fontSize={30}>
+              R IS STILL ON THE BOTTOM ROW ↑
             </text>
           </Keys>
           <div style={{ display: "flex", gap: 20, alignItems: "center", marginTop: 6 }}>
@@ -1047,7 +1054,7 @@ export const QwertyScene: React.FC<QwertySceneProps> = (p) => {
                   THE CLAIM · HISAO YAMADA, 1980
                 </Small>
                 <div style={{ margin: "8px 0 0" }}>
-                  <Big size={34}>Common pairs sit on opposite sides of the ring</Big>
+                  <Big size={34}>Common pairs were split across the ring</Big>
                 </div>
               </Card>
               <Card color={C.green} at={0.45 * d} pad="16px 26px">
@@ -1304,7 +1311,7 @@ export const QwertyScene: React.FC<QwertySceneProps> = (p) => {
       };
       const cards = [
         { y: "1936", t: "Dvorak patents his layout", tag: "PATENT RECORD", c: TAG.patent, at: 0.05 },
-        { y: "1944", t: "Navy study looks like a clear win; Liebowitz & Margolis say Dvorak ran it", tag: "DISPUTED", c: TAG.disputed, at: 0.3 },
+        { y: "1944", t: "Navy study: a clear win. Liebowitz & Margolis: Dvorak ran it", tag: "DISPUTED", c: TAG.disputed, at: 0.3 },
         { y: "1956", t: "Controlled GSA test by Earle Strong: switching did not pay off", tag: "GOVERNMENT STUDY", c: TAG.gov, at: 0.62 },
       ];
       return (
@@ -1330,7 +1337,7 @@ export const QwertyScene: React.FC<QwertySceneProps> = (p) => {
                 <Big size={42} mono color={c.c}>
                   {c.y}
                 </Big>
-                <div style={{ margin: "4px 0 10px", minHeight: 110 }}>
+                <div style={{ margin: "4px 0 10px", minHeight: 150 }}>
                   <Small color={C.text} size={27}>
                     {c.t}
                   </Small>
