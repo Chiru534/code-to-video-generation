@@ -299,7 +299,7 @@ const Plug: React.FC<{ gap: number; x: number; y: number }> = ({ gap, x, y }) =>
 /* The EPP register: 0 favours performance, 255 favours energy saving. */
 const EppGauge: React.FC<{
   width: number;
-  markers: { at: number; label: string; color: string }[];
+  markers: { at: number; label: string; color: string; anchor?: "start" | "middle" | "end" }[];
   needle?: number;
 }> = ({ width, markers, needle }) => {
   const H = 210;
@@ -328,9 +328,9 @@ const EppGauge: React.FC<{
           <line x1={xv(m.at)} y1={56} x2={xv(m.at)} y2={124} stroke={m.color} strokeWidth={5} />
           <circle cx={xv(m.at)} cy={56} r={9} fill={m.color} />
           <text
-            x={xv(m.at)}
+            x={xv(m.at) + (m.anchor === "end" ? 24 : m.anchor === "start" ? -24 : 0)}
             y={38}
-            textAnchor="middle"
+            textAnchor={m.anchor ?? "middle"}
             fill={m.color}
             fontFamily={F.mono}
             fontSize={26}
@@ -537,8 +537,12 @@ export const UnpluggedScene: React.FC<UnpluggedSceneProps> = (p) => {
       const H = 470;
       const flow = (frame % 60) / 60;
       const dotOn = (x1: number, y1: number, x2: number, y2: number, k: number) => {
+        /* ride the same cubic as the drawn link: controls at (520,y1), (520,y2) */
         const t = (flow + k) % 1;
-        return <circle cx={x1 + (x2 - x1) * t} cy={y1 + (y2 - y1) * t} r={8} fill={C.cyan} />;
+        const u = 1 - t;
+        const bx = u * u * u * x1 + 3 * u * u * t * 520 + 3 * u * t * t * 520 + t * t * t * x2;
+        const by = u * u * u * y1 + 3 * u * u * t * y1 + 3 * u * t * t * y2 + t * t * t * y2;
+        return <circle cx={bx} cy={by} r={8} fill={C.cyan} />;
       };
       const node = (
         x: number,
@@ -575,10 +579,10 @@ export const UnpluggedScene: React.FC<UnpluggedSceneProps> = (p) => {
                 Power mode
               </text>
               <text x={40} y={250} fill={C.cyan} fontFamily={F.mono} fontSize={26}>
-                × PLUGGED IN
+                · PLUGGED IN
               </text>
               <text x={40} y={290} fill={C.amber} fontFamily={F.mono} fontSize={26}>
-                × ON BATTERY
+                · ON BATTERY
               </text>
             </g>
             {/* links */}
@@ -647,7 +651,7 @@ export const UnpluggedScene: React.FC<UnpluggedSceneProps> = (p) => {
       /* Clock ramps after a burst of work arrives. ILLUSTRATIVE shapes. */
       const ramp = (k: number) => (t: number) => 1 - Math.exp(-t * k);
       const fast = ramp(9);
-      const slow = ramp(3.2);
+      const slow = ramp(2.2);
       const path = (fn: (t: number) => number, upto: number) =>
         Array.from({ length: 60 }, (_, i) => {
           const t = (i / 59) * upto;
@@ -662,13 +666,10 @@ export const UnpluggedScene: React.FC<UnpluggedSceneProps> = (p) => {
           <EppGauge
             width={1500}
             markers={[
-              { at: 76.5, label: "BEST PERFORMANCE 30% → 76.5", color: C.cyan },
-              { at: 153, label: "", color: C.amber },
+              { at: 76.5, label: "BEST PERFORMANCE 30% → 76.5", color: C.cyan, anchor: "end" },
+              { at: 153, label: "BETTER BATTERY 60% → 153", color: C.amber, anchor: "start" },
             ]}
           />
-          <div style={{ display: "flex", width: 1420, justifyContent: "flex-end", marginTop: -14 }}>
-            <Tag text="BETTER BATTERY 60% → 153" color={C.amber} />
-          </div>
           <svg viewBox={`0 0 ${W} ${H}`} width={W} height={H}>
             <line x1={x0} y1={yBot} x2={x1} y2={yBot} stroke="rgba(255,255,255,0.2)" strokeWidth={2} />
             <line x1={x0} y1={yTop} x2={x0} y2={yBot} stroke="rgba(255,255,255,0.2)" strokeWidth={2} />
@@ -680,10 +681,10 @@ export const UnpluggedScene: React.FC<UnpluggedSceneProps> = (p) => {
             </text>
             <path d={path(fast, upto)} stroke={C.cyan} strokeWidth={5} fill="none" />
             <path d={path(slow, upto)} stroke={C.amber} strokeWidth={5} fill="none" />
-            <text x={x0 + 0.55 * (x1 - x0)} y={yTop + 30} fill={C.cyan} fontFamily={F.mono} fontSize={26}>
+            <text x={x1} y={yTop - 12} textAnchor="end" fill={C.cyan} fontFamily={F.mono} fontSize={26}>
               EPP 76.5 · CLIMBS EAGERLY
             </text>
-            <text x={x0 + 0.55 * (x1 - x0)} y={yBot - 50} fill={C.amber} fontFamily={F.mono} fontSize={26}>
+            <text x={x1} y={yBot - 60} textAnchor="end" fill={C.amber} fontFamily={F.mono} fontSize={26}>
               EPP 153 · CLIMBS RELUCTANTLY
             </text>
           </svg>
@@ -705,13 +706,15 @@ export const UnpluggedScene: React.FC<UnpluggedSceneProps> = (p) => {
       const yPL2 = 90;
       const yPL1 = 270;
       const yIdle = 400;
-      const tCut = 0.48;
+      const rate = 1.45;
+      /* the burst ends exactly when the running average reaches PL1 */
+      const tCut = 0.08 - Math.log(1 - (yIdle - yPL1) / (yIdle - yPL2)) / rate;
       /* Power trace: idle, burst at PL2, then held at PL1. Average follows an
        * exponential moving average, as Intel's datasheet describes. */
       const powerAt = (t: number) => (t < 0.08 ? yIdle : t < tCut ? yPL2 : yPL1);
       const avgAt = (t: number) => {
         if (t < 0.08) return yIdle;
-        const k = 1 - Math.exp(-(t - 0.08) * 3.4);
+        const k = 1 - Math.exp(-(t - 0.08) * rate);
         const target = yIdle + (yPL2 - yIdle) * k;
         return Math.max(target, yPL1);
       };
@@ -907,7 +910,7 @@ export const UnpluggedScene: React.FC<UnpluggedSceneProps> = (p) => {
                   <rect x={x + 10} y={base - hc} width={95} height={hc} rx={6} fill={C.cyan} opacity={hl ? 0.95 : 0.55} />
                   <rect x={x + 125} y={base - hp} width={95} height={hp} rx={6} fill={C.amber} opacity={hl ? 0.95 : 0.55} />
                   <text x={x + 57} y={base - hc - 12} textAnchor="middle" fill={C.cyan} fontFamily={F.mono} fontSize={26}>
-                    {Math.round((pt.ghz / 1.6) * 100)}
+                    {+((pt.ghz / 1.6) * 100).toFixed(1)}
                   </text>
                   <text x={x + 172} y={base - hp - 12} textAnchor="middle" fill={C.amber} fontFamily={F.mono} fontSize={26}>
                     {Math.round(pt.rel * 100)}
@@ -1012,8 +1015,7 @@ export const UnpluggedScene: React.FC<UnpluggedSceneProps> = (p) => {
       const fpsCap = 0.45;
       const bars = Array.from({ length: 30 }, (_, i) => {
         const k = (i + Math.floor(frame / 3)) % 30;
-        const want = 0.55 + 0.4 * Math.abs(Math.sin(k * 1.7));
-        return Math.min(want, fpsCap);
+        return 0.55 + 0.4 * Math.abs(Math.sin(k * 1.7));
       });
       return (
         <Wrap gap={24}>
@@ -1072,12 +1074,33 @@ export const UnpluggedScene: React.FC<UnpluggedSceneProps> = (p) => {
           <Row gap={30}>
             <div style={{ width: 760 }}>
               <div style={{ display: "flex", justifyContent: "space-between", marginBottom: 8 }}>
-                <Cap text="FRAMES ON BATTERY" color={C.dim} />
+                <Cap text="FRAME RATE · DASHED = UNCAPPED" color={C.dim} />
                 <Cap text="CAPPED" color={C.amber} />
               </div>
               <div style={{ position: "relative", height: 110, display: "flex", alignItems: "flex-end", gap: 5 }}>
                 {bars.map((b, i) => (
-                  <div key={i} style={{ flex: 1, height: b * 110, background: C.amber, opacity: 0.75, borderRadius: 2 }} />
+                  <div key={i} style={{ flex: 1, height: b * 110, position: "relative" }}>
+                    <div
+                      style={{
+                        position: "absolute",
+                        inset: 0,
+                        border: `1px dashed ${C.faint}`,
+                        borderRadius: 2,
+                      }}
+                    />
+                    <div
+                      style={{
+                        position: "absolute",
+                        left: 0,
+                        right: 0,
+                        bottom: 0,
+                        height: fpsCap * 110,
+                        background: C.amber,
+                        opacity: 0.8,
+                        borderRadius: 2,
+                      }}
+                    />
+                  </div>
                 ))}
                 <div
                   style={{
@@ -1112,8 +1135,8 @@ export const UnpluggedScene: React.FC<UnpluggedSceneProps> = (p) => {
         <Wrap gap={26}>
           <Kick text="WHERE THE OLD BELIEF IS TRUE" />
           <Row gap={24}>
-            <Stat label="CPU MAX TURBO POWER" value="157 W" note="SPEC FIGURE · INTEL i9-14900HX" color={C.cyan} width={540} valueSize={64} />
-            <Stat label="GPU SUBSYSTEM POWER" value="≤ 150 W" note="SPEC FIGURE · NVIDIA RTX 4090 LAPTOP" color={C.violet} width={600} valueSize={64} at={10} />
+            <Stat label="CPU MAX TURBO POWER" value="157 W" note="SPEC FIGURE · INTEL i9-14900HX" color={C.cyan} width={620} valueSize={64} />
+            <Stat label="GPU SUBSYSTEM POWER" value="≤ 150 W" note="SPEC · NVIDIA RTX 4090 LAPTOP" color={C.violet} width={620} valueSize={64} at={10} />
           </Row>
           <div style={{ width: 1500 }}>
             <div style={{ display: "flex", justifyContent: "space-between", marginBottom: 10 }}>
@@ -1203,8 +1226,8 @@ export const UnpluggedScene: React.FC<UnpluggedSceneProps> = (p) => {
               </div>
               <div>
                 <div style={{ display: "flex", justifyContent: "space-between", marginBottom: 8 }}>
-                  <Cap text="PEAK LIMIT (PL4)" />
-                  <Cap text="LOWERED" color={C.amber} />
+                  <Cap text="PL4 PEAK LIMIT" />
+                  <Cap text="FALLS" color={C.amber} />
                 </div>
                 <div style={{ height: 30, borderRadius: 6, background: "rgba(255,255,255,0.06)", overflow: "hidden" }}>
                   <div style={{ width: `${pl4 * 100}%`, height: 30, background: C.amber, opacity: 0.85 }} />
