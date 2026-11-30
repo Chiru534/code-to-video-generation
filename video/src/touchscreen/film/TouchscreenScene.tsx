@@ -583,9 +583,14 @@ export const TouchscreenScene: React.FC<TouchscreenSceneProps> = (p) => {
       const W = 1090;
       const H = 640;
       const ex = smooth(lin(frame, d, 0.04, 0.3));
-      const Wd = 560;
-      const Sk = 200;
+      const Wd = 520;
+      const Sk = 180;
       const Dp = 150;
+      /* Labels live in a fixed column to the right of every plane (planes end
+       * at x0 + Wd + Sk = 770) and only appear once the spread has finished,
+       * so no outline ever crosses a name. */
+      const lblOp = lin(frame, d, 0.3, 0.36);
+      const LX = 798;
       const x0 = 70;
       const P = (u: number, v: number, y: number) => `${x0 + u * Wd + v * Sk},${y + v * Dp}`;
       const layers = [
@@ -631,9 +636,15 @@ export const TouchscreenScene: React.FC<TouchscreenSceneProps> = (p) => {
                           );
                         })
                       : null}
-                    <SvgText x={x0 + Wd + Sk / 2 + 44} y={y + Dp / 2 + 9} color={L.color === "rgba(237,239,245,0.5)" ? C.text : L.color} opacity={0.4 + 0.6 * ex}>
-                      {L.name}
-                    </SvgText>
+                    {lblOp > 0 ? (
+                      <g opacity={lblOp}>
+                        <line x1={x0 + Wd + Sk / 2 + 6} y1={y + Dp / 2} x2={LX - 12} y2={y + Dp / 2} stroke={L.color} strokeWidth={2} strokeDasharray="4 6" />
+                        <circle cx={x0 + Wd + Sk / 2} cy={y + Dp / 2} r={5} fill={L.color} />
+                        <SvgText x={LX} y={y + Dp / 2 + 9} color={L.color === "rgba(237,239,245,0.5)" ? C.text : L.color}>
+                          {L.name}
+                        </SvgText>
+                      </g>
+                    ) : null}
                   </g>
                 );
               })}
@@ -708,6 +719,7 @@ export const TouchscreenScene: React.FC<TouchscreenSceneProps> = (p) => {
                   return (
                     <g key={t.n}>
                       <circle cx={t.x} cy={t.y} r={8} fill={C.green} opacity={0.9} />
+                      <rect x={t.x + 10} y={t.y - 20} width={152} height={40} rx={6} fill="#06110C" stroke="#1F3A2C" strokeWidth={1} />
                       <SvgText x={t.x + 18} y={t.y + 9} color={hot ? C.text : C.green}>{t.n}</SvgText>
                       {/* the touch wires beside each label */}
                       <line x1={t.x - 6} y1={t.y + 52} x2={t.x + 150} y2={t.y + 52} stroke={hot ? DRIVE : C.dim} strokeWidth={hot ? 5 : 3} />
@@ -717,7 +729,8 @@ export const TouchscreenScene: React.FC<TouchscreenSceneProps> = (p) => {
                   );
                 })}
                 <FingerTop cx={tracks[pick].x + 72} cy={tracks[pick].y + 57 + (1 - tap) * 60} r={26} />
-                <SvgText x={cx} y={H - 40} anchor="middle" color={C.text}>
+                <rect x={50} y={30} width={300} height={44} rx={8} fill="#06110C" stroke="#1F3A2C" strokeWidth={2} />
+                <SvgText x={64} y={61} color={C.text}>
                   {`SELECTED: ${tracks[pick].n}`}
                 </SvgText>
               </svg>
@@ -1029,8 +1042,8 @@ export const TouchscreenScene: React.FC<TouchscreenSceneProps> = (p) => {
         return (
           <svg viewBox={`0 0 ${LW} ${LH}`} width={LW} height={LH}>
             <rect x={0} y={0} width={LW} height={LH} rx={12} fill="#0B0D14" stroke={C.panelEdge} />
-            <path d={truth} fill="none" stroke={FINGER} strokeWidth={2} opacity={0.35} />
-            <polyline points={pts.join(" ")} fill="none" stroke={color} strokeWidth={3} opacity={0.8} />
+            <polyline points={pts.join(" ")} fill="none" stroke={color} strokeWidth={3} opacity={0.55} />
+            <path d={truth} fill="none" stroke={FINGER} strokeWidth={4} opacity={0.95} />
             {dots}
           </svg>
         );
@@ -1217,9 +1230,16 @@ export const TouchscreenScene: React.FC<TouchscreenSceneProps> = (p) => {
       const n = 8;
       const pitch = 54;
       const GS = n * pitch;
-      const s = 1.1 + 1.0 * (0.5 + 0.5 * Math.sin(frame / 38));
-      const a: Pt = { x: 3.5 - s, y: 3.5 + s * 0.75 };
-      const b: Pt = { x: 3.5 + s, y: 3.5 - s * 0.75 };
+      /* Both fingers sit exactly on crossings, so self capacitance lights two
+       * rows and two columns and the ghosts land on the other two crossings.
+       * The pinch steps between (2,5)/(5,2) and (1,6)/(6,1) with a short slide. */
+      const per = 96;
+      const step = Math.floor(frame / per) % 2;
+      const slide = smooth(clamp01(((frame % per) - (per - 14)) / 14));
+      const offs = [1.5, 2.5];
+      const off = offs[step] + (offs[1 - step] - offs[step]) * slide;
+      const a: Pt = { x: 3.5 - off, y: 3.5 + off };
+      const b: Pt = { x: 3.5 + off, y: 3.5 - off };
       const fingers = [a, b];
       const rowP = Array.from({ length: n }, (_, r) => clamp01(Math.exp(-((r - a.y) ** 2) / 0.9) + Math.exp(-((r - b.y) ** 2) / 0.9)));
       const colP = Array.from({ length: n }, (_, c) => clamp01(Math.exp(-((c - a.x) ** 2) / 0.9) + Math.exp(-((c - b.x) ** 2) / 0.9)));
