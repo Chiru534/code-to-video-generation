@@ -5,10 +5,85 @@
   "speed": 0.95,
   "scenes": {
     "s01": {
-      "sec": 3.0,
-      "frames": 90,
-      "text": "Placeholder line."
+      "sec": 16.6,
+      "frames": 498,
+      "text": "You buy a ten thousand milliamp hour power bank for a phone that holds about five thousand. You expect two full charges. You get fewer than one and a half. Nothing is broken. The label counts at a different voltage."
+    },
+    "s02": {
+      "sec": 12.6,
+      "frames": 378,
+      "text": "The belief: ten thousand on the box means ten thousand into your phone. But a milliamp hour is not energy. It is charge, and charge means nothing without its voltage."
+    },
+    "s03": {
+      "sec": 15.0,
+      "frames": 450,
+      "text": "Inside are lithium ion cells. Each swings from about four point two volts full to about three empty. Makers quote the middle, around three point seven. The label's big number is counted there, at the cell."
+    },
+    "s04": {
+      "sec": 13.0,
+      "frames": 390,
+      "text": "But U S B runs at five volts, and fast charging goes to nine and up. A boost converter steps the voltage up. Energy cannot grow, so the milliamp hours shrink."
+    },
+    "s05": {
+      "sec": 15.4,
+      "frames": 462,
+      "text": "So count in watt hours: volts times amp hours. Ten thousand milliamp hours at three point seven volts is thirty seven watt hours. At five volts, that reads as seven thousand four hundred. Only the unit changed."
+    },
+    "s06": {
+      "sec": 18.2,
+      "frames": 546,
+      "text": "Then come real losses. Anker says good boost converters are eighty five to ninety percent efficient. The rest is heat, in the circuit and the cable. Anker's estimate for a ten thousand bank: six thousand to six and a half thousand, at five volts."
+    },
+    "s07": {
+      "sec": 19.4,
+      "frames": 582,
+      "text": "This is written down. In December twenty seventeen, China's power bank standard, G B T thirty five five ninety, required two markings: the cell's energy in watt hours, and a rated capacity measured at the output. With no stated efficiency, at least eighty percent must come out."
+    },
+    "s08": {
+      "sec": 15.0,
+      "frames": 450,
+      "text": "Xiaomi's ten thousand bank prints both. Rated energy: thirty seven watt hours, at three point seven volts. Rated capacity: five thousand five hundred milliamp hours at five volts, which Xiaomi calls the minimum. Two honest numbers."
+    },
+    "s09": {
+      "sec": 15.8,
+      "frames": 474,
+      "text": "Fast charging moves it again. Five thousand five hundred at five volts is twenty seven and a half watt hours. Sent out at nine volts, that reads as only about three thousand milliamp hours. Same energy. New unit."
+    },
+    "s10": {
+      "sec": 16.6,
+      "frames": 498,
+      "text": "Your phone is counted the same way. Google rates the Pixel eleven at four thousand nine hundred eighty five milliamp hours, at a cell voltage Anker puts near three point eight seven. That is about nineteen point three watt hours."
+    },
+    "s11": {
+      "sec": 15.8,
+      "frames": 474,
+      "text": "Now divide energy by energy. Twenty seven and a half out, nineteen point three in. About one point four full charges, not two. And that is a ceiling: the phone's own charging circuit loses some more as heat."
+    },
+    "s12": {
+      "sec": 19.0,
+      "frames": 570,
+      "text": "Even the battery lights are a guess. Injoinic's I P fifty three oh six, a common power bank chip, calls its four lights a voltage based fuel gauge. Texas Instruments notes voltage shifts with load and temperature. So the lights are an estimate, not a meter."
+    },
+    "s13": {
+      "sec": 17.0,
+      "frames": 510,
+      "text": "Airlines skip milliamp hours entirely. The F A A limits each lithium ion battery to one hundred watt hours without airline approval, and power banks ride only in the cabin. Watt hours, because they mean the same thing at every voltage."
+    },
+    "s14": {
+      "sec": 15.8,
+      "frames": 474,
+      "text": "Makers cut it close. Anker's Prime twenty six K prints twenty six thousand two hundred fifty milliamp hours, and ninety nine point seven five watt hours. Counted at five volts, that same limit would be only twenty thousand."
+    },
+    "s15": {
+      "sec": 19.4,
+      "frames": 582,
+      "text": "So when you shop, skip the big number. Read the watt hours, or the rated capacity at five volts. Divide by your phone's watt hours, and expect a little less. Cells do age, but that is another story. Most of this gap was never capacity at all."
+    },
+    "s16": {
+      "sec": 8.6,
+      "frames": 258,
+      "text": "Your power bank is not losing capacity. It was counted at three point seven volts. Watt hours survive the trip."
     }
   },
-  "totalFrames": 90
+  "totalFrames": 7596
 }
