@@ -142,7 +142,7 @@ const Tag: React.FC<{ text: string; color?: string }> = ({ text, color = C.amber
       display: "inline-block",
       fontFamily: F.mono,
       fontSize: 26,
-      letterSpacing: "0.1em",
+      letterSpacing: "0.06em",
       color,
       border: `1px solid ${color}`,
       borderRadius: 8,
@@ -583,7 +583,7 @@ export const ChatgptScene: React.FC<ChatgptSceneProps> = (p) => {
                     opacity={i < emitted ? (i === emitted - 1 ? 1 : 0.55) : 0.25}
                   />
                 ))}
-                <text x={620} y={300} textAnchor="middle" fill={C.cyan} fontFamily={F.mono} fontSize={26}>ONE AT A TIME</text>
+                <text x={600} y={300} textAnchor="middle" fill={C.cyan} fontFamily={F.mono} fontSize={26}>ONE AT A TIME</text>
               </svg>
             </Card>
           </div>
@@ -974,15 +974,15 @@ export const ChatgptScene: React.FC<ChatgptSceneProps> = (p) => {
           </div>
           <Card width={W} at={0.55 * d}>
             <div style={{ display: "flex", alignItems: "center", gap: 14 }}>
-              <div style={{ width: 300 }}>
-                <Label text="THE TRAINING TASK" color={C.cyan} />
+              <div style={{ width: 250 }}>
+                <Label text="THE TASK" color={C.cyan} />
               </div>
               {SENT.slice(0, idx).map((t, i) => (
-                <Chip key={i} t={t} size={34} color={C.panelEdge} />
+                <Chip key={i} t={t} size={32} color={C.panelEdge} />
               ))}
               <Chip
                 t={ph2 < 0.55 ? " ?" : SENT[idx]}
-                size={34}
+                size={32}
                 color={ph2 < 0.55 ? C.amber : C.green}
                 active={ph2 >= 0.55}
                 dashed={ph2 < 0.55}
@@ -1182,7 +1182,7 @@ export const ChatgptScene: React.FC<ChatgptSceneProps> = (p) => {
               "Shift toward what people preferred",
               <div style={{ display: "flex", alignItems: "flex-end", gap: 18, height: 110 }}>
                 {[0.35 + 0.45 * tuned, 0.5 - 0.2 * tuned, 0.3 - 0.15 * tuned].map((h, i) => (
-                  <div key={i} style={{ width: 70, height: `${h * 100}%`, borderRadius: 6, background: i === 0 ? C.cyan : C.faint }} />
+                  <div key={i} style={{ width: 50, height: `${h * 100}%`, borderRadius: 6, background: i === 0 ? C.cyan : C.faint }} />
                 ))}
                 <div style={{ fontFamily: F.mono, fontSize: 26, color: C.dim, lineHeight: 1.3 }}>
                   VIA A
@@ -1239,10 +1239,7 @@ export const ChatgptScene: React.FC<ChatgptSceneProps> = (p) => {
           <Kick text="THE EVIDENCE · INSTRUCTGPT, 2022" />
           <div style={{ display: "flex", gap: 36, width: W, alignItems: "stretch" }}>
             <Card width={1000} at={-1} edge={C.violet}>
-              <div style={{ display: "flex", justifyContent: "space-between" }}>
-                <Label text="GPT-3 · 175 BILLION PARAMETERS" color={C.violet} />
-                <Label text="1 SQUARE = 1 BILLION" color={C.dim} />
-              </div>
+              <Label text="GPT-3 · 175 BILLION PARAMETERS" color={C.violet} />
               <div style={{ display: "grid", gridTemplateColumns: `repeat(25, ${cell}px)`, gap, marginTop: 18 }}>
                 {Array.from({ length: 175 }, (_, i) => (
                   <div
@@ -1256,6 +1253,9 @@ export const ChatgptScene: React.FC<ChatgptSceneProps> = (p) => {
                     }}
                   />
                 ))}
+              </div>
+              <div style={{ marginTop: 14 }}>
+                <Label text="1 SQUARE = 1 BILLION PARAMETERS" color={C.dim} />
               </div>
             </Card>
             <Card width={560} at={0.3 * d} edge={C.green}>
@@ -1289,7 +1289,7 @@ export const ChatgptScene: React.FC<ChatgptSceneProps> = (p) => {
             <StatBox label="SMALLER BY" value="≈ 135×" note="OUR ARITHMETIC · 175 ÷ 1.3" color={C.amber} at={0.45 * d} width={520} />
             <Card width={1044} at={0.55 * d}>
               <div style={{ display: "flex", justifyContent: "space-between" }}>
-                <Label text="WHAT TUNING CHANGED: WHICH TOKENS ARE LIKELY" color={C.cyan} />
+                <Label text="WHAT TUNING CHANGED" color={C.cyan} />
                 <Label text="ILLUSTRATIVE" color={C.amber} />
               </div>
               <div style={{ display: "flex", flexDirection: "column", gap: 10, marginTop: 14 }}>
