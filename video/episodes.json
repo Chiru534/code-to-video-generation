@@ -492,7 +492,7 @@
     "style": "film"
   },
   "touchscreen-film": {
-    "title": "How a Touchscreen Feels Your Finger",
+    "title": "Your Touchscreen Can't Feel You. It Notices the Charge You Steal.",
     "srcDir": "src/touchscreen/film",
     "audioDir": "public/audio/touchscreen-film",
     "composition": "TouchscreenFilm",
