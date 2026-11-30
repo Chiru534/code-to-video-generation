@@ -1195,7 +1195,7 @@ export const UnpluggedScene: React.FC<UnpluggedSceneProps> = (p) => {
       const H = 460;
       const x0 = 60;
       const x1 = W - 20;
-      const rsoc = 1 - lin(frame, d, 0.05, 0.6) * 0.85;
+      const rsoc = 1 - lin(frame, d, 0.05, 0.42) * 0.85;
       const sag = 1 - rsoc;
       /* As charge falls the rail sits lower and the same spike pulls it
        * down harder. Dashed: that spike with the peak limit unchanged; it
