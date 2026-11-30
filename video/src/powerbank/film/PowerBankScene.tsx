@@ -162,6 +162,7 @@ const Tag: React.FC<{ text: string; color: string; at?: number; size?: number }>
     <div
       style={{
         display: "inline-block",
+        width: "fit-content",
         fontFamily: F.mono,
         fontSize: size,
         letterSpacing: "0.08em",
@@ -361,9 +362,10 @@ export const PowerBankScene: React.FC<PowerBankSceneProps> = (p) => {
     /* s01 — the expectation, already broken, with the reversal as the title. */
     case "hook": {
       const strike = lin(frame, d, 0.26, 0.34);
-      const cyc = (frame % 165) / 165;
-      const f1 = Math.min(1, cyc / 0.5);
-      const f2 = Math.max(0, Math.min(CHARGES - 1, ((cyc - 0.5) / 0.5) * 1.2 * (CHARGES - 1)));
+      /* phase-locked so the scene midpoint sits in the "filled" hold */
+      const cyc = ((((frame - d / 2) / 165 + 0.75) % 1) + 1) % 1;
+      const f1 = Math.min(1, cyc / 0.3);
+      const f2 = Math.max(0, Math.min(CHARGES - 1, ((cyc - 0.3) / 0.15) * (CHARGES - 1)));
       const hf = Math.min(1, cyc / 0.38);
       const h2 = Math.max(0, Math.min(1, (cyc - 0.4) / 0.38));
       return (
@@ -914,7 +916,7 @@ export const PowerBankScene: React.FC<PowerBankSceneProps> = (p) => {
                         height: h,
                         borderRadius: 10,
                         background: col,
-                        opacity: on ? 0.95 : 0.55,
+                        opacity: on ? 1 : 0.78,
                         boxShadow: on ? `0 0 40px ${col}88` : undefined,
                       }}
                     />
@@ -973,9 +975,9 @@ export const PowerBankScene: React.FC<PowerBankSceneProps> = (p) => {
 
     /* s11 — the reveal: energy ÷ energy. */
     case "reveal": {
-      const cyc = (frame % 180) / 180;
-      const f1 = Math.min(1, cyc / 0.45);
-      const f2 = Math.max(0, Math.min(CHARGES - 1, ((cyc - 0.45) / 0.3) * (CHARGES - 1)));
+      const cyc = ((((frame - d / 2) / 180 + 0.75) % 1) + 1) % 1;
+      const f1 = Math.min(1, cyc / 0.3);
+      const f2 = Math.max(0, Math.min(CHARGES - 1, ((cyc - 0.3) / 0.15) * (CHARGES - 1)));
       const strike = lin(frame, d, 0.25, 0.33);
       return (
         <Wrap gap={30}>
@@ -1115,8 +1117,8 @@ export const PowerBankScene: React.FC<PowerBankSceneProps> = (p) => {
             {[0, 50, 100, 160, 200].map((v) => (
               <g key={v}>
                 <line x1={x(v)} y1={190} x2={x(v)} y2={208} stroke={C.dim} strokeWidth={2} />
-                <text x={x(v)} y={240} textAnchor="middle" fill={C.dim} fontFamily={F.mono} fontSize={26}>
-                  {v}
+                <text x={x(v)} y={240} textAnchor={v === 200 ? "end" : "middle"} fill={C.dim} fontFamily={F.mono} fontSize={26}>
+                  {v === 200 ? "200 Wh" : v}
                 </text>
               </g>
             ))}
@@ -1142,7 +1144,6 @@ export const PowerBankScene: React.FC<PowerBankSceneProps> = (p) => {
                 </text>
               </g>
             ))}
-            <text x={W - 60} y={240} textAnchor="end" fill={C.dim} fontFamily={F.mono} fontSize={26}>Wh</text>
           </svg>
           <div style={{ display: "flex", gap: 28 }}>
             <Card color={C.green} at={16} pad="16px 26px">
