@@ -1,0 +1,14 @@
+{
+  "title": "Bluetooth Isn't Losing Your Earbuds. It's Running Out of Channels.",
+  "description": "Your earbuds cut out and you assume the signal faded. Distance does matter — but there is a second cause, and it explains most dropouts: Bluetooth ran out of clean channels to hop through.\n\nBluetooth Classic lives in the 2.4 GHz band, which is unlicensed. Wi-Fi is in there. Microwave ovens are in there. So is your neighbour's router. To survive a band nobody owns, Bluetooth hops across 79 channels, each 1 MHz wide, 1,600 times a second.\n\nWi-Fi does not hop. One 2.4 GHz Wi-Fi channel is 20 MHz wide, which is the width of about 20 Bluetooth channels. The three non-overlapping Wi-Fi channels — 1, 6 and 11 — map onto Bluetooth channels 1–20, 25–45 and 50–70. That is 62 of Bluetooth's 79 channels covered, leaving 17. Adaptive Frequency Hopping is required to keep at least 20 usable channels, so below that floor the pattern has to reuse channels it already knows are bad.\n\nThe second cause is you. Your body is mostly water, and water absorbs 2.4 GHz — the same reason a microwave oven heats food. A phone in a back pocket puts water directly in the path.\n\nWhat helps: move Wi-Fi to 5 GHz so the 2.4 GHz band empties out, and keep the phone and earbuds on the same side of your body. Both reduce dropouts. Neither removes the shared band.\n\nSources: 802.11/Bluetooth coexistence documentation for the channel counts and the channel-overlap map; the Bluetooth Core Specification for the adaptive-hopping minimum of 20 channels. The 79 channels, 1 MHz spacing and 1,600 hops per second are specification figures, not measurements made here. The 62-covered and 17-left numbers are our arithmetic on the published channel map. The hopping animation is a diagram, slowed down to be visible: at 30 fps, 1,600 hops a second is 53 hops per frame.\n\nEvery frame is rendered from code. No AI video models were used.",
+  "tags": [
+    "bluetooth",
+    "bluetooth earbuds",
+    "wireless interference",
+    "2.4 ghz",
+    "wifi interference",
+    "frequency hopping",
+    "tech explained",
+    "audio dropouts"
+  ]
+}

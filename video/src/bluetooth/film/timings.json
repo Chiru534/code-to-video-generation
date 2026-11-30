@@ -1,0 +1,59 @@
+{
+  "note": "PLACEHOLDER. CI regenerates from measured narration.",
+  "fps": 30,
+  "voice": "af_heart",
+  "speed": 0.95,
+  "scenes": {
+    "s01": {
+      "sec": 13.1,
+      "frames": 393,
+      "text": "Your earbuds cut out, and you assume the signal got weak. Distance matters. But there is a second cause, and it is stranger: Bluetooth ran out of clean channels to hop through."
+    },
+    "s02": {
+      "sec": 13.1,
+      "frames": 393,
+      "text": "The model most people carry is a link that fades with distance. Stronger when close, weaker when far. That is not wrong. It is just missing the part that decides most dropouts."
+    },
+    "s03": {
+      "sec": 15.5,
+      "frames": 465,
+      "text": "Bluetooth lives in the 2.4 gigahertz band. That band is unlicensed. It is free for anyone to use, with nobody to ask. Wi-Fi is in there. Microwave ovens are in there. So is your neighbour's router."
+    },
+    "s04": {
+      "sec": 14.3,
+      "frames": 429,
+      "text": "To survive a shared band, Bluetooth never sits still. It jumps between seventy-nine channels, each one megahertz wide, sixteen hundred times a second. Both ends know the pattern, so the receiver is already waiting."
+    },
+    "s05": {
+      "sec": 14.3,
+      "frames": 429,
+      "text": "Wi-Fi does not hop. One Wi-Fi channel is twenty megahertz wide, the width of about twenty Bluetooth channels at once. A single busy router therefore blacks out roughly a quarter of the band."
+    },
+    "s06": {
+      "sec": 15.9,
+      "frames": 477,
+      "text": "Bluetooth has an answer, called adaptive frequency hopping. The radios track which channels keep failing and quietly drop them from the pattern. But the standard requires at least twenty usable channels. Below that, it must reuse the bad ones."
+    },
+    "s07": {
+      "sec": 12.7,
+      "frames": 381,
+      "text": "Now crowd it. Three routers on the three non-overlapping Wi-Fi channels cover sixty-two of Bluetooth's seventy-nine channels. Seventeen are left. That is below the floor of twenty."
+    },
+    "s08": {
+      "sec": 16.7,
+      "frames": 501,
+      "text": "There is a second cause you carry with you. Your body is mostly water, and water absorbs 2.4 gigahertz. It is the same reason a microwave oven heats food. A phone in a back pocket puts water in the path."
+    },
+    "s09": {
+      "sec": 17.1,
+      "frames": 513,
+      "text": "What helps is making room. Move Wi-Fi to the 5 gigahertz band and the 2.4 band empties out. Keep the phone and the earbuds on the same side of your body. These reduce dropouts. None of them removes the cause."
+    },
+    "s10": {
+      "sec": 11.0,
+      "frames": 330,
+      "text": "So the next time the audio stutters, remember what it was doing. It was not losing you. It was running out of places to put the signal."
+    }
+  },
+  "totalFrames": 4311
+}

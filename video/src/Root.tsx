@@ -26,6 +26,7 @@ import { FiveGBFilm, DURATION as FIVE_GB_DURATION } from "./5g/film/FiveGBFilm";
 import { WiFiExtenderFilm, DURATION as WIFI_EXTENDER_DURATION } from "./wifi-extender/film/WiFiExtenderFilm";
 import { MegapixelsFilm, DURATION as MEGAPIXELS_DURATION } from "./megapixels/film/MegapixelsFilm";
 import { FaceIdFilm, DURATION as FACE_ID_DURATION } from "./faceid/film/FaceIdFilm";
+import { BluetoothFilm, DURATION as BLUETOOTH_DURATION } from "./bluetooth/film/BluetoothFilm";
 import { QrFilm, DURATION as QR_DURATION } from "./qr/film/QrFilm";
 
 /* BEGIN GENERATED SHORT IMPORTS */
@@ -275,6 +276,14 @@ export const RemotionRoot: React.FC = () => {
         id="FaceIdFilm"
         component={FaceIdFilm}
         durationInFrames={FACE_ID_DURATION}
+        fps={30}
+        width={1920}
+        height={1080}
+      />
+      <Composition
+        id="BluetoothFilm"
+        component={BluetoothFilm}
+        durationInFrames={BLUETOOTH_DURATION}
         fps={30}
         width={1920}
         height={1080}

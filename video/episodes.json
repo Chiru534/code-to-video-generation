@@ -413,5 +413,16 @@
     "status": "draft",
     "shape": "film",
     "style": "film"
+  },
+  "bluetooth-dropout": {
+    "title": "Bluetooth Isn't Losing Your Earbuds. It's Running Out of Channels.",
+    "srcDir": "src/bluetooth/film",
+    "audioDir": "public/audio/bluetooth-film",
+    "composition": "BluetoothFilm",
+    "output": "bluetooth-dropout.mp4",
+    "thumbSeconds": 12.0,
+    "status": "draft",
+    "shape": "film",
+    "style": "film"
   }
 }
