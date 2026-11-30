@@ -734,7 +734,7 @@ export const OvernightScene: React.FC<OvernightSceneProps> = (p) => {
       const H = 520;
       const apps = ["MESSAGES", "MAIL", "NEWS", "CHAT", "SOCIAL"];
       const ay = (i: number) => 70 + i * 95;
-      const ghost = 1 - ph(frame, d, 0.22, 0.38) * 0.85;
+      const ghost = 1 - ph(frame, d, 0.22, 0.38);
       const shared = ph(frame, d, 0.24, 0.4);
       const hub = { x: 720, y: 260 };
       const cloudX = 1260;
@@ -931,10 +931,10 @@ export const OvernightScene: React.FC<OvernightSceneProps> = (p) => {
               ))}
               <path d={tailPath(x, y, ev)} fill="rgba(251,191,36,0.25)" stroke={C.amber} strokeWidth={3} />
               {/* travelling glow along the tail */}
-              {done ? <rect x={x(glow) - 30} y={y(TAIL_MW) + 3} width={60} height={y(0) - y(TAIL_MW) - 6} fill={C.amber} opacity={0.18} /> : null}
+              {done ? <rect x={x(glow) - 40} y={y(TAIL_MW) - 4} width={80} height={8} rx={4} fill={C.amber} opacity={0.9} /> : null}
             </g>
             {/* the packet */}
-            <g opacity={prog(frame, 0.08 * d, 12)}>
+            <g opacity={Math.min(1, Math.max(0, (tc - 5.8) / 1.2))}>
               <circle cx={x(ev + PROMO_S)} cy={y(PROMO_MW) - 26} r={11} fill={C.cyan} />
               <T x={x(ev + PROMO_S) + 24} y={y(PROMO_MW) - 18} color={C.cyan}>
                 ONE SMALL PACKET
@@ -949,7 +949,7 @@ export const OvernightScene: React.FC<OvernightSceneProps> = (p) => {
                 11.6 s AT ≈ 1,060 mW · WAITING FOR MORE
               </T>
             </g>
-            <T x={x(14.8)} y={y(PAGE_MW) - 16} anchor="middle" color={C.cyan} opacity={tc > 14 ? 1 : 0}>
+            <T x={x(14.8)} y={y(PAGE_MW) - 16} anchor="middle" color={C.cyan} opacity={tc >= span ? prog(frame, 0.48 * d, 12) : 0}>
               BACK TO IDLE
             </T>
             <line x1={x(tc)} y1={20} x2={x(tc)} y2={B} stroke={C.text} strokeWidth={2} opacity={tc < span ? 0.6 : 0} />
@@ -985,8 +985,9 @@ export const OvernightScene: React.FC<OvernightSceneProps> = (p) => {
                 <div key={name} style={{ display: "flex", alignItems: "center", gap: 26, marginTop: i ? 22 : 0 }}>
                   <div style={{ width: 170, fontFamily: F.mono, fontSize: 30, color, letterSpacing: "0.1em" }}>{name}</div>
                   <div style={{ position: "relative", width: BW, height: 66, borderRadius: 10, background: "#0B0D14", border: `1px solid ${C.panelEdge}`, overflow: "hidden" }}>
-                    <div style={{ width: w, height: 66, background: color, opacity: 0.85, borderRadius: 9 }} />
-                    <div style={{ position: "absolute", top: 0, bottom: 0, left: `${shimmer * 100}%`, width: 90, background: "linear-gradient(90deg, transparent, rgba(255,255,255,0.22), transparent)" }} />
+                    <div style={{ position: "relative", width: w, height: 66, background: color, opacity: 0.85, borderRadius: 9, overflow: "hidden" }}>
+                      <div style={{ position: "absolute", top: 0, bottom: 0, left: shimmer * BW, width: 90, background: "linear-gradient(90deg, transparent, rgba(255,255,255,0.28), transparent)" }} />
+                    </div>
                   </div>
                   <div style={{ fontFamily: F.mono, fontSize: 44, fontWeight: 700, color: C.text, width: 220, textAlign: "right" }}>{label}</div>
                 </div>
@@ -1194,11 +1195,11 @@ export const OvernightScene: React.FC<OvernightSceneProps> = (p) => {
             {below
               ? [0, 1].map((i) => {
                   const q = (scan + i / 2) % 1;
-                  return <circle key={i} cx={phone.x} cy={phone.y} r={40 + q * 160} fill="none" stroke={C.violet} strokeWidth={3} opacity={0.6 * (1 - q)} />;
+                  return <circle key={i} cx={phone.x} cy={phone.y} r={50 + q * 70} fill="none" stroke={C.violet} strokeWidth={3} opacity={0.6 * (1 - q)} />;
                 })
               : null}
             <rect x={phone.x - 32} y={phone.y - 56} width={64} height={112} rx={12} fill="#0B0D14" stroke={below ? C.violet : C.panelEdge} strokeWidth={4} />
-            <T x={phone.x} y={phone.y + 96} anchor="middle" color={C.text}>
+            <T x={phone.x} y={phone.y + 152} anchor="middle" color={C.text}>
               {below ? "MEASURING NEIGHBOURS" : "RESTING"}
             </T>
             {/* serving level chart */}
@@ -1210,7 +1211,8 @@ export const OvernightScene: React.FC<OvernightSceneProps> = (p) => {
             <T x={CX0} y={CY0 - 22} color={C.dim}>
               SERVING CELL LEVEL
             </T>
-            <T x={CX1 - 10} y={ly(TH) - 12} anchor="end" color={C.red}>
+            <line x1={CX1 - 330} y1={CY1 + 31} x2={CX1 - 296} y2={CY1 + 31} stroke={C.red} strokeWidth={3} strokeDasharray="10 6" />
+            <T x={CX1} y={CY1 + 40} anchor="end" color={C.red}>
               SEARCH THRESHOLD
             </T>
             <T x={CX0} y={CY1 + 40} color={C.faint}>
@@ -1257,10 +1259,10 @@ export const OvernightScene: React.FC<OvernightSceneProps> = (p) => {
               </div>
             </div>
           </div>
-          <svg viewBox={`0 0 ${W} 330`} width={W} height={330}>
+          <svg viewBox={`0 0 ${W} 372`} width={W} height={372}>
             <defs>
               <clipPath id="dz-clip">
-                <rect x={X0} y={0} width={Math.max(0, xh(cur) - X0)} height={330} />
+                <rect x={X0} y={0} width={Math.max(0, xh(cur) - X0)} height={372} />
               </clipPath>
             </defs>
             <T x={X0 - 24} y={78} anchor="end" color={C.amber}>
@@ -1290,12 +1292,12 @@ export const OvernightScene: React.FC<OvernightSceneProps> = (p) => {
                 </g>
               ) : null;
             })}
-            <T x={X1} y={152} anchor="end" color={C.green} opacity={prog(frame, 0.3 * d, 14)}>
+            <T x={X1} y={306} anchor="end" color={C.green} opacity={prog(frame, 0.3 * d, 14)}>
               MAINTENANCE WINDOWS, FURTHER AND FURTHER APART
             </T>
             <line x1={xh(cur)} y1={20} x2={xh(cur)} y2={270} stroke={C.text} strokeWidth={3} opacity={0.7} />
             {[0, 2, 4, 6, 8].map((h) => (
-              <T key={h} x={xh(h)} y={322} anchor="middle" color={C.faint}>
+              <T key={h} x={xh(h)} y={364} anchor="middle" color={C.faint}>
                 {hhmm((23 + h) * 60)}
               </T>
             ))}
