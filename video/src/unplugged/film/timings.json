@@ -5,10 +5,85 @@
   "speed": 0.95,
   "scenes": {
     "s01": {
-      "sec": 3.0,
-      "frames": 90,
-      "text": "Placeholder line."
+      "sec": 14.6,
+      "frames": 438,
+      "text": "Unplug your laptop and it gets slower. Exports drag, and games stutter. It feels like the battery cannot keep up, or like something broke. Usually, neither is true. Your laptop is rationing power, on purpose."
+    },
+    "s02": {
+      "sec": 15.4,
+      "frames": 462,
+      "text": "The usual guess is that a battery is a weaker power source. At the very top, that is partly true. But most of the slowdown is a rule. Plugged in and on battery follow two different rulebooks."
+    },
+    "s03": {
+      "sec": 13.4,
+      "frames": 402,
+      "text": "On Windows, you can see them. In Settings, under Power and battery, there is one power mode for plugged in, and another for on battery: best power efficiency, balanced, or best performance."
+    },
+    "s04": {
+      "sec": 16.6,
+      "frames": 498,
+      "text": "Microsoft lets laptop makers tune the processor separately for each mode, on mains power and on battery, and it leaves the graphics chip and the thermal limits to them. Much of your laptop's battery behaviour is chosen at the factory."
+    },
+    "s05": {
+      "sec": 16.2,
+      "frames": 486,
+      "text": "One of those settings is a single number, the energy performance preference. Windows writes it into the processor as a value from zero to two hundred and fifty-five. Zero favours speed. The top of the scale favours saving energy."
+    },
+    "s06": {
+      "sec": 15.4,
+      "frames": 462,
+      "text": "Microsoft's own sample setup shows the idea. On battery, best performance sets the preference to thirty percent, and better battery sets it to sixty. Same chip, same work. The processor just climbs to high clocks less eagerly."
+    },
+    "s07": {
+      "sec": 15.8,
+      "frames": 474,
+      "text": "Then there are the processor's power limits. Intel defines two. P L one caps average power over time, and Intel recommends setting it to the chip's base power. P L two is a higher ceiling, for short bursts."
+    },
+    "s08": {
+      "sec": 16.2,
+      "frames": 486,
+      "text": "Intel's Core Ultra seven, one fifty-five H, a common laptop chip, lists a base power of twenty-eight watts, and a maximum turbo power of one hundred and fifteen. Where your laptop sits in that range is the maker's choice."
+    },
+    "s09": {
+      "sec": 14.2,
+      "frames": 426,
+      "text": "Why ration at all? Because of one equation. Intel's white paper on SpeedStep writes it plainly: power equals capacitance, times voltage squared, times frequency. Higher clocks need higher voltage, and the voltage is squared."
+    },
+    "s10": {
+      "sec": 18.6,
+      "frames": 558,
+      "text": "That paper lists real operating points for the Pentium M. One point six gigahertz needs one point four eight four volts. One point two gigahertz needs one point two seven six. By our arithmetic, a quarter less clock cuts switching power by about forty-five percent."
+    },
+    "s11": {
+      "sec": 15.4,
+      "frames": 462,
+      "text": "That is the trick. The last few hundred megahertz cost a disproportionate share of the watts. Give them up and you lose a little speed, but save a lot of energy. On battery, that is the trade."
+    },
+    "s12": {
+      "sec": 17.0,
+      "frames": 510,
+      "text": "Graphics get the same treatment. With NVIDIA Optimus, light work runs on the processor's built-in graphics, and the separate graphics chip is powered off. On some gaming laptops, NVIDIA Battery Boost turns on when you unplug, and caps the frame rate."
+    },
+    "s13": {
+      "sec": 23.8,
+      "frames": 714,
+      "text": "Now, the part of the old belief that is true. A gaming laptop can pair a processor with a one hundred and fifty-seven watt turbo limit, and a graphics chip rated up to one hundred and fifty watts. That is over three hundred watts. At that rate, a one hundred watt hour battery would last about twenty minutes."
+    },
+    "s14": {
+      "sec": 19.0,
+      "frames": 570,
+      "text": "Intel's datasheet adds one more limit. Two-cell laptop batteries risk a brownout during power spikes, so they ask for a lower peak limit, which shifts with the remaining charge. So the battery is a real ceiling at the very top. Below it, the slowdown is policy."
+    },
+    "s15": {
+      "sec": 13.8,
+      "frames": 414,
+      "text": "Apple makes the same trade visible. On a Mac, Low Power Mode, which Apple says reduces energy use to increase battery life, can be set separately for battery and for the power adapter."
+    },
+    "s16": {
+      "sec": 16.2,
+      "frames": 486,
+      "text": "So what helps? For heavy work, plug in. If you must stay on battery, choose best performance for that session, and accept fewer hours. Your laptop is not broken when you unplug it. It is trading speed for hours."
     }
   },
-  "totalFrames": 90
+  "totalFrames": 7848
 }
