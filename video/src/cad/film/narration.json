@@ -2,9 +2,20 @@
   "voice": "af_heart",
   "speed": 0.95,
   "lines": [
-    {
-      "id": "s01",
-      "text": "Placeholder line."
-    }
+    {"id": "s01", "text": "Your computer freezes, so you press control, alt, delete. It feels like the emergency button. But it was never built for you. And the reason Windows still uses it has nothing to do with emergencies."},
+    {"id": "s02", "text": "The belief is simple: three keys that rescue a stuck machine. The real story has two halves. First, a shortcut made for the engineers. Then, a security trick that turned those same three keys into a lock."},
+    {"id": "s03", "text": "It starts in nineteen eighty-one, in Boca Raton, Florida. IBM was building its first personal computer. An engineer named David Bradley was writing the BIOS, the low-level code that starts the machine."},
+    {"id": "s04", "text": "During testing, programs crashed constantly. The only way out was to switch the computer off, wait, and start it again. So Bradley wrote a shortcut that restarted it from the keyboard. He later called it a five-minute job."},
+    {"id": "s05", "text": "He chose the keys on purpose. Control and alt sit on the left. On that keyboard, delete sat far over on the right. You cannot press all three with one hand, so you are not going to hit it by accident."},
+    {"id": "s06", "text": "Inside the machine, every key press fires an interrupt, and the BIOS checks it. If control and alt are held when delete arrives, it writes a marker into memory and jumps back to the start, skipping the slow memory test."},
+    {"id": "s07", "text": "It was meant for the people writing programs and manuals, not for customers. But it shipped inside every machine. Users found it, word spread, and the engineers' shortcut became everyone's reset button."},
+    {"id": "s08", "text": "In the early nineteen nineties, Microsoft was building Windows N T. Its security architect, Jim Kelly, needed a key sequence that no application could intercept. Almost every combination was already used by some program. One was not: control, alt, delete, because it rebooted the machine."},
+    {"id": "s09", "text": "Here is the attack it was meant to stop. A program draws a window that looks exactly like the sign in screen. You type your password, and it goes straight to the attacker. Microsoft's own documentation describes this attack."},
+    {"id": "s10", "text": "Windows calls control, alt, delete the secure attention sequence. Winlogon, the part of Windows that handles sign in, registers it at startup, before anything else can, so no other program has hooked it. A fake window never sees those keys."},
+    {"id": "s11", "text": "When you press it, Windows switches to a separate, protected desktop that only the system controls. Whatever was on the screen is left behind. That is why the old prompt said, press control, alt, delete to log on. It proved you were talking to the real Windows."},
+    {"id": "s12", "text": "So here is the twist. It became the security key because it was the reboot key. No program dared to use it, since pressing it killed the machine. The engineers' escape hatch became the one door no application could block."},
+    {"id": "s13", "text": "Bill Gates later called it a mistake. At a Harvard event in twenty thirteen, he said they could have had a single button, but IBM's keyboard designer would not give them one. That is his account, from an interview, not a document."},
+    {"id": "s14", "text": "It still works this way today. On Windows ten and eleven, control, alt, delete opens that protected screen. If a sign in box ever appears when you did not expect one, press it first. The real Windows takes over, and a fake is left behind."},
+    {"id": "s15", "text": "So it was never the emergency button. It began as an engineer's shortcut, built to be hard to press by accident. And it became the one key press that proves you are talking to Windows."}
   ]
 }
