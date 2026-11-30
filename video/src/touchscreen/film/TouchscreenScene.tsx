@@ -374,8 +374,8 @@ const FieldSide: React.FC<{
 }> = ({ w, gy, k, objX, objBottom, obj, frame, arcs = 5, scale = 1 }) => {
   const gt = 70 * scale;
   const ey = gy + gt + 12 * scale;
-  const eL = w / 2 - 110 * scale;
-  const eR = w / 2 + 110 * scale;
+  const eL = w / 2 - 150 * scale;
+  const eR = w / 2 + 150 * scale;
   const ew = 120 * scale;
   const fw = 150 * scale;
   const flesh = obj === "glove" ? objBottom - 44 * scale : obj === "nail" ? objBottom - 60 * scale : objBottom;
@@ -388,7 +388,7 @@ const FieldSide: React.FC<{
       <rect x={eR - ew / 2} y={ey} width={ew} height={16 * scale} rx={4} fill={SENSE} />
       {/* field arcs */}
       {Array.from({ length: arcs }, (_, i) => {
-        const off = (i * 10 + 6) * scale;
+        const off = (i * 13 + 4) * scale;
         const hgt = (46 + i * 44) * scale;
         const divert = clamp01((i - 1) / (arcs - 2)) * k;
         const a = `M ${eL + off} ${ey} C ${eL + off} ${ey - hgt}, ${eR - off} ${ey - hgt}, ${eR - off} ${ey}`;
@@ -405,7 +405,7 @@ const FieldSide: React.FC<{
       {/* the object */}
       {obj !== "none" ? (
         <g>
-          <rect x={objX - fw / 2} y={flesh - 300 * scale} width={fw} height={300 * scale} rx={70 * scale} fill={`${FINGER}26`} stroke={FINGER} strokeWidth={3} />
+          <rect x={objX - fw / 2} y={flesh - 300 * scale} width={fw} height={300 * scale} rx={70 * scale} fill={`${FINGER}14`} stroke={FINGER} strokeWidth={3} />
           {obj === "glove" ? (
             <rect
               x={objX - fw / 2 - 22 * scale}
@@ -469,7 +469,7 @@ export const TouchscreenScene: React.FC<TouchscreenSceneProps> = (p) => {
             <div style={{ display: "flex", flexDirection: "column", gap: 20 }}>
               <Stat label="PRESSURE MEASURED" value="NONE" color={C.dim} tag="THE GRID HAS NO FORCE INPUT" tagColor={C.dim} width={600} at={6} />
               <Stat
-                label="CHARGE LOST AT NEAREST CROSSING"
+                label="CHARGE LOST, NEAREST CROSSING"
                 value={`−${Math.round(near * 30)}%`}
                 color={LOST}
                 tag="ILLUSTRATIVE"
@@ -580,7 +580,7 @@ export const TouchscreenScene: React.FC<TouchscreenSceneProps> = (p) => {
 
     /* s03 — the stack in your phone: nothing moves. */
     case "stack": {
-      const W = 1060;
+      const W = 1090;
       const H = 640;
       const ex = smooth(lin(frame, d, 0.04, 0.3));
       const Wd = 560;
@@ -631,7 +631,7 @@ export const TouchscreenScene: React.FC<TouchscreenSceneProps> = (p) => {
                           );
                         })
                       : null}
-                    <SvgText x={x0 + Wd + Sk / 2 + 22} y={y + Dp / 2 + 9} color={L.color === "rgba(237,239,245,0.5)" ? C.text : L.color} opacity={0.4 + 0.6 * ex}>
+                    <SvgText x={x0 + Wd + Sk / 2 + 44} y={y + Dp / 2 + 9} color={L.color === "rgba(237,239,245,0.5)" ? C.text : L.color} opacity={0.4 + 0.6 * ex}>
                       {L.name}
                     </SvgText>
                   </g>
@@ -710,13 +710,13 @@ export const TouchscreenScene: React.FC<TouchscreenSceneProps> = (p) => {
                       <circle cx={t.x} cy={t.y} r={8} fill={C.green} opacity={0.9} />
                       <SvgText x={t.x + 18} y={t.y + 9} color={hot ? C.text : C.green}>{t.n}</SvgText>
                       {/* the touch wires beside each label */}
-                      <line x1={t.x - 6} y1={t.y + 30} x2={t.x + 150} y2={t.y + 30} stroke={hot ? DRIVE : C.dim} strokeWidth={hot ? 5 : 3} />
-                      <line x1={t.x - 6} y1={t.y + 40} x2={t.x + 150} y2={t.y + 40} stroke={hot ? DRIVE : C.dim} strokeWidth={hot ? 5 : 3} />
-                      {hot ? <circle cx={t.x + 72} cy={t.y + 35} r={30} fill={DRIVE} opacity={0.25} /> : null}
+                      <line x1={t.x - 6} y1={t.y + 52} x2={t.x + 150} y2={t.y + 52} stroke={hot ? DRIVE : C.dim} strokeWidth={hot ? 5 : 3} />
+                      <line x1={t.x - 6} y1={t.y + 62} x2={t.x + 150} y2={t.y + 62} stroke={hot ? DRIVE : C.dim} strokeWidth={hot ? 5 : 3} />
+                      {hot ? <circle cx={t.x + 72} cy={t.y + 57} r={30} fill={DRIVE} opacity={0.25} /> : null}
                     </g>
                   );
                 })}
-                <FingerTop cx={tracks[pick].x + 72} cy={tracks[pick].y + 35 - (1 - tap) * 70} r={34} />
+                <FingerTop cx={tracks[pick].x + 72} cy={tracks[pick].y + 57 + (1 - tap) * 60} r={26} />
                 <SvgText x={cx} y={H - 40} anchor="middle" color={C.text}>
                   {`SELECTED: ${tracks[pick].n}`}
                 </SvgText>
@@ -831,7 +831,7 @@ export const TouchscreenScene: React.FC<TouchscreenSceneProps> = (p) => {
                 {Array.from({ length: cols }, (_, c) => (
                   <g key={c}>
                     <rect x={pitch / 2 + c * pitch - 18} y={ampY} width={36} height={30} rx={5} fill={C.panel} stroke={SENSE} strokeWidth={2} />
-                    <rect x={pitch / 2 + c * pitch - 12} y={ampY + 64 - 26 * (local > 0.85 ? 1 : clamp01((local - 0.55) / 0.3))} width={24} height={26 * (local > 0.85 ? 1 : clamp01((local - 0.55) / 0.3))} rx={3} fill={SENSE} opacity={0.8} />
+                    <rect x={pitch / 2 + c * pitch - 12} y={ampY + 38} width={24} height={26} rx={3} fill={SENSE} opacity={local > 0.55 && local < 0.85 ? 1 : 0.35} />
                   </g>
                 ))}
               </g>
@@ -897,14 +897,14 @@ export const TouchscreenScene: React.FC<TouchscreenSceneProps> = (p) => {
                 </g>
                 <SvgText x={W - 150} y={548} anchor="end" color={FINGER}>BODY · TO GROUND</SvgText>
                 <SvgText x={40} y={gy + 40} color={C.text}>GLASS</SvgText>
-                <SvgText x={W / 2 - 110} y={gy + 140} anchor="middle" color={DRIVE}>DRIVE</SvgText>
-                <SvgText x={W / 2 + 110} y={gy + 140} anchor="middle" color={SENSE}>SENSE</SvgText>
+                <SvgText x={W / 2 - 150} y={gy + 140} anchor="middle" color={DRIVE}>DRIVE</SvgText>
+                <SvgText x={W / 2 + 150} y={gy + 140} anchor="middle" color={SENSE}>SENSE</SvgText>
                 <SvgText x={40} y={610} color={C.dim}>ONE CROSSING · SIDE VIEW</SvgText>
               </svg>
             </Panel>
             <div style={{ display: "flex", flexDirection: "column", gap: 20, width: 560 }}>
               <Panel width={560} color={SENSE}>
-                <div style={{ fontFamily: F.mono, fontSize: 26, letterSpacing: "0.08em", color: SENSE }}>CHARGE ARRIVING AT SENSE LINE</div>
+                <div style={{ fontFamily: F.mono, fontSize: 26, letterSpacing: "0.08em", color: SENSE }}>CHARGE REACHING SENSE LINE</div>
                 <div style={{ display: "flex", alignItems: "center", gap: 18, marginTop: 12 }}>
                   <div style={{ flex: 1, height: 40, borderRadius: 8, background: "rgba(255,255,255,0.06)", overflow: "hidden" }}>
                     <div style={{ width: `${arrive * 100}%`, height: 40, background: k > 0.5 ? LOST : SENSE, opacity: 0.85 }} />
@@ -964,12 +964,15 @@ export const TouchscreenScene: React.FC<TouchscreenSceneProps> = (p) => {
             <Panel width={GW + 48} pad="20px 24px">
               <svg viewBox={`0 0 ${GW} ${GH}`} width={GW} height={GH}>
                 <Grid cols={cols} rows={rows} pitch={pitch} fingers={[{ x: fx, y: fy }]} sigma={0.7} nodeR={12} />
-                <FingerTop cx={pitch / 2 + fx * pitch} cy={pitch / 2 + fy * pitch} r={70} />
+                <FingerTop cx={pitch / 2 + fx * pitch} cy={pitch / 2 + fy * pitch} r={62} />
                 {vals.map((v, i) =>
                   v > 0.12 ? (
-                    <SvgText key={i} x={pitch / 2 + (i % cols) * pitch + 20} y={pitch / 2 + Math.floor(i / cols) * pitch - 18} color={C.text} size={26}>
-                      {`${Math.round(v * 100)}`}
-                    </SvgText>
+                    <g key={i}>
+                      <rect x={pitch / 2 + (i % cols) * pitch + 14} y={pitch / 2 + Math.floor(i / cols) * pitch - 46} width={44} height={36} rx={6} fill={C.bg} opacity={0.85} />
+                      <SvgText x={pitch / 2 + (i % cols) * pitch + 36} y={pitch / 2 + Math.floor(i / cols) * pitch - 19} anchor="middle" color={C.text} size={26} ls="0">
+                        {`${Math.round(v * 100)}`}
+                      </SvgText>
+                    </g>
                   ) : null,
                 )}
                 {/* nearest crossing: snaps */}
@@ -1151,9 +1154,10 @@ export const TouchscreenScene: React.FC<TouchscreenSceneProps> = (p) => {
               );
             })}
           </div>
-          <Note at={d * 0.25}>
-            PATENT RECORDS: US 9,051,621 (NON-CONDUCTIVE LAYER OVER 0.5 mm BLOCKS IT) · US 9,753,551 (NAILS) · BARS ILLUSTRATIVE
-          </Note>
+          <div style={{ display: "flex", gap: 18 }}>
+            <Tag text="PATENT RECORD · GLOVE: > 0.5 mm NON-CONDUCTIVE LAYER BLOCKS IT" at={d * 0.2} />
+            <Tag text="SIGNAL BARS ILLUSTRATIVE" color={C.dim} at={d * 0.25} />
+          </div>
         </Wrap>
       );
     }
@@ -1178,7 +1182,7 @@ export const TouchscreenScene: React.FC<TouchscreenSceneProps> = (p) => {
           <div style={{ display: "flex", gap: 40, alignItems: "center" }}>
             <Panel width={GW + 48} pad="20px 24px">
               <svg viewBox={`0 0 ${GW} ${GH}`} width={GW} height={GH}>
-                <Grid cols={cols} rows={rows} pitch={pitch} fingers={drops} sigma={0.6} gain={0.85} />
+                <Grid cols={cols} rows={rows} pitch={pitch} fingers={drops} sigma={0.75} gain={1.3} />
                 {drops.map((p2, i) => (
                   <g key={i}>
                     <ellipse cx={pitch / 2 + p2.x * pitch} cy={pitch / 2 + p2.y * pitch} rx={40} ry={34} fill="rgba(167,139,250,0.25)" stroke={WATER} strokeWidth={3} />
@@ -1337,8 +1341,8 @@ export const TouchscreenScene: React.FC<TouchscreenSceneProps> = (p) => {
               </svg>
             </Panel>
             <div style={{ display: "flex", flexDirection: "column", gap: 18 }}>
-              <Stat label="FORCE MEASURED BY THE GRID" value="NONE" color={C.dim} width={520} at={d * 0.1} />
-              <Stat label="WHAT IT MEASURES" value="LOST CHARGE" color={LOST} width={520} valueSize={50} at={d * 0.18} />
+              <Stat label="FORCE MEASURED BY THE GRID" value="NONE" color={C.dim} width={580} at={d * 0.1} />
+              <Stat label="WHAT IT MEASURES" value="LOST CHARGE" color={LOST} width={580} valueSize={50} at={d * 0.18} />
             </div>
           </div>
           <Note at={d * 0.28}>
