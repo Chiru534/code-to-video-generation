@@ -44,7 +44,7 @@ concurrency:
   # manual dispatch of one episode used to share a group, so pushing the
   # workflow file cancelled a film render that was already in flight — which
   # looked exactly like the render failing.
-  group: render-${{ github.ref }}-${{ inputs.episode || inputs.episodes || 'auto' }}
+  group: render-${{ github.ref }}-${{ inputs.episodes || inputs.episode || 'auto' }}
   cancel-in-progress: true
 
 jobs:
