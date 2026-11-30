@@ -270,17 +270,28 @@ const CYAN_FILL = "rgba(34,211,238,0.16)";
 
 const CpuDie: React.FC<{ thread?: boolean; glow?: number }> = ({ thread = false, glow = 0 }) => {
   const { frame } = useT();
-  /* One thread looping cache -> control -> ALU -> back. */
+  /* One thread looping through the die. It travels ONLY in the empty
+   * gutters between blocks (control/cache gap y=228, control/ALU gap x=453,
+   * ALU row gap y=126, ALU column gap x=572, die margins), so it never
+   * crosses a label. Moved at constant speed by arc length. */
   const pts: [number, number][] = [
-    [360, 322],
-    [415, 196],
-    [516, 78],
-    [628, 173],
-    [360, 322],
+    [453, 228],
+    [453, 126],
+    [572, 126],
+    [572, 23],
+    [25, 23],
+    [25, 228],
+    [453, 228],
   ];
-  const t = (frame % 54) / 54;
-  const seg = Math.min(pts.length - 2, Math.floor(t * (pts.length - 1)));
-  const u = t * (pts.length - 1) - seg;
+  const lens = pts.slice(1).map((q, i) => Math.hypot(q[0] - pts[i][0], q[1] - pts[i][1]));
+  const total = lens.reduce((a, b) => a + b, 0);
+  let dist = ((frame % 96) / 96) * total;
+  let seg = 0;
+  while (seg < lens.length - 1 && dist > lens[seg]) {
+    dist -= lens[seg];
+    seg++;
+  }
+  const u = Math.min(1, dist / lens[seg]);
   const tx = pts[seg][0] + (pts[seg + 1][0] - pts[seg][0]) * u;
   const ty = pts[seg][1] + (pts[seg + 1][1] - pts[seg][1]) * u;
   return (
@@ -307,8 +318,8 @@ const CpuDie: React.FC<{ thread?: boolean; glow?: number }> = ({ thread = false,
       <SvgText x={360} y={479} anchor="middle" color={C.dim}>DRAM</SvgText>
       {thread ? (
         <g>
-          <circle cx={tx} cy={ty} r={26} fill={C.text} opacity={0.12} />
-          <circle cx={tx} cy={ty} r={11} fill={C.text} />
+          <circle cx={tx} cy={ty} r={15} fill={C.text} opacity={0.14} />
+          <circle cx={tx} cy={ty} r={8} fill={C.text} />
         </g>
       ) : null}
     </svg>
@@ -814,10 +825,12 @@ export const GpuScene: React.FC<GpuSceneProps> = (p) => {
             const from = (swap ? orderA : orderB).indexOf(i);
             const to = (swap ? orderB : orderA).indexOf(i);
             const pos = from + (to - from) * k;
+            /* swapping chips pass over/under each other, never through */
+            const lift = from === to ? 0 : Math.sin(k * Math.PI) * 26 * (to > from ? -1 : 1);
             return (
               <g key={i}>
-                <rect x={8 + pos * 55} y={32} width={46} height={46} rx={6} fill={AMBER_FILL} stroke={C.amber} />
-                <SvgText x={31 + pos * 55} y={64} anchor="middle" color={C.text} ls="0">{`${i + 1}`}</SvgText>
+                <rect x={8 + pos * 55} y={32 + lift} width={46} height={46} rx={6} fill={AMBER_FILL} stroke={C.amber} />
+                <SvgText x={31 + pos * 55} y={64 + lift} anchor="middle" color={C.text} ls="0">{`${i + 1}`}</SvgText>
               </g>
             );
           })}
@@ -1016,7 +1029,8 @@ export const GpuScene: React.FC<GpuSceneProps> = (p) => {
 
     /* s08 — reading the spec sheet: 16,384 "cores" = 128 SMs. */
     case "sm": {
-      const regroup = prog(frame, d * 0.18, 26);
+      const regroup = prog(frame, 4, 24);
+      const eqIn = prog(frame, d * 0.15, 20);
       const scan = Math.floor(frame / 2) % 128;
       const focus = 37;
       const tileW = 41;
@@ -1031,7 +1045,7 @@ export const GpuScene: React.FC<GpuSceneProps> = (p) => {
             <div style={{ fontFamily: F.mono, fontSize: 60, fontWeight: 700, color: C.text }}>
               16,384 <span style={{ color: C.dim, fontSize: 40 }}>“CUDA CORES”</span>
             </div>
-            <div style={{ fontFamily: F.mono, fontSize: 44, color: C.cyan, opacity: regroup }}>
+            <div style={{ fontFamily: F.mono, fontSize: 44, color: C.cyan, opacity: eqIn }}>
               = 128 SMs × 128 LANES
             </div>
           </div>
@@ -1063,7 +1077,7 @@ export const GpuScene: React.FC<GpuSceneProps> = (p) => {
                 );
               })}
             </svg>
-            <div style={{ opacity: prog(frame, d * 0.35, 18) }}>
+            <div style={{ opacity: prog(frame, 10, 20) }}>
               <div style={{ fontFamily: F.mono, fontSize: 28, color: C.cyan, letterSpacing: "0.12em", marginBottom: 12 }}>
                 ONE STREAMING MULTIPROCESSOR (SM)
               </div>
