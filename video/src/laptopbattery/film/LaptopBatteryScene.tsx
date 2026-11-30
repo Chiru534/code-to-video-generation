@@ -1143,8 +1143,8 @@ export const LaptopBatteryScene: React.FC<LaptopBatterySceneProps> = (p) => {
                       <g key={b.x}>
                         <rect x={b.x} y={baseY - hOf(v)} width={140} height={hOf(v)} rx={8} fill={b.c} opacity={0.82} />
                         <rect x={b.x} y={baseY - hOf(v) * shine} width={140} height={6} fill="#ffffff" opacity={0.12 * Math.sin(shine * Math.PI)} />
-                        <Tx x={b.x + 70} y={baseY - hOf(v) - 14} s={40} w={700} a="middle" c={C.text}>
-                          {`${Math.round(v)}%`}
+                        <Tx x={b.x + 70} y={baseY - hOf(v) - 14} s={40} w={700} a="middle" c={C.text} o={Math.min(1, ga * 3)}>
+                          {ga > 0 ? `${Math.round(v)}%` : ""}
                         </Tx>
                       </g>
                     );
