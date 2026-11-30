@@ -5,10 +5,80 @@
   "speed": 0.95,
   "scenes": {
     "s01": {
-      "sec": 3.0,
-      "frames": 90,
-      "text": "Placeholder line."
+      "sec": 16.2,
+      "frames": 486,
+      "text": "Most people think a graphics card is a faster processor. It is not. Each core in a GPU is slower and simpler than a core in your CPU. It wins anyway, and how it wins is stranger than speed."
+    },
+    "s02": {
+      "sec": 15.8,
+      "frames": 474,
+      "text": "Start with the clock. Intel's Core i nine, fourteen nine hundred K, boosts to six gigahertz. NVIDIA's R T X forty ninety boosts to about two and a half. Per lane, the graphics chip is the slower one."
+    },
+    "s03": {
+      "sec": 16.6,
+      "frames": 498,
+      "text": "The speed comes from the shape of the work. A ten-eighty-p frame is about two million pixels, and each one runs the same small program: fetch a colour, light it, write it out. Two million jobs, none waiting on another."
+    },
+    "s04": {
+      "sec": 16.6,
+      "frames": 498,
+      "text": "A CPU is built for the opposite. It spends its silicon making one thread fast: big caches to keep data close, branch predictors that guess where the code goes next, and logic that reorders instructions. It is a latency machine."
+    },
+    "s05": {
+      "sec": 17.4,
+      "frames": 522,
+      "text": "A GPU spends that silicon the other way: rows of arithmetic units and big register files, with small caches and simple control. NVIDIA's CUDA guide draws it like this. A throughput machine: the most work per second, even if one job waits."
+    },
+    "s06": {
+      "sec": 17.0,
+      "frames": 510,
+      "text": "This design arrived in November two thousand six, with NVIDIA's GeForce eighty-eight hundred: one hundred and twenty-eight simple cores in sixteen multiprocessors. Its architects, including Erik Lindholm and John Nickolls, named the model S I M T. Single instruction, multiple threads."
+    },
+    "s07": {
+      "sec": 15.0,
+      "frames": 450,
+      "text": "Here is the mechanism. Threads travel in groups of thirty-two, called warps. The chip decodes one instruction once, and all thirty-two threads run it together, each on its own data. AMD calls its version a wavefront."
+    },
+    "s08": {
+      "sec": 16.2,
+      "frames": 486,
+      "text": "So read the spec sheet differently. The forty ninety's sixteen thousand cores are really one hundred and twenty-eight streaming multiprocessors, each with four warp schedulers driving lanes in lockstep. Each can keep forty-eight warps on the chip at once."
+    },
+    "s09": {
+      "sec": 17.8,
+      "frames": 534,
+      "text": "Why keep so many? Because memory is far away. When a warp reads from graphics memory, the CUDA guide says the wait is typically hundreds of clock cycles. A CPU fights that wait with caches and prediction. A GPU does not fight it."
+    },
+    "s10": {
+      "sec": 17.0,
+      "frames": 510,
+      "text": "It switches. The moment one warp stalls on memory, the scheduler issues an instruction from another warp that is ready. Every warp's registers stay on the chip, so, in NVIDIA's words, the switch has no cost. One waits, the others work."
+    },
+    "s11": {
+      "sec": 16.2,
+      "frames": 486,
+      "text": "That is where the silicon goes. Each multiprocessor in a forty ninety has a two hundred and fifty-six kilobyte register file, twice its level one cache. Across the chip, nearly two hundred thousand threads can sit ready at once."
+    },
+    "s12": {
+      "sec": 17.4,
+      "frames": 522,
+      "text": "The price is paid at branches. If sixteen threads in a warp take the if, and sixteen take the else, the warp cannot split. It runs one path with half its lanes switched off, then the other. Twice the time, same work."
+    },
+    "s13": {
+      "sec": 17.4,
+      "frames": 522,
+      "text": "That is why your CPU still runs the operating system, the browser and the game logic: branchy work, each step depending on the last. And it is why the GPU gets the pixels, and one other job made of identical math. Matrices."
+    },
+    "s14": {
+      "sec": 18.2,
+      "frames": 546,
+      "text": "In twenty twelve, a neural network called AlexNet was trained on two G T X five-eighty gaming cards in five to six days. It won the ImageNet contest with a top-five error of fifteen point three percent. The next best scored twenty-six point two."
+    },
+    "s15": {
+      "sec": 13.8,
+      "frames": 414,
+      "text": "Today's AI is built on that same bet. So a GPU is not a faster processor. Each lane is slow. It wins because when one warp waits for memory, another is already running."
     }
   },
-  "totalFrames": 90
+  "totalFrames": 7458
 }
