@@ -161,9 +161,13 @@ const Card: React.FC<{
   at?: number;
   pad?: string;
   style?: React.CSSProperties;
-}> = ({ children, width, edge = C.panelEdge, at = 0, pad = "24px 30px", style }) => {
+  /** Opacity before `at`. 0 = absent until it arrives; > 0 = drawn dimmed
+   *  from the first frame and lit at `at`, so the frame is never half-empty. */
+  floor?: number;
+}> = ({ children, width, edge = C.panelEdge, at = 0, pad = "24px 30px", style, floor = 0 }) => {
   const frame = useCurrentFrame();
-  const q = at < 0 ? 1 : prog(frame, at, 16);
+  const q0 = at < 0 ? 1 : prog(frame, at, 16);
+  const q = floor + (1 - floor) * q0;
   return (
     <div
       style={{
@@ -174,7 +178,7 @@ const Card: React.FC<{
         border: `1px solid ${edge}`,
         boxSizing: "border-box",
         opacity: q,
-        transform: `translateY(${(1 - q) * 16}px)`,
+        transform: floor > 0 ? undefined : `translateY(${(1 - q) * 16}px)`,
         ...style,
       }}
     >
@@ -191,8 +195,9 @@ const StatBox: React.FC<{
   at?: number;
   width?: number;
   valueSize?: number;
-}> = ({ label, value, note, color, at = 0, width = 520, valueSize = 56 }) => (
-  <Card width={width} edge={color} at={at} pad="20px 26px">
+  floor?: number;
+}> = ({ label, value, note, color, at = 0, width = 520, valueSize = 56, floor = 0 }) => (
+  <Card width={width} edge={color} at={at} pad="20px 26px" floor={floor}>
     <Label text={label} color={color} />
     <div
       style={{
@@ -645,6 +650,7 @@ export const ChatgptScene: React.FC<ChatgptSceneProps> = (p) => {
               note="SPEC FIGURE · TIKTOKEN"
               color={C.cyan}
               at={0.4 * d}
+              floor={0.22}
               width={640}
             />
             <StatBox
@@ -653,6 +659,7 @@ export const ChatgptScene: React.FC<ChatgptSceneProps> = (p) => {
               note="SPEC FIGURE · TIKTOKEN"
               color={C.violet}
               at={0.52 * d}
+              floor={0.22}
               width={640}
             />
           </div>
@@ -893,7 +900,7 @@ export const ChatgptScene: React.FC<ChatgptSceneProps> = (p) => {
             ))}
             <path d="M 1430 210 L 1430 290 L 170 290 L 170 222" fill="none" stroke={C.amber} strokeWidth={3} strokeDasharray="10 8" opacity={0.7} />
             <path d="M 160 224 L 170 210 L 180 224 Z" fill={C.amber} opacity={0.7} />
-            <text x={800} y={280} textAnchor="middle" fill={C.amber} fontFamily={F.mono} fontSize={26}>
+            <text x={800} y={256} textAnchor="middle" fill={C.amber} fontFamily={F.mono} fontSize={26}>
               APPENDED, THEN BACK IN
             </text>
             {phase > 0.8 ? (
@@ -913,9 +920,10 @@ export const ChatgptScene: React.FC<ChatgptSceneProps> = (p) => {
               note="OUR ARITHMETIC · 100 TOKENS ≈ 75 WORDS (OPENAI)"
               color={C.violet}
               at={0.55 * d}
+              floor={0.22}
               width={720}
             />
-            <StatBox label="SO ABOUT" value="700 TRIPS" note="OUR ARITHMETIC" color={C.amber} at={0.68 * d} width={480} />
+            <StatBox label="SO ABOUT" value="700 TRIPS" note="OUR ARITHMETIC" color={C.amber} at={0.68 * d} floor={0.22} width={480} />
           </div>
           <Note at={0.35 * d}>EARLIER WORK IS CACHED, BUT EVERY NEW TOKEN IS ONE MORE PASS THROUGH EVERY LAYER.</Note>
         </Wrap>
@@ -949,7 +957,7 @@ export const ChatgptScene: React.FC<ChatgptSceneProps> = (p) => {
             <line x1={60 + head * 1480} y1={26} x2={60 + head * 1480} y2={74} stroke={C.amber} strokeWidth={3} />
           </svg>
           <div style={{ display: "flex", gap: 40, width: W }}>
-            <Card width={780} edge={C.violet} at={0.1 * d}>
+            <Card width={780} edge={C.violet} at={0.1 * d} floor={0.22}>
               <Label text="2017 · THE ARCHITECTURE" color={C.violet} />
               <div style={{ fontFamily: F.sans, fontSize: 44, fontWeight: 800, color: C.text, marginTop: 10 }}>The transformer</div>
               <div style={{ fontFamily: F.sans, fontSize: 32, fontStyle: "italic", color: C.dim, marginTop: 8 }}>
@@ -959,7 +967,7 @@ export const ChatgptScene: React.FC<ChatgptSceneProps> = (p) => {
                 <Label text="VASWANI ET AL. · GOOGLE" color={C.dim} />
               </div>
             </Card>
-            <Card width={780} edge={C.cyan} at={0.45 * d}>
+            <Card width={780} edge={C.cyan} at={0.45 * d} floor={0.22}>
               <Label text="2018 · THE TASK" color={C.cyan} />
               <div style={{ fontFamily: F.sans, fontSize: 44, fontWeight: 800, color: C.text, marginTop: 10 }}>Predict the next token</div>
               <div style={{ fontFamily: F.sans, fontSize: 32, fontStyle: "italic", color: C.dim, marginTop: 8, lineHeight: 1.25 }}>
@@ -970,7 +978,7 @@ export const ChatgptScene: React.FC<ChatgptSceneProps> = (p) => {
               </div>
             </Card>
           </div>
-          <Card width={W} at={0.55 * d}>
+          <Card width={W} at={0.55 * d} floor={0.22}>
             <div style={{ display: "flex", alignItems: "center", gap: 14 }}>
               <div style={{ width: 250 }}>
                 <Label text="THE TASK" color={C.cyan} />
@@ -996,17 +1004,17 @@ export const ChatgptScene: React.FC<ChatgptSceneProps> = (p) => {
     case "scale": {
       const sweep = (frame % 70) / 70;
       const Redacted: React.FC<{ label: string; at: number }> = ({ label, at }) => (
-        <Card width={760} edge={C.red} at={at} pad="20px 26px">
+        <Card width={760} edge={C.red} at={at} pad="20px 26px" floor={0.22}>
           <Label text={label} color={C.red} />
           <div style={{ position: "relative", marginTop: 10, height: 66, borderRadius: 8, overflow: "hidden", background: "rgba(251,113,133,0.10)" }}>
             <div
               style={{
                 position: "absolute",
-                top: 0,
                 bottom: 0,
+                height: 4,
                 left: `${sweep * 120 - 20}%`,
                 width: "20%",
-                background: "linear-gradient(90deg, transparent, rgba(251,113,133,0.35), transparent)",
+                background: "linear-gradient(90deg, transparent, rgba(251,113,133,0.9), transparent)",
               }}
             />
             <div
@@ -1052,7 +1060,7 @@ export const ChatgptScene: React.FC<ChatgptSceneProps> = (p) => {
               valueSize={64}
             />
           </div>
-          <div style={{ opacity: prog(frame, 0.44 * d, 16) }}>
+          <div style={{ opacity: 0.3 + 0.7 * prog(frame, 0.44 * d, 16) }}>
             <Label text="THE MODELS BEHIND CHATGPT TODAY" color={C.red} size={30} />
           </div>
           <div style={{ display: "flex", gap: 40 }}>
@@ -1119,7 +1127,7 @@ export const ChatgptScene: React.FC<ChatgptSceneProps> = (p) => {
       const ranks = swap ? ["B", "A", "C"] : ["A", "C", "B"];
       const tuned = 0.5 + 0.5 * Math.sin(frame / 20);
       const step = (n: string, title: string, body: React.ReactNode, color: string, at: number) => (
-        <Card width={480} edge={color} at={at} style={{ minHeight: 340 }}>
+        <Card width={480} edge={color} at={at} floor={0.22} style={{ minHeight: 340 }}>
           <Label text={n} color={color} />
           <div style={{ fontFamily: F.sans, fontSize: 36, fontWeight: 800, color: C.text, marginTop: 8, lineHeight: 1.15 }}>{title}</div>
           <div style={{ marginTop: 18 }}>{body}</div>
@@ -1173,7 +1181,7 @@ export const ChatgptScene: React.FC<ChatgptSceneProps> = (p) => {
                 ))}
               </div>,
               C.amber,
-              0.15 * d,
+              0.25 * d,
             )}
             {step(
               "3 · TUNING",
@@ -1189,7 +1197,7 @@ export const ChatgptScene: React.FC<ChatgptSceneProps> = (p) => {
                 </div>
               </div>,
               C.cyan,
-              0.3 * d,
+              0.4 * d,
             )}
             {/* pulses between steps */}
             {[0, 1].map((i) => (
@@ -1198,24 +1206,25 @@ export const ChatgptScene: React.FC<ChatgptSceneProps> = (p) => {
                 style={{
                   position: "absolute",
                   top: 166,
-                  left: 480 + i * 520 + flow * 40 - 6,
+                  left: 487 + i * 520 + flow * 14,
                   width: 12,
                   height: 12,
                   borderRadius: 6,
                   background: C.text,
-                  opacity: 0.8,
+                  opacity: 0.85 * prog(frame, (i === 0 ? 0.25 : 0.4) * d, 16),
                 }}
               />
             ))}
           </div>
           <div style={{ display: "flex", gap: 30 }}>
-            <StatBox label="LABELERS HIRED" value="≈ 40" note="PAPER FIGURE · OUYANG ET AL. 2022" color={C.amber} at={0.4 * d} width={700} />
+            <StatBox label="LABELERS HIRED" value="≈ 40" note="PAPER FIGURE · OUYANG ET AL. 2022" color={C.amber} at={0.4 * d} floor={0.22} width={700} />
             <StatBox
               label="CHATGPT LAUNCH"
               value="NOV 30, 2022"
               note="OPENAI: SAME METHOD AS INSTRUCTGPT"
               color={C.cyan}
               at={0.6 * d}
+              floor={0.22}
               width={720}
             />
           </div>
@@ -1256,7 +1265,7 @@ export const ChatgptScene: React.FC<ChatgptSceneProps> = (p) => {
                 <Label text="1 SQUARE = 1 BILLION PARAMETERS" color={C.dim} />
               </div>
             </Card>
-            <Card width={560} at={0.3 * d} edge={C.green}>
+            <Card width={560} at={0.3 * d} edge={C.green} floor={0.22}>
               <Label text="TUNED · 1.3 BILLION" color={C.green} />
               <div style={{ display: "flex", gap: gap, marginTop: 18, alignItems: "flex-start" }}>
                 <div style={{ width: cell, height: cell, borderRadius: 4, background: C.green }} />
@@ -1284,8 +1293,8 @@ export const ChatgptScene: React.FC<ChatgptSceneProps> = (p) => {
             </Card>
           </div>
           <div style={{ display: "flex", gap: 36, width: W, alignItems: "stretch" }}>
-            <StatBox label="SMALLER BY" value="≈ 135×" note="OUR ARITHMETIC · 175 ÷ 1.3" color={C.amber} at={0.45 * d} width={520} />
-            <Card width={1044} at={0.55 * d}>
+            <StatBox label="SMALLER BY" value="≈ 135×" note="OUR ARITHMETIC · 175 ÷ 1.3" color={C.amber} at={0.45 * d} floor={0.22} width={520} />
+            <Card width={1044} at={0.55 * d} floor={0.22}>
               <div style={{ display: "flex", justifyContent: "space-between" }}>
                 <Label text="WHAT TUNING CHANGED" color={C.cyan} />
                 <Label text="ILLUSTRATIVE" color={C.amber} />
@@ -1329,7 +1338,7 @@ export const ChatgptScene: React.FC<ChatgptSceneProps> = (p) => {
                 “The capital of France is Paris.”
               </div>
             </Card>
-            <Card width={780} at={0.2 * d} edge={C.red}>
+            <Card width={780} at={0.2 * d} edge={C.red} floor={0.22}>
               <Label text="A RARE FACT · A STRANGER'S BIRTHDAY" color={C.red} />
               <div style={{ fontFamily: F.mono, fontSize: 32, color: C.text, marginTop: 10 }}>They were born in _</div>
               <div style={{ display: "flex", flexDirection: "column", gap: 10, marginTop: 18 }}>
@@ -1356,14 +1365,14 @@ export const ChatgptScene: React.FC<ChatgptSceneProps> = (p) => {
 
     /* s13 — grading rewards guessing. SimpleQA figures from OpenAI (2025). */
     case "grading": {
-      const grow = lin(frame, d, 0.25, 0.5);
+      const growAt = (i: number) => lin(frame, d, 0.08 + i * 0.1, 0.22 + i * 0.1);
       const sweep = Math.floor(frame / 30) % 3;
       const ROWS = [
         { m: "ABSTAINED (I DON'T KNOW)", a: 0.52, b: 0.01 },
         { m: "RIGHT", a: 0.22, b: 0.24 },
         { m: "WRONG", a: 0.26, b: 0.75 },
       ];
-      const bar = (v: number, color: string, name: string, hotRow: boolean) => (
+      const bar = (v: number, color: string, name: string, hotRow: boolean, grow: number) => (
         <div style={{ display: "flex", alignItems: "center", gap: 14 }}>
           <div style={{ width: 360, fontFamily: F.mono, fontSize: 26, color, textAlign: "right" }}>{name}</div>
           <div style={{ width: 420, height: 30, background: "rgba(255,255,255,0.05)", borderRadius: 5 }}>
@@ -1406,7 +1415,7 @@ export const ChatgptScene: React.FC<ChatgptSceneProps> = (p) => {
                 A guess never scores less than “I don't know.”
               </div>
             </Card>
-            <Card width={1064} at={0.3 * d}>
+            <Card width={1064} at={0.05 * d}>
               <div style={{ display: "flex", justifyContent: "space-between" }}>
                 <Label text="ONE TEST: SIMPLEQA" color={C.cyan} />
                 <div style={{ display: "flex", gap: 24 }}>
@@ -1415,18 +1424,18 @@ export const ChatgptScene: React.FC<ChatgptSceneProps> = (p) => {
                 </div>
               </div>
               <div style={{ display: "flex", flexDirection: "column", gap: 20, marginTop: 20 }}>
-                {ROWS.map((r) => (
+                {ROWS.map((r, ri) => (
                   <div key={r.m}>
                     <div style={{ fontFamily: F.mono, fontSize: 26, color: C.dim, letterSpacing: "0.1em", marginBottom: 6 }}>{r.m}</div>
-                    {bar(r.a, C.cyan, "gpt-5-thinking-mini", r.m === "WRONG")}
+                    {bar(r.a, C.cyan, "gpt-5-thinking-mini", r.m === "WRONG", growAt(ri))}
                     <div style={{ height: 8 }} />
-                    {bar(r.b, C.red, "o4-mini", r.m === "WRONG")}
+                    {bar(r.b, C.red, "o4-mini", r.m === "WRONG", growAt(ri))}
                   </div>
                 ))}
               </div>
             </Card>
           </div>
-          <Note at={0.3 * d} color={C.amber}>
+          <Note at={0.1 * d} color={C.amber}>
             PAPER FIGURE · OPENAI 2025, “WHY LANGUAGE MODELS HALLUCINATE” · VIA GPT-5 SYSTEM CARD
           </Note>
         </Wrap>
@@ -1451,8 +1460,7 @@ export const ChatgptScene: React.FC<ChatgptSceneProps> = (p) => {
               background: C.panel,
               border: `1px solid ${lit ? color : C.panelEdge}`,
               boxSizing: "border-box",
-              opacity: q,
-              transform: `translateY(${(1 - q) * 14}px)`,
+              opacity: 0.22 + 0.78 * q,
             }}
           >
             <div style={{ width: 10, height: 70, borderRadius: 5, background: color, flex: "0 0 auto", opacity: lit ? 1 : 0.5 }} />
