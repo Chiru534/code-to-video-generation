@@ -490,7 +490,7 @@ export const LaptopBatteryScene: React.FC<LaptopBatterySceneProps> = (p) => {
             <circle cx={cx1} cy={yOf(80)} r={12} fill="none" stroke={C.green} strokeWidth={4} />
             <circle cx={dotX} cy={dotY} r={14 + 3 * Math.sin(frame / 5)} fill={C.green} opacity={0.25} />
             <circle cx={dotX} cy={dotY} r={9} fill={C.green} />
-            <Tx x={Math.min(dotX, 1400)} y={dotY - 30} a="middle" c={C.text} w={700}>
+            <Tx x={Math.min(dotX, 1460)} y={dotY + 60} a="middle" c={C.text} w={700}>
               {`CYCLE ${cyc.toLocaleString("en-US")}`}
             </Tx>
             <Tx x={(cx0 + cx1) / 2} y={yOf(70) + 78} a="middle" c={C.dim}>
@@ -1094,7 +1094,8 @@ export const LaptopBatteryScene: React.FC<LaptopBatterySceneProps> = (p) => {
         { t: "25°C", a: 96, b: 80, cx: 900 },
         { t: "40°C", a: 85, b: 65, cx: 1350 },
       ];
-      const hiPos = interpolate(frame, [0, 0.62 * d, 0.74 * d, d], [900, 900, 1350, 1350], { ...CLAMP });
+      const hiPos = frame < 0.68 * d ? 900 : 1350;
+      const hiFade = interpolate(frame, [0.62 * d, 0.66 * d, 0.7 * d, 0.74 * d], [1, 0, 0, 1], { ...CLAMP });
       const shine = (frame % 90) / 90;
       return (
         <Wrap>
@@ -1118,7 +1119,7 @@ export const LaptopBatteryScene: React.FC<LaptopBatterySceneProps> = (p) => {
               fill="rgba(251,191,36,0.05)"
               stroke={C.amber}
               strokeWidth={2}
-              opacity={ph(frame, d, 0.25, 0.32) * (0.6 + 0.4 * Math.sin(frame / 9))}
+              opacity={ph(frame, d, 0.25, 0.32) * hiFade * (0.6 + 0.4 * Math.sin(frame / 9))}
             />
             {[100, 80, 60].map((v) => (
               <g key={v}>
