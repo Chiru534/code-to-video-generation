@@ -4,7 +4,67 @@
   "lines": [
     {
       "id": "s01",
-      "text": "Placeholder line."
+      "text": "It is nine at night, and your video is buffering. You pay for five hundred megabits, so it feels like something was taken. But that number was never a private lane."
+    },
+    {
+      "id": "s02",
+      "text": "It is a top speed on a road you share. Somewhere past your front door, your traffic joins your neighbours' traffic, and they get home about when you do."
+    },
+    {
+      "id": "s03",
+      "text": "The bargain is older than the internet. In nineteen seventeen, Agner Erlang, working for the Copenhagen Telephone Company, published formulas for lost calls and waiting times. An exchange did not need a line for everyone at once. It needed enough for the likely crowd."
+    },
+    {
+      "id": "s04",
+      "text": "Broadband makes a similar bet. Take fibre. In the G P O N standard, one strand from your provider reaches a passive splitter that feeds many homes. Downstream, it carries about two point four gigabits per second, for all of them together."
+    },
+    {
+      "id": "s05",
+      "text": "Now do the sum. Split it thirty two ways and sell every home a one gigabit plan. That is thirty two gigabits sold on two point four. If everyone pulled at once, each home would get about seventy five megabits."
+    },
+    {
+      "id": "s06",
+      "text": "It works because they almost never do. In a toy model, each home downloads flat out five percent of the time. Three or more at once, enough to fill the fibre, happens about a fifth of the time. At fifteen percent, it is nearly nine times in ten. Crowding does not creep up. It tips."
+    },
+    {
+      "id": "s07",
+      "text": "Cable has the same shape. According to Cable Labs, the industry's research lab, a typical network passes one hundred to four hundred and fifty homes per optical node, and homes on the same stretch of coax share its capacity."
+    },
+    {
+      "id": "s08",
+      "text": "Mobile and five G home internet share too. In the standard, the tower runs a scheduler that divides the radio spectrum into resource blocks and hands them out among devices. More people asking usually means smaller shares."
+    },
+    {
+      "id": "s09",
+      "text": "So how bad is the evening, really? Britain's regulator, Ofcom, measured it at real home routers. In March twenty twenty three, average download speed between eight and ten at night was still ninety five percent of the maximum."
+    },
+    {
+      "id": "s10",
+      "text": "The pipe matters. Full fibre packages held about ninety eight to ninety nine percent. Cable held ninety four to ninety eight, and Ofcom notes its congestion can sit closer to the customer, where it is harder to fix. Old A D S L lines fell to ninety two."
+    },
+    {
+      "id": "s11",
+      "text": "American tests point the same way. The F C C looks at weeknights from seven to eleven, and its thirteenth report found most subscribers saw only a slight drop from quieter hours. An average can still hide one bad street."
+    },
+    {
+      "id": "s12",
+      "text": "Here is the part people miss. These studies measure what reaches your home, not what your Wi-Fi delivers. So if your phone gets a quarter of your plan at night, the typical network dip does not explain it. Look closer to home."
+    },
+    {
+      "id": "s13",
+      "text": "Test it. Plug a computer into the router with a cable, pause everything else, and run a speed test at nine in the morning, then again at nine at night. Repeat both on Wi-Fi from your usual seat."
+    },
+    {
+      "id": "s14",
+      "text": "Now read it. Wired is fine but Wi-Fi is slow: the problem is inside your home. Wired drops only in the evening: the network is likely crowded, so send your provider the dated results. Wired is slow all day: suspect the line, the equipment, or the plan."
+    },
+    {
+      "id": "s15",
+      "text": "One more trap. If calls stutter while someone at home is uploading, the problem may be a queue filling up, not your top speed. A router feature called active queue management is built to keep that wait short."
+    },
+    {
+      "id": "s16",
+      "text": "Your plan was always a share. Usually, the evening takes only a small bite. So before you blame the neighbours, plug in a cable and measure."
     }
   ]
 }
