@@ -1,0 +1,14 @@
+{
+  "note": "PLACEHOLDER. CI regenerates from measured narration.",
+  "fps": 30,
+  "voice": "af_heart",
+  "speed": 0.95,
+  "scenes": {
+    "s01": {
+      "sec": 2.0,
+      "frames": 60,
+      "text": "Placeholder line."
+    }
+  },
+  "totalFrames": 60
+}

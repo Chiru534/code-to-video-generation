@@ -27,6 +27,12 @@ import { WiFiExtenderFilm, DURATION as WIFI_EXTENDER_DURATION } from "./wifi-ext
 import { MegapixelsFilm, DURATION as MEGAPIXELS_DURATION } from "./megapixels/film/MegapixelsFilm";
 import { FaceIdFilm, DURATION as FACE_ID_DURATION } from "./faceid/film/FaceIdFilm";
 import { BluetoothFilm, DURATION as BLUETOOTH_DURATION } from "./bluetooth/film/BluetoothFilm";
+import { PhoneChargeFilm, DURATION as PHONECHARGE_DUR } from "./phonecharge/film/PhoneChargeFilm";
+import { PhoneHeatFilm, DURATION as PHONEHEAT_DUR } from "./phoneheat/film/PhoneHeatFilm";
+import { LaptopFanFilm, DURATION as LAPTOPFAN_DUR } from "./laptopfan/film/LaptopFanFilm";
+import { NightInternetFilm, DURATION as NIGHTINTERNET_DUR } from "./nightinternet/film/NightInternetFilm";
+import { AiMathFilm, DURATION as AIMATH_DUR } from "./aimath/film/AiMathFilm";
+import { HallucinationFilm, DURATION as HALLUCINATION_DUR } from "./hallucination/film/HallucinationFilm";
 import { QrFilm, DURATION as QR_DURATION } from "./qr/film/QrFilm";
 
 import { OvernightFilm, DURATION as OVERNIGHTFILM_DURATION } from "./overnight/film/OvernightFilm";
@@ -295,6 +301,54 @@ export const RemotionRoot: React.FC = () => {
         id="BluetoothFilm"
         component={BluetoothFilm}
         durationInFrames={BLUETOOTH_DURATION}
+        fps={30}
+        width={1920}
+        height={1080}
+      />
+      <Composition
+        id="PhoneChargeFilm"
+        component={PhoneChargeFilm}
+        durationInFrames={PHONECHARGE_DUR}
+        fps={30}
+        width={1920}
+        height={1080}
+      />
+      <Composition
+        id="PhoneHeatFilm"
+        component={PhoneHeatFilm}
+        durationInFrames={PHONEHEAT_DUR}
+        fps={30}
+        width={1920}
+        height={1080}
+      />
+      <Composition
+        id="LaptopFanFilm"
+        component={LaptopFanFilm}
+        durationInFrames={LAPTOPFAN_DUR}
+        fps={30}
+        width={1920}
+        height={1080}
+      />
+      <Composition
+        id="NightInternetFilm"
+        component={NightInternetFilm}
+        durationInFrames={NIGHTINTERNET_DUR}
+        fps={30}
+        width={1920}
+        height={1080}
+      />
+      <Composition
+        id="AiMathFilm"
+        component={AiMathFilm}
+        durationInFrames={AIMATH_DUR}
+        fps={30}
+        width={1920}
+        height={1080}
+      />
+      <Composition
+        id="HallucinationFilm"
+        component={HallucinationFilm}
+        durationInFrames={HALLUCINATION_DUR}
         fps={30}
         width={1920}
         height={1080}

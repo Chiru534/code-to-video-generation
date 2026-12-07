@@ -545,5 +545,71 @@
     "status": "draft",
     "shape": "film",
     "style": "film"
+  },
+  "phone-charging": {
+    "title": "Why Your Phone Charges Slowly",
+    "srcDir": "src/phonecharge/film",
+    "audioDir": "public/audio/phonecharge-film",
+    "composition": "PhoneChargeFilm",
+    "output": "phone-charging.mp4",
+    "thumbSeconds": 12.0,
+    "status": "draft",
+    "shape": "film",
+    "style": "film"
+  },
+  "phone-heat": {
+    "title": "Why Your Phone Gets Hot",
+    "srcDir": "src/phoneheat/film",
+    "audioDir": "public/audio/phoneheat-film",
+    "composition": "PhoneHeatFilm",
+    "output": "phone-heat.mp4",
+    "thumbSeconds": 12.0,
+    "status": "draft",
+    "shape": "film",
+    "style": "film"
+  },
+  "laptop-fan": {
+    "title": "Why Your Laptop Fan Runs",
+    "srcDir": "src/laptopfan/film",
+    "audioDir": "public/audio/laptopfan-film",
+    "composition": "LaptopFanFilm",
+    "output": "laptop-fan.mp4",
+    "thumbSeconds": 12.0,
+    "status": "draft",
+    "shape": "film",
+    "style": "film"
+  },
+  "night-internet": {
+    "title": "Why the Internet Slows at Night",
+    "srcDir": "src/nightinternet/film",
+    "audioDir": "public/audio/nightinternet-film",
+    "composition": "NightInternetFilm",
+    "output": "night-internet.mp4",
+    "thumbSeconds": 12.0,
+    "status": "draft",
+    "shape": "film",
+    "style": "film"
+  },
+  "ai-math": {
+    "title": "Why AI Gets Math Wrong",
+    "srcDir": "src/aimath/film",
+    "audioDir": "public/audio/aimath-film",
+    "composition": "AiMathFilm",
+    "output": "ai-math.mp4",
+    "thumbSeconds": 12.0,
+    "status": "draft",
+    "shape": "film",
+    "style": "film"
+  },
+  "ai-hallucination": {
+    "title": "Why AI Makes Things Up",
+    "srcDir": "src/hallucination/film",
+    "audioDir": "public/audio/hallucination-film",
+    "composition": "HallucinationFilm",
+    "output": "ai-hallucination.mp4",
+    "thumbSeconds": 12.0,
+    "status": "draft",
+    "shape": "film",
+    "style": "film"
   }
 }
