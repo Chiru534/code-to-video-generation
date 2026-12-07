@@ -4,7 +4,67 @@
   "lines": [
     {
       "id": "s01",
-      "text": "Placeholder line."
+      "text": "When an A I makes something up, it isn't a glitch, and it isn't a lie. It's a guess. And the way we grade these systems rewards it."
+    },
+    {
+      "id": "s02",
+      "text": "A real case. Researchers asked a Deep Seek model for one man's birthday, to be answered only if it knew. Three tries gave three dates. The third of July. The fifteenth of June. The first of January. All wrong. The real date is in autumn."
+    },
+    {
+      "id": "s03",
+      "text": "That man is Adam Kalai, lead author of the paper that reported it in twenty twenty five, with colleagues from Open A I and Georgia Tech. A peer reviewed follow up appeared in Nature in April twenty twenty six."
+    },
+    {
+      "id": "s04",
+      "text": "A model first learns from an enormous pile of text. Spelling follows rules. So with enough examples, spelling mistakes mostly disappear."
+    },
+    {
+      "id": "s05",
+      "text": "A birthday follows no rule. You can learn to tell cats from dogs, but you can't read a pet's birthday off its photo. The model either picked that fact up, or it didn't."
+    },
+    {
+      "id": "s06",
+      "text": "How often is that? The authors borrow an idea from Alan Turing, published by the statistician I. J. Good in nineteen fifty three. The share of things you've seen exactly once estimates how often the next one will be brand new."
+    },
+    {
+      "id": "s07",
+      "text": "For language models, that becomes a floor. If twenty percent of birthday facts appear just once in the training text, expect a freshly trained model to invent at least about that share. Even if everything it read was true."
+    },
+    {
+      "id": "s08",
+      "text": "It could simply say, I don't know. Further training is supposed to push chatbots that way. But something pushes back. The exam."
+    },
+    {
+      "id": "s09",
+      "text": "On a test with no penalty, a blank scores zero, and a guess might score a point. So you guess. Most popular A I benchmarks grade like that. Wrong, and I don't know, both earn nothing."
+    },
+    {
+      "id": "s10",
+      "text": "Even a wild guess wins. A random birthday is right about one time in three hundred and sixty five. Tiny, but more than the zero that honesty earns."
+    },
+    {
+      "id": "s11",
+      "text": "Here it is, measured. On short fact questions, the Nature paper compares two Open A I models. O four mini got twenty point six percent right. G P T five mini got sixteen. On accuracy, O four mini wins."
+    },
+    {
+      "id": "s12",
+      "text": "Now the rest. O four mini was wrong seventy six point eight percent of the time. G P T five mini, twenty point eight, because it declined almost two questions in three. The model that was wrong nearly four times as often ranks higher."
+    },
+    {
+      "id": "s13",
+      "text": "Then the authors wrote a price into the question. Lose three points for each wrong answer. Four leading models, from Google, Open A I, x A I and Anthropic, still guessed so much that all four finished below zero. Staying silent would have beaten them."
+    },
+    {
+      "id": "s14",
+      "text": "Scoring decides what looks good. A simple safeguard, answer twice and hold back if the answers disagree, looked worse on ordinary accuracy. With the scoring spelled out, it came out ahead. So the authors want the main tests changed."
+    },
+    {
+      "id": "s15",
+      "text": "It isn't the whole story. Errors in the training text, unusual questions and impossibly hard problems cause mistakes too. And note that three of the four authors work for Open A I."
+    },
+    {
+      "id": "s16",
+      "text": "In twenty twenty three, a New York judge fined two lawyers and their firm five thousand dollars, over court cases that Chat G P T had invented. So when an obscure detail sounds precise, check it. It may not be knowledge. It may be a test taker, guessing."
     }
   ]
 }
