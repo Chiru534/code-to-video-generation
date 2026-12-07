@@ -226,11 +226,11 @@ const Title: React.FC<{ frame: number; d: number }> = ({ frame, d }) => {
   const gy = (watts: number) => 850 - (watts / 100) * 390;
   return (
     <Scene kicker="WHY DOES MY PHONE CHARGE SLOWLY?">
-      <T x={120} y={218} s={82} mono={false} w={800}>
+      <T x={120} y={218} s={78} mono={false} w={800}>
         The number on your charger isn&apos;t a speed.
       </T>
       <In a={0.14}>
-        <T x={120} y={314} s={82} mono={false} w={800} c={C.cyan}>
+        <T x={120} y={314} s={78} mono={false} w={800} c={C.cyan}>
           It&apos;s a ceiling.
         </T>
       </In>
@@ -240,9 +240,9 @@ const Title: React.FC<{ frame: number; d: number }> = ({ frame, d }) => {
         ONLY 20 W FLOWS
       </T>
       <Phone x={920} y={430} w={230} h={430} level={lin(frame, d, 0, 1) * 0.35 + 0.25} />
-      <line x1={1330} y1={gy(100)} x2={1620} y2={gy(100)} stroke={C.amber} strokeWidth={6} strokeDasharray="18 12" strokeDashoffset={-frame * 2} />
       <Box x={1420} y={gy(100)} w={110} h={390} r={10} />
       <rect x={1426} y={gy(taken)} width={98} height={850 - gy(taken) - 6} rx={6} fill={C.cyan} />
+      <line x1={1330} y1={gy(100)} x2={1620} y2={gy(100)} stroke={C.amber} strokeWidth={6} strokeDasharray="18 12" strokeDashoffset={-frame * 2} />
       <T x={1550} y={gy(100) + 44} s={34} c={C.amber} w={700}>
         CEILING
       </T>
@@ -286,7 +286,7 @@ const Pump: React.FC<{ frame: number; d: number }> = ({ frame, d }) => {
         <T x={480} y={800} s={34} a="middle" w={700}>
           &quot;bigger = pushes harder&quot;
         </T>
-        <line x1={200} y1={789} x2={200 + 560 * strike} y2={789} stroke={C.red} strokeWidth={7} />
+        <line x1={200} y1={789} x2={200 + 560 * strike} y2={789} stroke={C.red} strokeWidth={4} />
       </In>
       <In a={0.16}>
         <Box x={900} y={240} w={900} h={660} c={C.cyan} />
@@ -415,7 +415,7 @@ const Origin: React.FC<{ frame: number; d: number }> = ({ frame }) => {
         <T x={px(0.33)} y={560} s={30} c={C.violet} a="middle">
           AGREE
         </T>
-        <T x={1360} y={835} s={26} c={C.faint} a="middle">
+        <T x={1360} y={835} s={26} c={C.dim} a="middle">
           SCHEMATIC: VOLTAGE OVER TIME
         </T>
       </In>
@@ -466,8 +466,8 @@ const Handshake: React.FC<{ frame: number; d: number }> = ({ frame, d }) => {
       <In a={0.14}>
         {menu.map((m, i) => (
           <g key={m}>
-            <Box x={560 + i * 205} y={425} w={190} h={60} r={10} c={i === 1 && frame / d > 0.3 ? C.violet : C.panelEdge} sw={i === 1 && frame / d > 0.3 ? 5 : 2} />
-            <T x={655 + i * 205} y={465} s={24} a="middle">
+            <Box x={548 + i * 232} y={425} w={218} h={60} r={10} c={i === 1 && frame / d > 0.3 ? C.violet : C.panelEdge} sw={i === 1 && frame / d > 0.3 ? 5 : 2} />
+            <T x={657 + i * 232} y={465} s={26} a="middle">
               {m}
             </T>
           </g>
@@ -608,7 +608,7 @@ const Pps: React.FC<{ frame: number; d: number }> = ({ frame }) => {
             </T>
           </g>
         ))}
-        <T x={x0} y={295} s={28} c={C.faint}>
+        <T x={x0} y={295} s={28} c={C.dim}>
           VOLTAGE OVER TIME (ILLUSTRATIVE)
         </T>
       </In>
@@ -620,9 +620,9 @@ const Pps: React.FC<{ frame: number; d: number }> = ({ frame }) => {
           const hot = Math.abs(t - u) < 0.07;
           return (
             <g key={i} opacity={hot ? 1 : 0.45}>
-              <line x1={x0 + u * (x1 - x0)} y1={790} x2={x0 + u * (x1 - x0)} y2={yv(vAt(u)) + 22} stroke={C.violet} strokeWidth={5} />
+              <line x1={x0 + u * (x1 - x0)} y1={yv(vAt(u)) + 100} x2={x0 + u * (x1 - x0)} y2={yv(vAt(u)) + 22} stroke={C.violet} strokeWidth={5} />
               <path d={`M ${x0 + u * (x1 - x0) - 14} ${yv(vAt(u)) + 40} l 14 -18 l 14 18`} fill="none" stroke={C.violet} strokeWidth={5} />
-              <T x={x0 + u * (x1 - x0)} y={830} s={26} c={C.violet} a="middle">
+              <T x={x0 + u * (x1 - x0)} y={yv(vAt(u)) + 132} s={26} c={C.violet} a="middle">
                 ask
               </T>
             </g>
@@ -772,7 +772,7 @@ const CcCv: React.FC<{ frame: number; d: number }> = ({ frame }) => {
   const xk = 960;
   const x1 = 1740;
   const cur = (x: number) => (x < xk ? 420 : 780 - 360 * Math.exp(-(x - xk) / 250));
-  const volt = (x: number) => (x < xk ? 700 - 390 * Math.pow((x - x0) / (xk - x0), 0.55) : 310);
+  const volt = (x: number) => (x < xk ? 700 - 360 * Math.pow((x - x0) / (xk - x0), 0.7) : 340);
   const pts = (f: (x: number) => number) =>
     Array.from({ length: 155 }, (_, i) => {
       const x = x0 + (i / 154) * (x1 - x0);
@@ -804,7 +804,7 @@ const CcCv: React.FC<{ frame: number; d: number }> = ({ frame }) => {
         <T x={x0 + 40} y={690} s={32} c={C.violet} w={700}>
           CELL VOLTAGE
         </T>
-        <T x={xk + 30} y={292} s={38} c={C.violet} w={800}>
+        <T x={xk + 30} y={304} s={38} c={C.violet} w={800}>
           limit: typically 4.20 V
         </T>
       </In>
@@ -861,9 +861,12 @@ const Heat: React.FC<{ frame: number; d: number }> = ({ frame }) => {
         <T x={tx(52.5)} y={540} s={28} a="middle" c={C.amber}>
           less
         </T>
+        <T x={tx(-2.5)} y={690} s={26} a="middle" c={C.red}>
+          none
+        </T>
         <line x1={tx(t)} y1={400} x2={tx(t)} y2={748} stroke={C.text} strokeWidth={5} />
         <circle cx={tx(t)} cy={740 - 340 * level} r={15} fill={C.text} />
-        <T x={160} y={845} s={26} c={C.faint}>
+        <T x={160} y={845} s={26} c={C.dim}>
           EXAMPLE THRESHOLDS (TI) · HEIGHTS SCHEMATIC
         </T>
       </In>
