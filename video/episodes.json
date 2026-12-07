@@ -580,7 +580,7 @@
     "style": "film"
   },
   "night-internet": {
-    "title": "Why the Internet Slows at Night",
+    "title": "Your Internet Plan Isn't a Private Lane. It's a Shared One.",
     "srcDir": "src/nightinternet/film",
     "audioDir": "public/audio/nightinternet-film",
     "composition": "NightInternetFilm",
