@@ -558,7 +558,7 @@
     "style": "film"
   },
   "phone-heat": {
-    "title": "Why Your Phone Gets Hot",
+    "title": "Your Phone Isn't Hot for No Reason. Its Whole Body Is the Cooling System.",
     "srcDir": "src/phoneheat/film",
     "audioDir": "public/audio/phoneheat-film",
     "composition": "PhoneHeatFilm",
