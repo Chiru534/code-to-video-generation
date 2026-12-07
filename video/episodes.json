@@ -569,7 +569,7 @@
     "style": "film"
   },
   "laptop-fan": {
-    "title": "Why Your Laptop Fan Runs",
+    "title": "Your Laptop Fan Isn't Reading Your Work. It's Reading Heat.",
     "srcDir": "src/laptopfan/film",
     "audioDir": "public/audio/laptopfan-film",
     "composition": "LaptopFanFilm",
