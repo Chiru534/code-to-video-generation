@@ -223,7 +223,7 @@ const Origin: React.FC = () => {
         {["Intel", "Microsoft", "Toshiba"].map((n, i) => (
           <T key={n} x={200} y={640 + i * 52} s={40} w={700} c="#15161C">{n}</T>
         ))}
-        <rect x={150} y={250 + ((f * 3) % 610)} width={660} height={8} fill={C.cyan} opacity={0.18} />
+        <rect x={162} y={262 + ((f * 3) % 520)} width={12} height={76} rx={6} fill={C.cyan} />
       </In>
       <In at={18}>
         <rect x={900} y={260} width={870} height={380} rx={24} fill="none" stroke={C.amber} strokeWidth={3}
@@ -261,7 +261,7 @@ const Methods: React.FC = () => {
   };
   return (
     <Frame kicker="TWO WAYS TO COOL" head="Move more air, or make less heat">
-      <defs><clipPath id="lf-wave"><rect x={1090} y={440} width={600} height={140} /></clipPath></defs>
+      <defs><clipPath id="lf-wave"><rect x={1090} y={420} width={600} height={140} /></clipPath></defs>
       <In at={6}>
         <Box x={140} y={260} w={790} h={590} c={C.cyan} />
         <T x={535} y={330} s={46} w={800} c={C.cyan} a="middle">ACTIVE COOLING</T>
@@ -273,10 +273,10 @@ const Methods: React.FC = () => {
       <In at={14}>
         <Box x={990} y={260} w={790} h={590} c={C.violet} />
         <T x={1385} y={330} s={46} w={800} c={C.violet} a="middle">PASSIVE COOLING</T>
-        <T x={1090} y={420} s={28} c={C.dim} m>processor clock, before</T>
-        <path d={wave(1090, 540, 60)} clipPath="url(#lf-wave)" fill="none" stroke={C.dim} strokeWidth={4} />
-        <T x={1090} y={620} s={28} c={C.violet} m>slowed</T>
-        <g transform="translate(0 145)">
+        <T x={1090} y={396} s={28} c={C.dim} m>processor clock, before</T>
+        <path d={wave(1090, 500, 60)} clipPath="url(#lf-wave)" fill="none" stroke={C.dim} strokeWidth={4} />
+        <T x={1090} y={564} s={28} c={C.violet} m>slowed</T>
+        <g transform="translate(0 120)">
           <path d={wave(1090, 540, 150)} clipPath="url(#lf-wave)" fill="none" stroke={C.violet} strokeWidth={5} />
         </g>
         <T x={1385} y={740} s={34} a="middle">Slow the processor down</T>
@@ -405,7 +405,7 @@ const Loop: React.FC = () => {
         <T x={1760} y={340} s={32} c={C.cyan} w={700} a="end">100%</T>
         <circle cx={1100 + 440 * t} cy={720 - 360 * t} r={17} fill={C.amber} />
       </In>
-      <T x={1340} y={875} s={30} c={C.text} m a="middle" o={prog(f, 30, 16)}>% = (temp − off) ÷ (max − off)</T>
+      <T x={1340} y={875} s={30} c={C.text} m a="middle" o={prog(f, 30, 16)}>fan % = 100 × (temp − off) ÷ (max − off)</T>
       <Tag x={960} y={945} text="SOURCE CODE · CHROMEOS EC, common/thermal.c" />
     </Frame>
   );
@@ -479,7 +479,7 @@ const Hottest: React.FC = () => {
             <T x={440} y={y + 66} s={40} w={800} m c={win ? C.amber : C.text}>{`${r.t}°C`}</T>
             <rect x={620} y={y + 34} width={370} height={36} rx={8} fill="#0B0D14" />
             <rect x={620} y={y + 34} width={3.7 * r.p} height={36} rx={8} fill={win ? C.amber : C.dim} />
-            <rect x={620 + ((f * 6 + i * 70) % 360)} y={y + 34} width={10} height={36} fill={C.text} opacity={0.18} />
+            <rect x={620 + ((f * 3 + i * 40) % (3.7 * r.p - 10))} y={y + 34} width={10} height={36} fill={C.text} opacity={0.3} />
             <T x={1130} y={y + 66} s={40} w={800} m a="end" c={win ? C.amber : C.text}>{`${r.p}%`}</T>
           </In>
         );
@@ -535,10 +535,12 @@ const Burst: React.FC = () => {
         <Box x={140} y={230} w={1080} h={370} />
         <T x={170} y={274} s={28} c={C.cyan} m>chip power</T>
         <line x1={160} y1={PY(37)} x2={1200} y2={PY(37)} stroke={C.amber} strokeWidth={3} strokeDasharray="12 10" />
-        <T x={1195} y={PY(37) - 12} s={28} c={C.amber} m a="end">short-burst limit (PL2)</T>
         <line x1={160} y1={PY(17)} x2={1200} y2={PY(17)} stroke={C.violet} strokeWidth={3} strokeDasharray="12 10" />
-        <T x={1195} y={PY(17) - 12} s={28} c={C.violet} m a="end">long-term limit (PL1)</T>
         <path d={dp} fill="none" stroke={C.cyan} strokeWidth={5} />
+        <rect x={792} y={PY(37) - 44} width={410} height={38} rx={8} fill={C.panel} />
+        <T x={1195} y={PY(37) - 16} s={28} c={C.amber} m a="end">short-burst limit (PL2)</T>
+        <rect x={826} y={PY(17) - 44} width={376} height={38} rx={8} fill={C.panel} />
+        <T x={1195} y={PY(17) - 16} s={28} c={C.violet} m a="end">long-term limit (PL1)</T>
         <Box x={140} y={620} w={1080} h={260} />
         <T x={170} y={664} s={28} c={C.red} m>temperature</T>
         <path d={dt} fill="none" stroke={C.red} strokeWidth={5} />
@@ -629,7 +631,9 @@ const Chores: React.FC = () => {
         <rect x={X(0.3)} y={406} width={X(0.72) - X(0.3)} height={80} rx={12} fill={C.amber} />
         <T x={X(0.51)} y={457} s={32} w={800} c={C.bg} a="middle">maintenance runs</T>
         <T x={X(0.86)} y={457} s={32} c={C.dim} a="middle">paused</T>
-        <line x1={X(head)} y1={262} x2={X(head)} y2={510} stroke={C.text} strokeWidth={5} />
+        <path d={`M ${X(head) - 14} 252 h 28 l -14 24 Z`} fill={C.text} />
+        <line x1={X(head)} y1={370} x2={X(head)} y2={402} stroke={C.text} strokeWidth={6} />
+        <path d={`M ${X(head) - 14} 516 h 28 l -14 -24 Z`} fill={C.text} />
       </In>
       <In at={14}>
         <Box x={140} y={550} w={690} h={300} c={C.amber} />
