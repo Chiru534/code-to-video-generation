@@ -822,7 +822,7 @@ export const HallucinationScene: React.FC<{ kind: Kind }> = ({ kind }) => {
             <line x1={120} y1={450} x2={1800} y2={450} stroke={C.green} strokeWidth={6} strokeDasharray="22 12" strokeDashoffset={-frame * 2} />
             {models.map(([n, , depth], i) => {
               const g = prog(frame, d * 0.12 + i * 8, 26);
-              const h = depth * g + 6 * Math.sin(frame / 14 + i * 2);
+              const h = 180 * g + 6 * Math.sin(frame / 14 + i * 2);
               return <rect key={n} x={230 + i * 400} y={454} width={260} height={Math.max(2, h)} rx={10} fill={C.red} opacity={0.85} />;
             })}
           </Svg>
@@ -929,8 +929,8 @@ export const HallucinationScene: React.FC<{ kind: Kind }> = ({ kind }) => {
       return (
         <Frame
           kicker="WHY IT MATTERS TO YOU"
-          tag="COURT RECORD"
-          source="Mata v. Avianca, S.D.N.Y., sanctions order of 22 June 2023"
+          tag="PRESS REPORT"
+          source="ABA Journal on Mata v. Avianca, S.D.N.Y., sanctions order of 22 June 2023"
         >
           <Box x={120} y={130} w={700} h={600} edge={C.red}>
             <T x={40} y={34} size={30} mono color={C.red}>NEW YORK FEDERAL COURT · 2023</T>
