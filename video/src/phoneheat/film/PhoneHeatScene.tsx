@@ -56,6 +56,17 @@ const Wrap: React.FC<{ kick: string; children: React.ReactNode }> = ({ kick, chi
           backgroundPosition: `${gridPos}px ${gridPos}px`,
         }}
       />
+      {/* A faint light sweep, so no stretch of the frame ever reads as frozen. */}
+      <div
+        style={{
+          position: "absolute",
+          top: 0,
+          bottom: 0,
+          left: ((frame * 17) % 2620) - 700,
+          width: 700,
+          background: "linear-gradient(90deg, transparent, rgba(255,255,255,0.045), transparent)",
+        }}
+      />
       <div
         style={{
           position: "absolute",
