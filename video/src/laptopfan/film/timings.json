@@ -5,10 +5,85 @@
   "speed": 0.95,
   "scenes": {
     "s01": {
-      "sec": 2.0,
-      "frames": 60,
-      "text": "Placeholder line."
+      "sec": 14.2,
+      "frames": 426,
+      "text": "Your laptop is doing almost nothing. One tab, one document. And the fan is roaring. It feels broken. Usually it is not. The fan is not reading your work. It is reading a thermometer."
+    },
+    "s02": {
+      "sec": 17.0,
+      "frames": 510,
+      "text": "The usual belief: light work, quiet fan. Heavy work, loud fan. But your work is only one source of heat. In its basic form, the fan is never told what feels light to you. It is told how hot things are."
+    },
+    "s03": {
+      "sec": 15.4,
+      "frames": 462,
+      "text": "In December nineteen ninety-six, Intel, Microsoft and Toshiba published A C P I, a standard for managing power. It included a thermal model: zones inside the machine, a temperature for each, and trip points that trigger action."
+    },
+    "s04": {
+      "sec": 15.4,
+      "frames": 462,
+      "text": "It names two ways to cool. Active cooling means doing something, like switching on a fan. Passive cooling means slowing the processor down, so it makes less heat. One costs you noise. The other costs you speed."
+    },
+    "s05": {
+      "sec": 17.0,
+      "frames": 510,
+      "text": "The specification even sketches an example. In performance mode, the fan starts at fifty degrees Celsius, the processor slows at sixty, and at ninety the machine shuts down. In silent mode, the order flips: slow down at forty-five, fan at sixty."
+    },
+    "s06": {
+      "sec": 17.4,
+      "frames": 522,
+      "text": "Those are only examples. Your laptop maker picks the real numbers. A maker can also let its own small chip, an embedded controller, run the fan. Microsoft's design guide allows that, and says Windows does not control how such a fan behaves."
+    },
+    "s07": {
+      "sec": 17.8,
+      "frames": 534,
+      "text": "We can read one such controller, because the firmware used in Chromebooks is open source. Every second, it reads its temperature sensors. A sensor can have a fan off temperature and a fan max temperature. Between them, fan speed is a straight line."
+    },
+    "s08": {
+      "sec": 17.4,
+      "frames": 522,
+      "text": "Take the example in its documentation: fan off at thirty-five degrees, full speed at sixty. At forty degrees, that line asks for twenty percent. At fifty, sixty percent. At sixty, everything it has. Nothing in that sum asks what you are doing."
+    },
+    "s09": {
+      "sec": 16.2,
+      "frames": 486,
+      "text": "Then comes the part people miss. It works out an answer for every sensor, and keeps only the biggest one. So a single warm spot can set the speed of the whole fan, even while everything else is cool."
+    },
+    "s10": {
+      "sec": 19.8,
+      "frames": 594,
+      "text": "Heat also arrives in bursts. Intel chips have a long term power limit, and a higher one for short sprints. The Core Ultra seven, two fifty-eight V, a thin laptop chip, lists seventeen watts base and thirty-seven watts turbo. A short job can sprint, and the temperature jumps."
+    },
+    "s11": {
+      "sec": 19.4,
+      "frames": 582,
+      "text": "And the fan need not stop when the work does. Hot metal takes time to cool. A C P I also describes a deliberate gap, called hysteresis: the fan switches off at a lower temperature than the one that switched it on, so it does not flutter."
+    },
+    "s12": {
+      "sec": 20.6,
+      "frames": 618,
+      "text": "Then there are the chores. Windows runs maintenance when the P C is plugged in and idle, including updates and security scans, and pauses when you return. Apple says indexing after you move data to a new Mac can speed up the fans. Your break can be its work shift."
+    },
+    "s13": {
+      "sec": 17.8,
+      "frames": 534,
+      "text": "The other cause is air that cannot move. Dust on the cooling fins, a blanket under the vents, a hot room. Same work, same watts, but the heat leaves more slowly. So the temperature settles higher, and the curve asks for more fan."
+    },
+    "s14": {
+      "sec": 15.4,
+      "frames": 462,
+      "text": "And the top of the range is the part you hear. A common engineering rule says doubling a fan's speed adds about fifteen decibels of noise. By our arithmetic, that is about thirty times the sound power."
+    },
+    "s15": {
+      "sec": 17.8,
+      "frames": 534,
+      "text": "So treat the noise as a temperature reading. Use a hard, flat surface. Keep the vents clear. Open Task Manager, or Activity Monitor, and look for something busy. And if your laptop offers a quiet mode, expect to trade some speed for it."
+    },
+    "s16": {
+      "sec": 14.2,
+      "frames": 426,
+      "text": "If it still runs hard while idle, with clear vents and nothing busy, restart, update, and then have the cooling checked. Your laptop fan is not reacting to you. It is reacting to heat."
     }
   },
-  "totalFrames": 60
+  "totalFrames": 8184
 }

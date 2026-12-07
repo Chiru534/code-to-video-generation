@@ -31,7 +31,7 @@ const FilmRail: React.FC = () => {
   return (
     <div style={{ position: "absolute", left: FILM.pad, right: FILM.pad, bottom: 54,
       display: "flex", alignItems: "center", gap: 20 }}>
-      <div style={{ fontFamily: "monospace", fontSize: 17, letterSpacing: "0.28em", color: C.faint, whiteSpace: "nowrap" }}>CHANNELS</div>
+      <div style={{ fontFamily: "monospace", fontSize: 17, letterSpacing: "0.28em", color: C.faint, whiteSpace: "nowrap" }}>HEAT</div>
       <div style={{ flex: 1, height: 8, borderRadius: 6, backgroundColor: "rgba(255,255,255,0.07)", overflow: "hidden" }}>
         <div style={{ width: `${p * 100}%`, height: 8, borderRadius: 6, backgroundColor: C.cyan, opacity: 0.85 }} />
       </div>
