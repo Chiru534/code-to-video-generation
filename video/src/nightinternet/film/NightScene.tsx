@@ -449,7 +449,7 @@ const Pon: React.FC<P> = (p) => {
         r={11}
       />
       <path d="M770 525 L880 440 L880 610 Z" fill={C.panel} stroke={C.amber} strokeWidth={5} />
-      <T x={830} y={660} size={28} anchor="middle" color={C.amber}>
+      <T x={790} y={668} size={28} anchor="middle" color={C.amber}>
         PASSIVE SPLITTER
       </T>
       {homes.map((h, i) => {
@@ -722,7 +722,7 @@ const Cell: React.FC<P> = (p) => {
 const Ofcom: React.FC<P> = (p) => {
   const { f, d } = p;
   const tx = (h: number) => 180 + (h / 24) * 1560;
-  const cursor = (lin(f, d, 0, 1) * 48) % 24;
+  const cursor = (lin(f, d, 0, 1) * 24 + 9) % 24;
   const W = 1000;
   return (
     <g>
@@ -795,7 +795,6 @@ const Tech: React.FC<P> = (p) => {
       {rows.map((r, i) => {
         const y = 290 + i * 118;
         const op = on(p, [0.02, 0.18, 0.1, 0.34][i]);
-        const sweep = ((f * 6 + i * 140) % 900) + 560;
         return (
           <g key={r.name} opacity={op}>
             <T x={530} y={y + 12} size={30} anchor="end" color={r.c}>
@@ -804,7 +803,7 @@ const Tech: React.FC<P> = (p) => {
             <rect x={560} y={y - 26} width={860} height={52} rx={8} fill={C.panel} />
             <rect x={560} y={y - 26} width={x(r.lo) - 560} height={52} rx={8} fill={r.c} opacity={0.5} />
             <rect x={x(r.lo)} y={y - 26} width={Math.max(7, x(r.hi) - x(r.lo))} height={52} fill={r.c} />
-            {sweep < x(r.lo) - 20 ? <rect x={sweep} y={y - 26} width={18} height={52} fill="#fff" opacity={0.35} /> : null}
+            <line x1={570} y1={y} x2={x(r.lo) - 10} y2={y} stroke={C.bg} strokeOpacity={0.5} strokeWidth={8} strokeDasharray="28 22" strokeDashoffset={-f * 1.5} />
             <T x={1460} y={y + 13} size={38} weight={700}>
               {r.txt}
             </T>
@@ -972,7 +971,7 @@ const Reveal: React.FC<P> = (p) => {
 const Test: React.FC<P> = (p) => {
   const { f } = p;
   const cell = (x: number, y: number, link: string, when: string, c: string, at: number) => {
-    const sweep = (f * 3) % 360;
+    const sweep = (f * 3 + x * 0.21 + y * 0.37) % 360;
     return (
       <g opacity={on(p, at)}>
         <Box x={x} y={y} w={390} h={230} stroke={c} />
@@ -1106,10 +1105,10 @@ const Queue: React.FC<P> = (p) => {
           ONE LONG LINE
         </T>
         <Box x={360} y={300} w={940} h={120} stroke={C.red} />
-        {Array.from({ length: 15 }, (_, i) => {
-          const x = 372 + ((i * 62 + f * 1.1) % 912);
+        {Array.from({ length: 14 }, (_, i) => {
+          const x = 372 + ((i * (880 / 14) + f * 1.1) % 880);
           const isCall = i === 4;
-          return <rect key={i} x={x} y={322} width={44} height={76} rx={8} fill={isCall ? C.cyan : C.amber} opacity={Math.min(1, (1284 - x) / 40)} />;
+          return <rect key={i} x={x} y={322} width={44} height={76} rx={8} fill={isCall ? C.cyan : C.amber} />;
         })}
         <T x={1340} y={352} size={30} color={C.amber}>
           upload fills it;
