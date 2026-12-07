@@ -718,7 +718,7 @@ const Stack: React.FC = () => {
       <line x1={60} y1={limit} x2={960} y2={limit} stroke={C.amber} strokeWidth={6} strokeDasharray="26 16" strokeDashoffset={-frame * 1.5} />
       <T x={600} y={limit - 58} size={28} color={C.amber}>WHAT THE SURFACE</T>
       <T x={600} y={limit - 22} size={28} color={C.amber}>CAN SHED</T>
-      <Heat x={880} y={limit - 12} w={110} h={90} n={3} />
+      <Heat x={915} y={limit - 12} w={90} h={90} n={3} />
 
       <In at={0.12}>
         <T x={1040} y={160} size={64} color={C.text} weight={800} sans>One budget.</T>
@@ -876,7 +876,7 @@ const Shed: React.FC = () => {
       <In at={0.3}>
         <Tag x={760} y={650} text="VENDOR DOCS · APPLE SUPPORT" />
         <Tag x={1370} y={650} text="SPEC: USE AT 0–35 °C AIR" color={C.cyan} />
-        <T x={1090} y={730} anchor="middle" size={34} color={C.text}>Less work in, less heat out of the chips.</T>
+        <T x={1090} y={730} anchor="middle" size={34} color={C.text}>Less work, less power, less heat.</T>
       </In>
     </Wrap>
   );
