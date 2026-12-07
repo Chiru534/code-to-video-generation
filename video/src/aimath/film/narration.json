@@ -4,7 +4,63 @@
   "lines": [
     {
       "id": "s01",
-      "text": "Placeholder line."
+      "text": "Ask a chatbot to add two numbers, and it looks like a calculator at work. On its own, it is not one. Nobody wired an adder into it. The chips underneath do arithmetic nonstop, but that arithmetic runs the network, not your sum."
+    },
+    {
+      "id": "s02",
+      "text": "And AI is not hopeless at math. In twenty twenty five, a version of Google's Gemini scored gold at the International Math Olympiad. So why can something that strong still trip on multiplication?"
+    },
+    {
+      "id": "s03",
+      "text": "Start with what it reads. Text is cut into tokens, and numbers get cut too. OpenAI's public tokenizer for G P T 4 o takes digits in groups of up to three, from the left. Seven digits become three, three, and a lonely one."
+    },
+    {
+      "id": "s04",
+      "text": "But you add from the right. Ones go with ones, thousands with thousands. Stack a nine digit number on a seven digit number, and their chunks do not line up."
+    },
+    {
+      "id": "s05",
+      "text": "That has a measurable cost. In twenty twenty four, researchers gave G P T three point five long additions. Written normally, it got about seventy six percent right. With commas, which make the chunks line up, about ninety eight."
+    },
+    {
+      "id": "s06",
+      "text": "So what happens inside? In twenty twenty five, researchers at Anthropic traced it. They followed the active features inside a small model, Claude three point five Haiku, while it added thirty six and fifty nine."
+    },
+    {
+      "id": "s07",
+      "text": "They found paths running side by side. One is rough: something near thirty six plus something near sixty is around ninety two. Another is precise, but only about the last digit: a six plus a nine ends in a five. Together, ninety five."
+    },
+    {
+      "id": "s08",
+      "text": "Then they asked the model how it did it. It said it added the ones, carried the one, and added the tens. That is the textbook method, not what the trace showed. It learned to explain math from human writing, but to do math its own way."
+    },
+    {
+      "id": "s09",
+      "text": "Another team studied Llama three and other open models, and called it a bag of heuristics. Single neurons fire on simple rules: the result is in this range, or ends in that digit. The answer is where the clues pile up."
+    },
+    {
+      "id": "s10",
+      "text": "Shortcuts do not automatically stretch to long problems. In twenty twenty three, G P T 4 got three digit multiplication right fifty nine percent of the time. At four digits, four percent."
+    },
+    {
+      "id": "s11",
+      "text": "Today's models are far better, partly because they write out their steps. In that same study, worked examples lifted three digit accuracy to ninety two percent. Newer reasoning models go much further. But better is not the same as guaranteed."
+    },
+    {
+      "id": "s12",
+      "text": "The other fix is almost boring. Let the model write code, and let a computer run it. The model turns your words into steps, and a program like Python does the actual arithmetic."
+    },
+    {
+      "id": "s13",
+      "text": "A twenty twenty two paper tested this on school word problems, with big numbers swapped in. Reasoning in words solved twenty three percent. Writing it as a program solved sixty one. The program can still be wrong, but the calculating is no longer the weak link."
+    },
+    {
+      "id": "s14",
+      "text": "So for anything that counts, ask it to run code, and check that code actually ran. Saying so is not proof. In Anthropic's study, the model was asked for the cosine of a large number, and claimed it used a calculator. It had none."
+    },
+    {
+      "id": "s15",
+      "text": "AI is not simply bad at math. It reads numbers in chunks and combines learned clues, often brilliantly, sometimes not. So give it a real calculator, and check what it typed in."
     }
   ]
 }
