@@ -4,7 +4,63 @@
   "lines": [
     {
       "id": "s01",
-      "text": "Placeholder line."
+      "text": "The number printed on your charger is not a speed. It is a ceiling. A hundred watt charger can feed your phone twenty watts, and nothing is broken."
+    },
+    {
+      "id": "s02",
+      "text": "Most of us picture a pump. A bigger charger pushes harder, so the phone fills faster. But a U S B charger does not force its rating into anything. It makes an offer, and the phone decides what to take."
+    },
+    {
+      "id": "s03",
+      "text": "Every connection starts gently, at five volts. A basic computer port may allow only half an amp, which is two and a half watts. A U S B C port can signal up to three amps, or fifteen watts. Anything beyond that has to be negotiated."
+    },
+    {
+      "id": "s04",
+      "text": "That negotiation is called U S B Power Delivery. The industry groups behind U S B announced it in July twenty twelve. It raised the limit to a hundred watts, by letting both ends agree on volts and amps before turning anything up."
+    },
+    {
+      "id": "s05",
+      "text": "Here is the conversation. The charger sends a menu: five volts, nine, fifteen, twenty, each with a maximum current. The phone picks one line and requests it. The charger accepts, shifts its output, and signals that the new power is ready."
+    },
+    {
+      "id": "s06",
+      "text": "So the phone's own limit wins. If it was built to take twenty seven watts at most, a hundred watt charger gives it twenty seven at most. And if the charger lacks the line the phone wants, the phone settles for a smaller one."
+    },
+    {
+      "id": "s07",
+      "text": "The cable gets a vote too. An ordinary U S B C cable is rated for three amps. To carry five, it needs a tiny marker chip that says so. Without that chip, the charger holds the current down to three."
+    },
+    {
+      "id": "s08",
+      "text": "Many fast charging phones want something finer than a fixed menu. It is called Programmable Power Supply, or P P S. The phone can tune the voltage in steps of twenty millivolts, and keeps asking as charging goes on. A charger without it may leave your phone on a slower setting."
+    },
+    {
+      "id": "s09",
+      "text": "Google once put numbers on this. With its own thirty watt charger, it said the Pixel six draws at most twenty one watts, and the Pixel six Pro, twenty three. That was the peak. Not the average, and not the number on the box."
+    },
+    {
+      "id": "s10",
+      "text": "And the peak does not last. Google said a Pixel six can get half full in around thirty minutes. Reaching eighty percent takes about an hour. So the first half hour buys fifty points, and the second buys only thirty."
+    },
+    {
+      "id": "s11",
+      "text": "That is the battery protecting itself. A lithium ion cell takes a strong, steady current only until its voltage reaches a limit, typically around four point two volts. From there the voltage is held, and the current falls away. The last stretch is slow on purpose."
+    },
+    {
+      "id": "s12",
+      "text": "Heat cuts the speed further. Japanese safety guidelines from two thousand and seven call for gentler charging when a cell is too cold or too hot. And Apple says that if an iPhone battery gets too warm, software might limit charging above eighty percent."
+    },
+    {
+      "id": "s13",
+      "text": "So who sets the speed? Circuitry inside your phone. It watches the battery's voltage, its temperature, how full it is, and what the phone is busy doing, and it keeps adjusting what it takes. A game running while you charge spends power the battery could have had."
+    },
+    {
+      "id": "s14",
+      "text": "What can you change? Check what your phone maker lists, then match it: U S B Power Delivery, with P P S if they ask for it. Use a wall outlet rather than a laptop port. Keep the phone out of the sun, and let it rest while it charges."
+    },
+    {
+      "id": "s15",
+      "text": "A bigger number on the charger cannot make a phone ask for more. It only means more is on offer. That number was never a speed. It was a ceiling."
     }
   ]
 }
