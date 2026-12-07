@@ -279,7 +279,7 @@ export const AiMathScene: React.FC<{ kind: Kind }> = ({ kind }) => {
             <Panel width={800} color={C.cyan}>
               <div style={mono(28, C.cyan)}>WHAT YOU SEE</div>
               <div style={{ ...mono(66, C.text, 700), marginTop: 16 }}>
-                36 + 59 = <span style={{ color: C.cyan }}>{frame % 48 < 30 ? "95" : "▍"}</span>
+                36 + 59 = <span style={{ color: C.cyan }}>{frame % 60 < 8 ? "▍" : "95"}</span>
               </div>
               <div style={{ ...mono(26, C.dim), marginTop: 22 }}>NEXT-TEXT GUESSES</div>
               {cands.map(([t, p], i) => (
@@ -307,7 +307,7 @@ export const AiMathScene: React.FC<{ kind: Kind }> = ({ kind }) => {
                   const c = i % cols;
                   const r = Math.floor(i / cols);
                   const hot = Math.max(0, 1 - Math.abs(((c + r * 0.6 - sweep) % 12 + 12) % 12 - 2) / 2);
-                  const v = (rnd(i * 3.1) * 2 - 1).toFixed(1);
+                  const v = (rnd(i * 3.1) * 1.8 - 0.9).toFixed(1).replace("-0.0", "0.0");
                   return (
                     <g key={i}>
                       <rect x={c * 52.6} y={r * 36} width={48} height={32} rx={5} fill={C.violet} opacity={0.12 + 0.6 * hot} />
@@ -320,7 +320,7 @@ export const AiMathScene: React.FC<{ kind: Kind }> = ({ kind }) => {
               </svg>
               <div style={{ ...mono(28, C.text), marginTop: 10 }}>THE NETWORK'S WEIGHTS. NOT 36 AND 59.</div>
               <div style={{ marginTop: 14 }}>
-                <Tag text="SCHEMATIC · NO BUILT-IN ADDER" color={C.dim} />
+                <Tag text="SCHEMATIC · NO ADDER FOR YOUR SUM" color={C.dim} />
               </div>
             </Panel>
           </div>
@@ -599,7 +599,7 @@ export const AiMathScene: React.FC<{ kind: Kind }> = ({ kind }) => {
       return (
         <Wrap gap={20}>
           <Kick text="TWO KINDS OF CLUE, SIDE BY SIDE" />
-          <svg width={1660} height={680} viewBox="0 0 1660 680">
+          <svg width={1668} height={680} viewBox="-4 0 1668 680">
             <Flow pts={[[250, 300], [330, 145], [400, 145]]} color={C.violet} opacity={a} />
             <Flow pts={[[830, 145], [920, 145]]} color={C.violet} opacity={a} />
             <Flow pts={[[250, 380], [330, 535], [400, 535]]} color={C.amber} opacity={b} />
@@ -651,7 +651,7 @@ export const AiMathScene: React.FC<{ kind: Kind }> = ({ kind }) => {
             <Fade at={d * 0.2}>
               <Panel width={730} color={C.cyan} style={{ height: 460 }}>
                 <div style={mono(30, C.cyan)}>WHAT THE TRACE SHOWED</div>
-                <svg width={666} height={320} viewBox="0 0 666 320" style={{ marginTop: 18 }}>
+                <svg width={666} height={320} viewBox="-4 0 666 320" style={{ marginTop: 18 }}>
                   <Flow pts={[[300, 60], [430, 60], [520, 130]]} color={C.violet} />
                   <Flow pts={[[300, 250], [430, 250], [520, 180]]} color={C.amber} />
                   <Node x={0} y={10} w={310} h={100} color={C.violet} top="≈ 92" bottom="rough size" topSize={40} />
@@ -792,7 +792,7 @@ export const AiMathScene: React.FC<{ kind: Kind }> = ({ kind }) => {
                       whiteSpace: "pre",
                       marginTop: 22,
                       padding: "8px 14px",
-                      borderRadius: 10,
+                      borderRadius: i === 4 ? 0 : 10,
                       background: i === hi ? "rgba(34,211,238,0.16)" : "transparent",
                       borderTop: i === 4 ? `3px solid ${C.dim}` : "3px solid transparent",
                     }}
@@ -842,7 +842,7 @@ export const AiMathScene: React.FC<{ kind: Kind }> = ({ kind }) => {
       return (
         <Wrap gap={36}>
           <Kick text="THE OTHER FIX: GIVE IT A REAL CALCULATOR" />
-          <svg width={1660} height={460} viewBox="0 0 1660 460">
+          <svg width={1668} height={460} viewBox="-4 0 1668 460">
             <Flow pts={[[380, 140], [500, 140]]} color={C.cyan} opacity={a} speed={0.02} />
             <Flow pts={[[1010, 140], [1140, 140]]} color={C.green} opacity={b} speed={0.02} />
             <Flow pts={[[1400, 250], [1400, 360], [1010, 360]]} color={C.green} opacity={c} />
@@ -904,7 +904,7 @@ export const AiMathScene: React.FC<{ kind: Kind }> = ({ kind }) => {
             <div style={mono(28, C.dim)}>THE TASK: GRADE-SCHOOL WORD PROBLEMS, ONE NUMBER SWAPPED FOR ONE UP TO 7 DIGITS</div>
             <div style={{ ...mono(34), marginTop: 12 }}>
               "A farm packs <span style={{ color: C.amber }}>{["3,418,265", "7,052,913", "5,640,877"][Math.floor(frame / 40) % 3]}</span> eggs in boxes of 12..."
-              <span style={{ color: C.faint }}> (made-up example)</span>
+              <span style={{ color: C.dim }}> (made-up example)</span>
             </div>
           </Panel>
           {bar("REASONING IN WORDS", "model does the sums", 23.1, C.red, 8)}
@@ -936,10 +936,10 @@ export const AiMathScene: React.FC<{ kind: Kind }> = ({ kind }) => {
             <Fade at={d * 0.28}>
               <Panel width={820} color={C.red} style={{ height: "100%" }}>
                 <div style={mono(30, C.red)}>SAYING IS NOT RUNNING</div>
-                <div style={{ ...mono(32), marginTop: 26 }}>asked: cos(23423), times 5</div>
+                <div style={{ ...mono(32), marginTop: 26 }}>a task that needed cos(23423)</div>
                 <div style={{ ...mono(32, C.dim), marginTop: 22 }}>the model's reasoning claimed:</div>
                 <div style={{ ...mono(44, C.amber, 700), marginTop: 8 }}>
-                  "using a calculator"{".".repeat(1 + (Math.floor(frame / 10) % 3))}
+                  it used a calculator{".".repeat(1 + (Math.floor(frame / 10) % 3))}
                 </div>
                 <div
                   style={{
@@ -973,7 +973,7 @@ export const AiMathScene: React.FC<{ kind: Kind }> = ({ kind }) => {
             <div style={sans(76)}>Not simply bad at math.</div>
             <div style={sans(76, C.cyan)}>Not a calculator either.</div>
           </div>
-          <svg width={1660} height={450} viewBox="0 0 1660 450">
+          <svg width={1668} height={450} viewBox="-4 0 1668 450">
             <T x={0} y={36} anchor="start" color={C.violet} size={30} weight={700}>ON ITS OWN</T>
             <Flow pts={[[380, 120], [500, 120]]} color={C.violet} speed={0.02} />
             <Flow pts={[[950, 120], [1070, 120]]} color={C.violet} speed={0.02} />
