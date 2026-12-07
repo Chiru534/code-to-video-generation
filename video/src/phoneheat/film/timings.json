@@ -20,14 +20,14 @@
       "text": "This is old physics. In eighteen forty-one, James Prescott Joule published it: push current through a wire and it gives off heat. Double the current, and you get four times as much."
     },
     "s04": {
-      "sec": 14.2,
-      "frames": 426,
-      "text": "A laptop has a fan. Most phones do not. So heat spreads from the chips into the frame, screen and back, then into the air and your hand. The whole body is the heatsink."
+      "sec": 18.2,
+      "frames": 546,
+      "text": "A laptop has a fan. Most phones do not. So heat spreads from the chips into the frame, screen and back, then into the air and your hand. The whole body is the heatsink. When it feels warm, you are touching the cooling system."
     },
     "s05": {
-      "sec": 16.6,
-      "frames": 498,
-      "text": "How much can that body shed? In twenty fifteen, engineers from Qualcomm and Stanford studied it. With a surface limit of forty-five degrees Celsius, better heat spreading raised the usable power from two point two watts to three point five."
+      "sec": 21.0,
+      "frames": 630,
+      "text": "How much can that body shed? In twenty fifteen, engineers from Qualcomm and Stanford studied it. With a surface limit of forty-five degrees Celsius, better heat spreading raised the usable power from two point two watts to three point five. Even ideal spreading, on their device, stopped at three point eight."
     },
     "s06": {
       "sec": 15.0,
@@ -75,9 +75,9 @@
       "text": "Apple describes the same defence. A too-hot iPhone can slow or stop charging, dim the screen, weaken its cellular signal, switch off the flash, and run apps slower. That is the phone shedding load."
     },
     "s15": {
-      "sec": 18.2,
-      "frames": 546,
-      "text": "So go and find the reason. Unplug it and take off the case. Get it out of the sun. Check the battery screen for an app or update working in the background. If it stays hot for days with no explanation, get it checked."
+      "sec": 22.6,
+      "frames": 678,
+      "text": "So go and find the reason. Unplug it and take off the case. Get it out of the sun. Check the battery screen for an app or update working in the background. On a poor signal, move to good Wi-Fi if you can. If it stays hot for days with no explanation, get it checked."
     },
     "s16": {
       "sec": 10.2,
@@ -85,5 +85,5 @@
       "text": "Your phone is not hot for no reason. It is turning power into heat, and using its whole body to get rid of it."
     }
   },
-  "totalFrames": 7044
+  "totalFrames": 7428
 }

@@ -5,8 +5,8 @@
     {"id": "s01", "text": "Your phone is warm, and you are barely touching it. It seems to be heating up for no reason. It isn't. Something is drawing power, and the phone has few places to put it."},
     {"id": "s02", "text": "Almost every watt your phone uses ends up as heat. A little leaves as light, and a little as radio waves: a standard L T E transmitter tops out around a fifth of a watt."},
     {"id": "s03", "text": "This is old physics. In eighteen forty-one, James Prescott Joule published it: push current through a wire and it gives off heat. Double the current, and you get four times as much."},
-    {"id": "s04", "text": "A laptop has a fan. Most phones do not. So heat spreads from the chips into the frame, screen and back, then into the air and your hand. The whole body is the heatsink."},
-    {"id": "s05", "text": "How much can that body shed? In twenty fifteen, engineers from Qualcomm and Stanford studied it. With a surface limit of forty-five degrees Celsius, better heat spreading raised the usable power from two point two watts to three point five."},
+    {"id": "s04", "text": "A laptop has a fan. Most phones do not. So heat spreads from the chips into the frame, screen and back, then into the air and your hand. The whole body is the heatsink. When it feels warm, you are touching the cooling system."},
+    {"id": "s05", "text": "How much can that body shed? In twenty fifteen, engineers from Qualcomm and Stanford studied it. With a surface limit of forty-five degrees Celsius, better heat spreading raised the usable power from two point two watts to three point five. Even ideal spreading, on their device, stopped at three point eight."},
     {"id": "s06", "text": "A few watts, for everything. And the weather takes a cut. The study puts one degree of surface temperature at zero point one six watts. By our arithmetic, ten degrees less margin costs one point six."},
     {"id": "s07", "text": "So what spends that budget while you do nothing? First, a weak signal. Researchers downloaded the same small file at different signal strengths. On weak three G, it cost fifty-two percent more energy. On very weak Wi-Fi, over eight hundred percent more."},
     {"id": "s08", "text": "With a faint signal, the link slows down, lost packets get sent again, and the radio stays awake longer. Apple says it too: Wi-Fi and cellular use less energy where the signal is strong."},
@@ -16,7 +16,7 @@
     {"id": "s12", "text": "So what happens when heat outruns the surface? The phone slows itself down on purpose. This is thermal throttling, and Android reports it in seven levels, from none all the way to shutdown."},
     {"id": "s13", "text": "Android apps can even ask how close it is. One point zero means severe throttling. And the number tracks slow sensors, such as skin temperature: the temperature of the outside, the part you hold."},
     {"id": "s14", "text": "Apple describes the same defence. A too-hot iPhone can slow or stop charging, dim the screen, weaken its cellular signal, switch off the flash, and run apps slower. That is the phone shedding load."},
-    {"id": "s15", "text": "So go and find the reason. Unplug it and take off the case. Get it out of the sun. Check the battery screen for an app or update working in the background. If it stays hot for days with no explanation, get it checked."},
+    {"id": "s15", "text": "So go and find the reason. Unplug it and take off the case. Get it out of the sun. Check the battery screen for an app or update working in the background. On a poor signal, move to good Wi-Fi if you can. If it stays hot for days with no explanation, get it checked."},
     {"id": "s16", "text": "Your phone is not hot for no reason. It is turning power into heat, and using its whole body to get rid of it."}
   ]
 }

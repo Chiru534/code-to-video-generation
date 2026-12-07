@@ -425,13 +425,13 @@ const Study: React.FC = () => {
   return (
     <Wrap kick="HOW MUCH CAN THE BODY SHED?">
       <T x={190} y={52} anchor="middle" size={30} color={C.red}>HOT SPOT</T>
-      <Phone id="st1" x={50} y={80} w={280} h={500} heat={1} spread={0.36} />
+      <Phone id="st1" x={65} y={80} w={250} h={450} heat={1} spread={0.36} />
       <T x={190} y={650} anchor="middle" size={92} color={C.text} weight={700}>2.2 W</T>
       <T x={190} y={696} anchor="middle" size={28}>poorer spreading</T>
 
       <In at={0.18}>
         <T x={680} y={52} anchor="middle" size={30} color={C.green}>SPREAD OUT</T>
-        <Phone id="st2" x={540} y={80} w={280} h={500} heat={0.62} spread={1.05} />
+        <Phone id="st2" x={555} y={80} w={250} h={450} heat={0.62} spread={1.05} />
         <T x={680} y={650} anchor="middle" size={92} color={C.green} weight={700}>3.5 W</T>
         <T x={680} y={696} anchor="middle" size={28}>better spreading</T>
         <Flow x1={355} y1={330} x2={515} y2={330} color={C.green} n={5} r={9} />
@@ -709,15 +709,16 @@ const Stack: React.FC = () => {
         const top = y;
         return (
           <In key={name} at={at}>
-            <rect x={200} y={top + 4} width={560} height={h - 8} rx={14} fill={c} opacity={0.8} />
-            <T x={480} y={top + h / 2 + 11} anchor="middle" size={32} color="#08090D" weight={700}>{name}</T>
-            <Flow x1={230} y1={top + h - 22} x2={730} y2={top + h - 22} color="#08090D" n={7} r={5} speed={0.006} />
+            <rect x={60} y={top + 4} width={500} height={h - 8} rx={14} fill={c} opacity={0.8} />
+            <T x={310} y={top + h / 2 + 11} anchor="middle" size={32} color="#08090D" weight={700}>{name}</T>
+            <Flow x1={90} y1={top + h - 22} x2={530} y2={top + h - 22} color="#08090D" n={7} r={5} speed={0.006} />
           </In>
         );
       })}
       <line x1={60} y1={limit} x2={960} y2={limit} stroke={C.amber} strokeWidth={6} strokeDasharray="26 16" strokeDashoffset={-frame * 1.5} />
-      <T x={60} y={limit - 58} size={28} color={C.amber}>WHAT THE SURFACE CAN SHED</T>
-      <Heat x={800} y={limit - 12} w={150} h={90} n={3} />
+      <T x={600} y={limit - 58} size={28} color={C.amber}>WHAT THE SURFACE</T>
+      <T x={600} y={limit - 22} size={28} color={C.amber}>CAN SHED</T>
+      <Heat x={880} y={limit - 12} w={110} h={90} n={3} />
 
       <In at={0.12}>
         <T x={1040} y={160} size={64} color={C.text} weight={800} sans>One budget.</T>
@@ -857,7 +858,7 @@ const Shed: React.FC = () => {
       <Heat x={80} y={100} w={300} h={90} n={5} />
       <Phone id="sh" x={80} y={110} w={300} h={580} heat={0.95} spread={0.85}>
         <rect x={110} y={140} width={240} height={520} rx={24} fill="#000" opacity={0.25 + 0.25 * Math.sin(frame / 16)} />
-        <T x={230} y={420} anchor="middle" size={54} color={C.text} weight={700}>TOO HOT</T>
+        <T x={230} y={420} anchor="middle" size={46} color={C.text} weight={700}>TOO HOT</T>
       </Phone>
       {items.map(([name, c], i) => {
         const y = 40 + i * 112;
