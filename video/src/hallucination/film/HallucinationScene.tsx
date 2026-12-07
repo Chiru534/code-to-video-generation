@@ -385,11 +385,11 @@ export const HallucinationScene: React.FC<{ kind: Kind }> = ({ kind }) => {
           </Svg>
           <Box x={740} y={330} w={340} h={440} edge={C.violet}>
             <T x={0} y={34} w={336} align="center" size={30} mono color={C.violet}>THE PATTERN</T>
-            <T x={0} y={120} w={336} align="center" size={44} mono color={C.green} weight={700}>receive</T>
+            <T x={0} y={120} w={336} align="center" size={44} mono color={C.green} weight={700}>question</T>
             <T x={0} y={192} w={336} align="center" size={44} mono color={C.red}>
-              <s>recieve</s>
+              <s>qestion</s>
             </T>
-            <T x={26} y={290} w={284} align="center" size={30} color={C.dim}>&quot;i before e, except after c&quot;</T>
+            <T x={26} y={290} w={284} align="center" size={30} color={C.dim}>in English, q is nearly always followed by u</T>
           </Box>
           <T x={1160} y={226} size={32} weight={700}>Spelling mistakes</T>
           <T x={1160} y={800} w={620} align="right" size={28} mono color={C.dim}>MORE EXAMPLES SEEN</T>
@@ -563,7 +563,7 @@ export const HallucinationScene: React.FC<{ kind: Kind }> = ({ kind }) => {
 
     /* s08 --------------------------------------------------------------- */
     case "idk": {
-      const back = show(0.5);
+      const back = show(0.4);
       return (
         <Frame
           kicker="STAGE TWO · POST-TRAINING"
@@ -878,12 +878,12 @@ export const HallucinationScene: React.FC<{ kind: Kind }> = ({ kind }) => {
           </Svg>
           <Box x={120} y={460} w={810} h={300} edge={C.red} o={show(0.3)}>
             <T x={36} y={28} size={30} mono color={C.dim}>SCORING NOT STATED, ACCURACY ONLY</T>
-            <T x={36} y={90} size={90} weight={800} color={C.red}>Looks worse</T>
+            <T x={36} y={94} size={76} weight={800} color={C.red}>Looks worse</T>
             <T x={36} y={220} size={32} color={C.dim}>fewer made-up answers, lower accuracy</T>
           </Box>
           <Box x={990} y={460} w={810} h={300} edge={C.green} o={show(0.42)}>
             <T x={36} y={28} size={30} mono color={C.dim}>SCORING STATED IN THE QUESTION</T>
-            <T x={36} y={90} size={90} weight={800} color={C.green}>Comes out ahead</T>
+            <T x={36} y={94} size={76} weight={800} color={C.green}>Comes out ahead</T>
             <T x={36} y={220} size={32} color={C.dim}>for all four models, at every penalty tested</T>
           </Box>
           <T x={120} y={814} w={1680} align="center" size={42} weight={700} color={C.amber} o={show(0.5)}>
@@ -926,7 +926,6 @@ export const HallucinationScene: React.FC<{ kind: Kind }> = ({ kind }) => {
 
     /* s16 --------------------------------------------------------------- */
     case "end": {
-      const scanY = 250 + ((frame * 3) % 420);
       return (
         <Frame
           kicker="WHY IT MATTERS TO YOU"
@@ -939,7 +938,7 @@ export const HallucinationScene: React.FC<{ kind: Kind }> = ({ kind }) => {
             <T x={40} y={320} w={620} size={40} weight={700}>penalty on two lawyers and their firm</T>
             <T x={40} y={450} w={620} size={34} color={C.dim}>for a filing that cited court cases ChatGPT had invented</T>
           </Box>
-          <div style={{ position: "absolute", left: 124, top: scanY - 100, width: 692, height: 3, background: C.red, opacity: 0.4 }} />
+          <div style={{ position: "absolute", left: 160, top: 696, width: 620 * ((frame % 75) / 75), height: 8, borderRadius: 6, background: C.red, opacity: 0.8 }} />
           <T x={890} y={150} size={30} mono color={C.cyan} o={show(0.25)}>WHEN AN OBSCURE DETAIL SOUNDS PRECISE</T>
           {["Exact dates", "Citations and case names", "Quotes", "Numbers about niche things"].map((t, i) => {
             const y = 206 + i * 84;
@@ -954,10 +953,10 @@ export const HallucinationScene: React.FC<{ kind: Kind }> = ({ kind }) => {
           <T x={890} y={596} w={910} size={34} color={C.dim} o={show(0.4)}>
             Precision is not proof of knowledge.
           </T>
-          <T x={120} y={766} size={62} weight={800} spacing="-0.03em" o={show(0.4)}>
+          <T x={120} y={754} size={62} weight={800} spacing="-0.03em" o={show(0.4)}>
             A made-up answer isn&apos;t a glitch.
           </T>
-          <T x={120} y={842} size={62} weight={800} spacing="-0.03em" color={C.cyan} o={show(0.46)}>
+          <T x={120} y={828} size={62} weight={800} spacing="-0.03em" color={C.cyan} o={show(0.46)}>
             It&apos;s a guess that can score.
           </T>
           <Svg>
