@@ -1,0 +1,84 @@
+{
+  "note": "PLACEHOLDER. CI regenerates from measured narration.",
+  "fps": 30,
+  "voice": "af_heart",
+  "speed": 0.95,
+  "totalFrames": 6168,
+  "scenes": {
+    "s01": {
+      "sec": 12.8,
+      "frames": 384,
+      "text": "Step outside with your phone, and the screen seems to fade. Nothing broke. The sun is simply brighter than anything the screen can produce, and your eye has already adjusted to it."
+    },
+    "s02": {
+      "sec": 12.8,
+      "frames": 384,
+      "text": "Your eye adapts to whatever light it is in. In bright sun the pupil narrows, and the retina resets its range. The screen did not get dimmer. Your sense of dim did."
+    },
+    "s03": {
+      "sec": 15.2,
+      "frames": 456,
+      "text": "Ambient light is measured in lux. A lit office is a few hundred. An overcast sky is a thousand or so. Direct sunlight is tens of thousands, and on a clear day it can pass a hundred thousand."
+    },
+    "s04": {
+      "sec": 14.0,
+      "frames": 420,
+      "text": "Displays are measured differently, in nits, which are candela per square metre. A good phone peaks at a couple of thousand. A sheet of white paper in direct sun can reflect far more than that."
+    },
+    "s05": {
+      "sec": 11.2,
+      "frames": 336,
+      "text": "So brightness is one problem. But the bigger one is contrast: what matters is the ratio between the text and its background, and sunlight adds light to both."
+    },
+    "s06": {
+      "sec": 13.2,
+      "frames": 396,
+      "text": "Your screen is glass. In the sun it reflects the sky, the clouds, your own shirt, on top of the image. A dark pixel does not stay dark. It becomes a small mirror."
+    },
+    "s07": {
+      "sec": 13.2,
+      "frames": 396,
+      "text": "Glass reflects a few percent of the light straight on, and much more at a glancing angle. That is enough to lift every black on the screen toward the brightness of the sky."
+    },
+    "s08": {
+      "sec": 16.0,
+      "frames": 480,
+      "text": "OLED and LCD make light differently. OLED lights each pixel itself, so it can push very high brightness into a small area. LCD shines one backlight through shutters, so its brightness is more even. Either way, there is a ceiling."
+    },
+    "s09": {
+      "sec": 13.6,
+      "frames": 408,
+      "text": "That ceiling is not only physics. Brightness costs power and makes heat. Phones throttle the display when they get hot, and auto-brightness often settles below the peak to protect the panel and the battery."
+    },
+    "s10": {
+      "sec": 14.8,
+      "frames": 444,
+      "text": "If you wear polarised sunglasses, you may have watched an LCD go black. Liquid crystal screens emit polarised light, and the glasses are a second filter. Rotate the phone and it returns. OLED is generally less affected."
+    },
+    "s11": {
+      "sec": 14.8,
+      "frames": 444,
+      "text": "Dark mode does not rescue you outdoors. On OLED it saves power indoors, but in direct sun the dark background is mostly reflected sky, and the contrast you wanted is not there. Light mode often reads better."
+    },
+    "s12": {
+      "sec": 14.4,
+      "frames": 432,
+      "text": "Angle matters. You see the sky when the geometry lines up, so tilting the phone, or turning your back to the sun, can move the reflection off the text. Glare is a direction, not a curse."
+    },
+    "s13": {
+      "sec": 11.2,
+      "frames": 336,
+      "text": "Coatings help a little. Anti-reflective layers cut the reflection, matte films scatter it, and a glossy screen protector can add one more surface. None of them make light."
+    },
+    "s14": {
+      "sec": 11.6,
+      "frames": 348,
+      "text": "What actually helps is unglamorous. Find shade. Raise the brightness. Prefer light backgrounds with dark text. Tilt away from the sky, and check whether your sunglasses are the problem."
+    },
+    "s15": {
+      "sec": 16.8,
+      "frames": 504,
+      "text": "So the screen is not broken. Your eye is calibrated to the sun, the glass is a mirror, and the panel has a budget. Sunlight wins on all three. The honest fix is to change the conditions, not to blame the phone."
+    }
+  }
+}

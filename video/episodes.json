@@ -644,5 +644,16 @@
     "status": "draft",
     "shape": "film",
     "style": "film"
+  },
+  "screen-sunlight": {
+    "title": "Your Phone Screen Isn't Broken in Sunlight. It's a Mirror With a Budget.",
+    "srcDir": "src/screen-sunlight/film",
+    "audioDir": "public/audio/screen-sunlight-film",
+    "composition": "ScreenSunlightFilm",
+    "output": "screen-sunlight.mp4",
+    "thumbSeconds": 12.0,
+    "status": "draft",
+    "shape": "film",
+    "style": "film"
   }
 }
