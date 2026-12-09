@@ -1,0 +1,16 @@
+{
+  "title": "Your Phone Doesn't Know It's at 2%. It's Guessing.",
+  "description": "Two percent, and it dies mid-sentence. The number on your screen was never measured - it is a model fed by voltage, counted current, temperature and age, then smoothed before you see it.\n\nThis film takes the gauge apart: why the lithium-ion voltage curve is flat exactly where most of the charge lives, why the phone counts coulombs instead of trusting volts, why voltage sags under load, and why the phone shuts down at \"2%\" rather than 0% - a cutoff that protects the cell, not a measurement of emptiness.\n\nCHAPTERS\n0:00 The last two percent\n0:30 A cell, not a tank\n1:10 The plateau\n1:50 Coulomb counting\n2:25 Drift and anchors\n2:55 Sag under load\n3:30 Why it dies at 2%\n4:05 Smoothing and lag\n4:35 100% is a decision\n5:05 Cold weather\n5:35 Battery health\n6:00 The model\n6:30 What helps\n\nThe qualifiers are on screen, next to the numbers: a schematic is labelled SCHEMATIC, and the cutoff voltage is labelled TYPICAL because it varies between cells and phones. Nothing here is a measurement of your specific battery.\n\nEvery visual is deterministic code - no stock footage, no generated video.\n\nMusic: original score.\nNarration: synthesised voice, disclosed as altered content.",
+  "tags": [
+    "phone battery percentage",
+    "why phone dies at 2 percent",
+    "battery fuel gauge",
+    "coulomb counting",
+    "lithium ion voltage curve",
+    "phone battery calibration",
+    "battery management system",
+    "why battery percentage inaccurate",
+    "how phone battery works",
+    "science explained"
+  ]
+}

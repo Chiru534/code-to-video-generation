@@ -611,5 +611,16 @@
     "status": "draft",
     "shape": "film",
     "style": "film"
+  },
+  "battery-percent": {
+    "title": "Your Phone Doesn't Know It's at 2%. It's Guessing.",
+    "srcDir": "src/battery-percent/film",
+    "audioDir": "public/audio/battery-percent-film",
+    "composition": "BatteryPercentFilm",
+    "output": "battery-percent.mp4",
+    "thumbSeconds": 12.0,
+    "status": "draft",
+    "shape": "film",
+    "style": "film"
   }
 }

@@ -32,6 +32,7 @@ import { PhoneHeatFilm, DURATION as PHONEHEAT_DUR } from "./phoneheat/film/Phone
 import { LaptopFanFilm, DURATION as LAPTOPFAN_DUR } from "./laptopfan/film/LaptopFanFilm";
 import { NightInternetFilm, DURATION as NIGHTINTERNET_DUR } from "./nightinternet/film/NightInternetFilm";
 import { AiMathFilm, DURATION as AIMATH_DUR } from "./aimath/film/AiMathFilm";
+import { BatteryPercentFilm, DURATION as BATTERY_PERCENT_DUR } from "./battery-percent/film/BatteryPercentFilm";
 import { HallucinationFilm, DURATION as HALLUCINATION_DUR } from "./hallucination/film/HallucinationFilm";
 import { QrFilm, DURATION as QR_DURATION } from "./qr/film/QrFilm";
 
@@ -341,6 +342,14 @@ export const RemotionRoot: React.FC = () => {
         id="AiMathFilm"
         component={AiMathFilm}
         durationInFrames={AIMATH_DUR}
+        fps={30}
+        width={1920}
+        height={1080}
+      />
+      <Composition
+        id="BatteryPercentFilm"
+        component={BatteryPercentFilm}
+        durationInFrames={BATTERY_PERCENT_DUR}
         fps={30}
         width={1920}
         height={1080}

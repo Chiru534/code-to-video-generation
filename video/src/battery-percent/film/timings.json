@@ -1,0 +1,84 @@
+{
+  "note": "PLACEHOLDER. CI regenerates from measured narration.",
+  "fps": 30,
+  "voice": "af_heart",
+  "speed": 0.95,
+  "scenes": {
+    "s01": {
+      "sec": 9.2,
+      "frames": 276,
+      "text": "Two percent. The phone says it, you believe it, and then it dies mid-sentence. But that number was never measured. It was estimated."
+    },
+    "s02": {
+      "sec": 13.6,
+      "frames": 408,
+      "text": "A phone battery is a chemical cell. It puts out a voltage, somewhere between about three volts and four point two. What you actually want to know is how much energy is left inside."
+    },
+    "s03": {
+      "sec": 18.8,
+      "frames": 564,
+      "text": "Voltage sounds like the answer. Charge the cell, and the voltage climbs. But the curve is not a straight line. It is steep at the edges, and almost flat in the middle. Between roughly three point seven and three point nine volts sit most of the charge."
+    },
+    "s04": {
+      "sec": 17.6,
+      "frames": 528,
+      "text": "That flat stretch is the problem. There, a few millivolts map to a huge slice of charge. A tiny error in reading voltage becomes a huge error in percent. It is why the gauge feels steady in the middle and jumps at the ends."
+    },
+    "s05": {
+      "sec": 15.2,
+      "frames": 456,
+      "text": "So the phone stops trusting voltage alone, and counts instead. A fuel gauge chip measures the current flowing in and out, and adds it up over time. That is coulomb counting. It is an accountant, not a thermometer."
+    },
+    "s06": {
+      "sec": 14.8,
+      "frames": 444,
+      "text": "But an accountant drifts. Every current measurement carries a small error, and small errors accumulate. So the gauge re-anchors itself: at the top, when charging tapers off at full, and at the bottom, when the voltage collapses."
+    },
+    "s07": {
+      "sec": 15.2,
+      "frames": 456,
+      "text": "Voltage sags under load, too. Draw a big current, and the cell's own internal resistance eats some volts. Open the camera at two percent, and the voltage dips as if the battery were emptier than it really is."
+    },
+    "s08": {
+      "sec": 16.8,
+      "frames": 504,
+      "text": "That is why it dies at two, and not at zero. The phone shuts down when the loaded voltage hits a cutoff, around three volts, to protect the cell from being over-discharged. Two percent is just where the estimate met that floor."
+    },
+    "s09": {
+      "sec": 15.2,
+      "frames": 456,
+      "text": "The number you see is also smoothed on purpose. A raw estimate jitters. A displayed one is filtered, rate-limited, and rounded so it does not flicker. Every one of those steps adds lag between reality and the screen."
+    },
+    "s10": {
+      "sec": 17.2,
+      "frames": 516,
+      "text": "And one hundred percent is not full either. Many phones sit at one hundred during a slow top-off, or call it one hundred a little early to protect the cell. That is why the first percent after unplugging can vanish in a minute."
+    },
+    "s11": {
+      "sec": 15.2,
+      "frames": 456,
+      "text": "Temperature shifts the whole curve. Cold slows the chemistry and raises resistance, so the voltage droops. In winter a phone can read thirty percent and shut off. Warm it up and it comes back, with no charge added."
+    },
+    "s12": {
+      "sec": 10.8,
+      "frames": 324,
+      "text": "Battery health is another estimate stacked on the estimate. Capacity is inferred from how the gauge behaves across many cycles, not measured with a ruler every morning."
+    },
+    "s13": {
+      "sec": 10.4,
+      "frames": 312,
+      "text": "So put it together. The percentage is a model fed by voltage, counted current, temperature and age, and then filtered. Four imperfect inputs, one confident-looking output."
+    },
+    "s14": {
+      "sec": 8.4,
+      "frames": 252,
+      "text": "What can you do? Charge before the bottom, keep it cool, and trust neither the last few percent nor the first."
+    },
+    "s15": {
+      "sec": 14.0,
+      "frames": 420,
+      "text": "So the phone is not lying about your battery. It is doing its best with indirect evidence. Two percent is not a measurement of what is left. It is a prediction about what happens next."
+    }
+  },
+  "totalFrames": 6372
+}
