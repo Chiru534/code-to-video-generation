@@ -1,0 +1,66 @@
+{
+  "voice": "af_heart",
+  "speed": 0.95,
+  "lines": [
+    {
+      "id": "s01",
+      "text": "You start the microwave, and the video call stutters. It looks personal. It is not. Your oven and your router are competing for the same public space."
+    },
+    {
+      "id": "s02",
+      "text": "A microwave oven heats with a magnetron, a vacuum tube that emits radio waves at about two point four five gigahertz. Water in the food absorbs that energy and turns it into heat."
+    },
+    {
+      "id": "s03",
+      "text": "But two point four gigahertz is not a magic cooking frequency. It sits in the industrial, scientific and medical bands, the ISM bands, set aside decades ago for exactly this kind of equipment and free for anyone to use."
+    },
+    {
+      "id": "s04",
+      "text": "Wi-Fi in the two point four gigahertz range lives in the same band, roughly two point four to two point four eight three five. So does Bluetooth, and baby monitors, and cordless phones. Nobody owns it."
+    },
+    {
+      "id": "s05",
+      "text": "The oven is a Faraday cage. The metal box keeps the waves in, and the door has a mesh whose holes are smaller than the wavelength, so the waves cannot get through, while visible light can. That is why you can watch your food and not get cooked."
+    },
+    {
+      "id": "s06",
+      "text": "Nothing is perfect. Seals age, hinges get bent, and a little energy escapes. Regulators allow up to five milliwatts per square centimetre measured five centimetres from the oven's surface."
+    },
+    {
+      "id": "s07",
+      "text": "Five milliwatts sounds small. But a Wi-Fi receiver works at around minus ninety decibels below a milliwatt, roughly a picowatt. The antenna does not collect the whole leak, but it only needs a sliver."
+    },
+    {
+      "id": "s08",
+      "text": "So the leak does not need to be dangerous to be deafening. The receiver only needs the interference to be far louder than the signal it is trying to hear."
+    },
+    {
+      "id": "s09",
+      "text": "And the oven is not a clean tone. Its output wobbles with the mains supply, and its electronics add noise, so the interference smears across the band. That is why every channel suffers, not just one."
+    },
+    {
+      "id": "s10",
+      "text": "This is also why the fix is so boring. Five gigahertz Wi-Fi is nowhere near the oven. If your router offers it, the microwave mostly stops being an event."
+    },
+    {
+      "id": "s11",
+      "text": "If you must stay on two point four: move away, because leakage falls quickly with distance, and pick a channel at the edge of the band rather than one sitting under two point four five."
+    },
+    {
+      "id": "s12",
+      "text": "Now the part most explanations get backwards. People say the oven uses that frequency because water resonates there. Water absorbs broadly across this range. There is no sharp resonance at two point four five."
+    },
+    {
+      "id": "s13",
+      "text": "The allocation came first. The band was opened for heating, and later Wi-Fi, Bluetooth and everything else were let into the same space. The congestion is a decision, not a law of physics."
+    },
+    {
+      "id": "s14",
+      "text": "So the next time the video stutters, remember: the oven is not attacking your router. It is a loud neighbour in a shared room, and the door is doing better than you think."
+    },
+    {
+      "id": "s15",
+      "text": "Your microwave is not jamming Wi-Fi. It is just one very loud voice in a band everyone agreed to share."
+    }
+  ]
+}

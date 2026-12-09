@@ -622,5 +622,16 @@
     "status": "draft",
     "shape": "film",
     "style": "film"
+  },
+  "microwave-wifi": {
+    "title": "Your Microwave Isn't Jamming Wi-Fi. It's Shouting in a Shared Band.",
+    "srcDir": "src/microwave-wifi/film",
+    "audioDir": "public/audio/microwave-wifi-film",
+    "composition": "MicrowaveWifiFilm",
+    "output": "microwave-wifi.mp4",
+    "thumbSeconds": 12.0,
+    "status": "draft",
+    "shape": "film",
+    "style": "film"
   }
 }

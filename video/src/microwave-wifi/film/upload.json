@@ -1,0 +1,16 @@
+{
+  "title": "Your Microwave Isn't Jamming Wi-Fi. It's Shouting in a Shared Band.",
+  "description": "Start the oven and the video call stutters. It looks like the microwave is attacking your router. It is not - both are unlicensed guests in the same 2.4 GHz band, and one of them is much louder than the other.\n\nThis film follows the whole chain: the magnetron that heats your food at about 2.45 GHz, the ISM band it was allocated, the Wi-Fi, Bluetooth and baby monitors later let into the same space, the Faraday-cage door whose mesh blocks microwaves but not light, and the tiny leak that is still millions of times louder than the Wi-Fi signal reaching your phone.\n\nIt also corrects the common story that the oven uses 2.45 GHz because water resonates there. Water absorbs broadly; the allocation came first.\n\nCHAPTERS\n0:00 The oven and the router\n0:35 What heats your food\n1:10 One band, everyone welcome\n1:45 Channels overlap\n2:15 The Faraday-cage door\n2:50 A little always escapes\n3:20 Why a tiny leak wins\n3:55 Deafness, not damage\n4:25 Not one clean tone\n4:55 Why 5 GHz barely notices\n5:25 What actually helps\n5:50 The water-resonance story\n6:20 The reversed order\n6:50 A loud neighbour\n\nQualifiers are on screen next to the claims: SCHEMATIC for drawings, TYPICAL for values that vary by device and region. Leakage limits vary by regulator.\n\nEvery visual is deterministic code - no stock footage, no generated video.\n\nMusic: original score.\nNarration: synthesised voice, disclosed as altered content.",
+  "tags": [
+    "microwave wifi interference",
+    "why microwave kills wifi",
+    "2.4 ghz interference",
+    "ism band explained",
+    "faraday cage microwave door",
+    "wifi slow when microwave on",
+    "5ghz vs 2.4ghz",
+    "magnetron how it works",
+    "bluetooth interference",
+    "science explained"
+  ]
+}

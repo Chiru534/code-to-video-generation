@@ -33,6 +33,7 @@ import { LaptopFanFilm, DURATION as LAPTOPFAN_DUR } from "./laptopfan/film/Lapto
 import { NightInternetFilm, DURATION as NIGHTINTERNET_DUR } from "./nightinternet/film/NightInternetFilm";
 import { AiMathFilm, DURATION as AIMATH_DUR } from "./aimath/film/AiMathFilm";
 import { BatteryPercentFilm, DURATION as BATTERY_PERCENT_DUR } from "./battery-percent/film/BatteryPercentFilm";
+import { MicrowaveWifiFilm, DURATION as MICROWAVE_WIFI_DUR } from "./microwave-wifi/film/MicrowaveWifiFilm";
 import { HallucinationFilm, DURATION as HALLUCINATION_DUR } from "./hallucination/film/HallucinationFilm";
 import { QrFilm, DURATION as QR_DURATION } from "./qr/film/QrFilm";
 
@@ -350,6 +351,14 @@ export const RemotionRoot: React.FC = () => {
         id="BatteryPercentFilm"
         component={BatteryPercentFilm}
         durationInFrames={BATTERY_PERCENT_DUR}
+        fps={30}
+        width={1920}
+        height={1080}
+      />
+      <Composition
+        id="MicrowaveWifiFilm"
+        component={MicrowaveWifiFilm}
+        durationInFrames={MICROWAVE_WIFI_DUR}
         fps={30}
         width={1920}
         height={1080}
