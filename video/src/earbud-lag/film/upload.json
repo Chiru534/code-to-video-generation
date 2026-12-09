@@ -1,0 +1,20 @@
+{
+  "title": "Your Earbuds Aren't Slow. They're Waiting on Purpose.",
+  "description": "The earbud is not broken, and the speaker is usually not the problem. The sound arrives late because it cannot arrive all at once: Bluetooth carries audio as packets, the packets are compressed, buffered, and sometimes sent twice, and every one of those steps is a decision about how much delay to trade for reliability.\n\nThis film follows one word from the phone to your ear: the codec that squeezes it, the jitter buffer that steadies it, the retransmission that rescues it, and the latency budget that adds up along the way. Then it explains why a video app can hide the delay by delaying the picture, why a game cannot, what gaming mode actually gives up, and why distance and a crowded 2.4 GHz band make everything worse.\n\nCHAPTERS\nThe gap is a queue\nSound becomes packets\nEvery packet is compressed\nCompression is a trade\nPackets do not arrive on a metronome\nThe waiting room is the delay\nLost? Send it again\nWhere the milliseconds go\nVideo apps hide it\nGaming mode cuts the queue\nDistance eats signal\nThe band is crowded\nSame speaker, different feel\nWhat actually helps\nIt's careful, not slow\n\nThe on-screen numbers are labelled. The latency budget is marked ILLUSTRATIVE because it varies by phone, codec, earbud and radio conditions; the spectrum is marked SCHEMATIC because it is a drawing, not a scan. Nothing here is a measurement of your specific earbuds.\n\nEvery visual is deterministic code - no stock footage, no generated video.\n\nMusic: original score.\nNarration: synthesised voice, disclosed as altered content.",
+  "tags": [
+    "wireless earbud latency",
+    "bluetooth audio delay",
+    "why earbuds lag",
+    "jitter buffer explained",
+    "bluetooth codecs",
+    "aac vs sbc",
+    "low latency audio",
+    "gaming mode earbuds",
+    "bluetooth interference",
+    "2.4 ghz wifi bluetooth",
+    "audio lip sync",
+    "how bluetooth works",
+    "earbuds explained",
+    "everyday technology"
+  ]
+}

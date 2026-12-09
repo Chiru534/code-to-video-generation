@@ -1,0 +1,84 @@
+{
+  "note": "PLACEHOLDER. CI regenerates from measured narration.",
+  "fps": 30,
+  "voice": "af_heart",
+  "speed": 0.95,
+  "scenes": {
+    "s01": {
+      "sec": 10.4,
+      "frames": 312,
+      "text": "Your earbuds say connected. The video is already moving. And the sound arrives a moment late. That gap is not a mystery. It is a queue."
+    },
+    "s02": {
+      "sec": 12.8,
+      "frames": 384,
+      "text": "Bluetooth audio is not a wire. The phone chops the sound into short packets, sends them over radio, and the earbud puts them back together, like letters arriving one at a time."
+    },
+    "s03": {
+      "sec": 14.0,
+      "frames": 420,
+      "text": "Before a packet leaves, a codec compresses it. SBC is the baseline, AAC is common, and newer codecs like LC3 aim to do more with fewer bits. Each one costs time to encode and decode."
+    },
+    "s04": {
+      "sec": 12.0,
+      "frames": 360,
+      "text": "That is the trade. More compression means smaller packets and less airtime, but more work in the chips. Low-latency codecs are tuned to shorten that work, usually by spending bitrate."
+    },
+    "s05": {
+      "sec": 13.2,
+      "frames": 396,
+      "text": "Packets do not arrive on a metronome. Some are early, some late. So the earbud holds them in a jitter buffer, a small waiting room, and plays them out on a steady clock."
+    },
+    "s06": {
+      "sec": 12.0,
+      "frames": 360,
+      "text": "The waiting room is the delay. A big buffer rides out hiccups, and you hear everything late. A small buffer responds sooner, but a late packet has nowhere to wait."
+    },
+    "s07": {
+      "sec": 12.8,
+      "frames": 384,
+      "text": "When interference eats a packet, Bluetooth can ask for it again. That retransmission is reliable, and it is late. The buffer waits for a copy of something that should already be playing."
+    },
+    "s08": {
+      "sec": 9.6,
+      "frames": 288,
+      "text": "Add the stages: capture, encode, radio, retransmit, buffer, decode, and the driver itself. Each is small. Together they are the lag you actually hear."
+    },
+    "s09": {
+      "sec": 10.8,
+      "frames": 324,
+      "text": "Video apps hide this by delaying the picture to match the sound. Games cannot. The picture must answer your input immediately, so the audio lag stays exposed."
+    },
+    "s10": {
+      "sec": 11.6,
+      "frames": 348,
+      "text": "Gaming mode attacks the buffer. It shrinks the queue and shortens the codec path, trading smoothness for speed. In a crowded radio band, that trade shows up as dropouts."
+    },
+    "s11": {
+      "sec": 11.2,
+      "frames": 336,
+      "text": "Distance matters because the radio link weakens. A pocket, a wall, or your own body absorbs the signal, so more packets are lost, and more are sent again."
+    },
+    "s12": {
+      "sec": 10.8,
+      "frames": 324,
+      "text": "The band matters too. Bluetooth shares the crowded two point four gigahertz range with Wi-Fi, microwaves, and other devices. When it is busy, packets wait their turn."
+    },
+    "s13": {
+      "sec": 11.6,
+      "frames": 348,
+      "text": "So two earbuds can use the same speaker and feel different. The difference is often the buffer budget, and how gracefully the link recovers when the radio gets rough."
+    },
+    "s14": {
+      "sec": 11.6,
+      "frames": 348,
+      "text": "What helps? Keep the phone close, clear the path to the earbud, use a low-latency mode when the app offers one, and expect more delay as you walk away."
+    },
+    "s15": {
+      "sec": 13.2,
+      "frames": 396,
+      "text": "The earbud is not slow. It is careful. Every millisecond of delay is a decision to help the sound survive the trip. The lag is the price of the packets arriving at all."
+    }
+  },
+  "totalFrames": 5328
+}

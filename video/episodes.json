@@ -633,5 +633,16 @@
     "status": "draft",
     "shape": "film",
     "style": "film"
+  },
+  "earbud-lag": {
+    "title": "Your Earbuds Aren't Slow. They're Waiting on Purpose.",
+    "srcDir": "src/earbud-lag/film",
+    "audioDir": "public/audio/earbud-lag-film",
+    "composition": "EarbudLagFilm",
+    "output": "earbud-lag.mp4",
+    "thumbSeconds": 12.0,
+    "status": "draft",
+    "shape": "film",
+    "style": "film"
   }
 }
