@@ -1,0 +1,16 @@
+{
+  "title": "Your SSD Isn't Slowing Down. It's Running Out of Room to Move.",
+  "description": "A drive that is almost full feels slower: saves take longer, deletes take longer, the whole machine stutters. Nothing has worn out. Flash memory simply has less empty room to work in.\n\nThis film takes an SSD apart, honestly:\n\n- NAND flash is grouped in pages, and pages in blocks. A page cannot be overwritten in place. It must be erased first, and the erase unit is the whole block.\n- When a block still holds live data, the controller copies it out, erases the block, and writes it back. One write from your computer becomes many writes inside the drive: write amplification.\n- The controller spreads writes to spare the blocks (wear levelling), so it always needs a pool of free, already-erased blocks.\n- Many drives keep a fast SLC cache made from free space. Fill the drive and the cache shrinks, exactly when you have the most to write.\n- Garbage collection runs in the background, on the same chips as your writes.\n- TRIM tells the drive which blocks a deleted file no longer needs. Over-provisioning is hidden spare space.\n- Once the cache is exhausted, sustained write speed falls to what the flash itself can sustain. That is not throttling. That is the cache running out.\n\nThat is also why deleting files does not instantly help: the space is only writable after the drive has erased those blocks.\n\nWHAT ACTUALLY HELPS\nLeave some free space. Keep TRIM enabled. Give the drive idle time to clean up.\n\nThe qualifiers are on screen, next to the claims: the diagrams are labelled SCHEMATIC or SIMPLIFIED, and the speed curve is labelled as the shape of the drop, not data. No invented benchmark numbers.\n\nEvery visual is deterministic code - no stock footage, no generated video.\n\nMusic: original score.\nNarration: synthesised voice, disclosed as altered content.",
+  "tags": [
+    "why ssd slows down when full",
+    "ssd write amplification",
+    "slc cache explained",
+    "garbage collection ssd",
+    "trim ssd",
+    "wear leveling",
+    "over provisioning ssd",
+    "nand flash explained",
+    "why is my ssd slow",
+    "ssd explained"
+  ]
+}

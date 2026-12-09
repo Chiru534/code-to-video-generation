@@ -655,5 +655,16 @@
     "status": "draft",
     "shape": "film",
     "style": "film"
+  },
+  "ssd-full": {
+    "title": "Your SSD Isn't Slowing Down. It's Running Out of Room to Move.",
+    "srcDir": "src/ssd-full/film",
+    "audioDir": "public/audio/ssd-full-film",
+    "composition": "SsdFullFilm",
+    "output": "ssd-full.mp4",
+    "thumbSeconds": 12.0,
+    "status": "draft",
+    "shape": "film",
+    "style": "film"
   }
 }

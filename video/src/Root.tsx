@@ -36,6 +36,7 @@ import { BatteryPercentFilm, DURATION as BATTERY_PERCENT_DUR } from "./battery-p
 import { MicrowaveWifiFilm, DURATION as MICROWAVE_WIFI_DUR } from "./microwave-wifi/film/MicrowaveWifiFilm";
 import { EarbudLagFilm, DURATION as EARBUD_LAG_DUR } from "./earbud-lag/film/EarbudLagFilm";
 import { ScreenSunlightFilm, DURATION as SCREEN_SUNLIGHT_DUR } from "./screen-sunlight/film/ScreenSunlightFilm";
+import { SsdFullFilm, DURATION as SSD_FULL_DUR } from "./ssd-full/film/SsdFullFilm";
 import { HallucinationFilm, DURATION as HALLUCINATION_DUR } from "./hallucination/film/HallucinationFilm";
 import { QrFilm, DURATION as QR_DURATION } from "./qr/film/QrFilm";
 
@@ -377,6 +378,14 @@ export const RemotionRoot: React.FC = () => {
         id="ScreenSunlightFilm"
         component={ScreenSunlightFilm}
         durationInFrames={SCREEN_SUNLIGHT_DUR}
+        fps={30}
+        width={1920}
+        height={1080}
+      />
+      <Composition
+        id="SsdFullFilm"
+        component={SsdFullFilm}
+        durationInFrames={SSD_FULL_DUR}
         fps={30}
         width={1920}
         height={1080}

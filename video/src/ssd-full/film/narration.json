@@ -1,0 +1,66 @@
+{
+  "voice": "af_heart",
+  "speed": 0.95,
+  "lines": [
+    {
+      "id": "s01",
+      "text": "A drive that is almost full can feel like a different drive: slower to save, slower to open, slower to delete. Nothing has worn out. Flash memory simply gets harder to write when there is less empty room to work in."
+    },
+    {
+      "id": "s02",
+      "text": "Inside an SSD, flash is arranged in pages, and pages in blocks. A page can be read or written, but it cannot be overwritten in place. Reusing it means erasing first, and the erase unit is the whole block, not the page."
+    },
+    {
+      "id": "s03",
+      "text": "So the drive never overwrites in place. It writes to a fresh page and marks the old one stale. That stale page only becomes reusable when its entire block has been erased, and a block holds many pages."
+    },
+    {
+      "id": "s04",
+      "text": "If the block still holds live data, the controller copies every valid page out, erases the block, and writes those pages back somewhere else. One write from your computer can become many writes inside the drive. That is write amplification."
+    },
+    {
+      "id": "s05",
+      "text": "The controller also spreads writes across the whole drive, so no single block wears out first. That is wear levelling. It is good for the drive's life, and it means the drive always needs a supply of free, already-erased blocks to write into."
+    },
+    {
+      "id": "s06",
+      "text": "Many drives keep a fast cache, too. Some flash is run in a simpler single-bit mode, which writes quickly. That is the SLC cache, and it is a large part of why an empty drive feels so quick."
+    },
+    {
+      "id": "s07",
+      "text": "But a dynamic cache is borrowed space. As you fill the drive, less capacity is free to run as cache, so the fast region shrinks, exactly when you have the most data to write."
+    },
+    {
+      "id": "s08",
+      "text": "At the same time, garbage collection runs in the background. The drive reclaims stale blocks by copying live pages and erasing them. That work uses the same chips as your writes, so it competes with them."
+    },
+    {
+      "id": "s09",
+      "text": "TRIM helps. When you delete a file, the operating system can tell the drive that those blocks no longer hold anything you need. Without that message, the drive has no way to know they are free."
+    },
+    {
+      "id": "s10",
+      "text": "Drives also keep space you never see: over-provisioning. A slice is held back from the capacity you can use, and it is spent on garbage collection and on replacing worn blocks."
+    },
+    {
+      "id": "s11",
+      "text": "Once the cache is exhausted, write speed falls to what the flash itself can sustain. A large copy feels fast for a few seconds, and then it drops. That is not throttling. That is the cache running out."
+    },
+    {
+      "id": "s12",
+      "text": "Small random writes are the worst case. Each one can trigger an erase and a copy, and a fuller drive has fewer clean blocks ready, so every write waits longer."
+    },
+    {
+      "id": "s13",
+      "text": "Put it together: less cache, fewer free blocks, more copying, and background cleaning competing with you. And deleting a file does not instantly help, because the space is only free once the drive has erased those blocks."
+    },
+    {
+      "id": "s14",
+      "text": "What genuinely helps: leave some free space, keep TRIM enabled, and give the drive idle time to clean up. On a nearly full drive, those three matter more than the model number printed on it."
+    },
+    {
+      "id": "s15",
+      "text": "The drive is not lying about its speed. It is a workshop with a fixed floor, and when the floor is crowded, more of the work becomes moving boxes instead of filling them."
+    }
+  ]
+}
