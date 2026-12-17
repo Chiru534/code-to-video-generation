@@ -1,0 +1,16 @@
+{
+  "title": "Quantum Teleportation, Explained: The Original Is Destroyed",
+  "description": "Quantum teleportation sounds like matter transport. It is not. Nothing travels, the original is destroyed, and the state is rebuilt elsewhere from a shared entangled pair and two ordinary classical bits.\n\nThis film walks the protocol step by step: one qubit as alpha|0> + beta|1>, a Bell measurement that destroys the input instead of reading it, the two classical bits that tell Bob which Pauli correction to apply, and why nothing in the chain beats the speed of light. It covers the no-cloning theorem, why each teleportation spends an entangled pair, and why the modern story is fibre loss, repeaters and error correction over tens of kilometres.\n\nCHAPTERS\n0:00 Not matter transport\n0:13 The transporter shape\n0:29 One qubit\n0:45 The entangled pair\n1:02 The Bell measurement\n1:19 Two classical bits\n1:37 Bob's correction\n1:54 Nothing beats light\n2:11 No-cloning\n2:28 Entanglement is fuel\n2:44 Over real fibre\n3:02 Loss and repeaters\n3:18 The quantum internet\n3:32 The hard limit\n3:49 The receipt\n\nThe qualifiers are on screen, next to the claims: protocol diagrams are labelled SCHEMATIC, and the fibre demos are labelled TYPICAL LAB DEMOS in the tens of kilometres range. The diagrams simplify the physics; they are not measurements of a specific device.\n\nEvery visual is deterministic code - no stock footage, no generated video.\n\nMusic: original score. Narration: synthesised voice, disclosed as altered content.",
+  "tags": [
+    "quantum teleportation explained",
+    "quantum teleportation",
+    "how quantum teleportation works",
+    "quantum entanglement explained",
+    "teleportation physics",
+    "quantum internet",
+    "Bell pair",
+    "no cloning theorem",
+    "quantum computing basics",
+    "science explained"
+  ]
+}

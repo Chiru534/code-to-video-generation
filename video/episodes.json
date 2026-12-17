@@ -304,6 +304,17 @@
     "shape": "short",
     "style": "kit-hero"
   },
+  "quantum-teleportation-short": {
+    "title": "Quantum Teleportation Destroys the Original",
+    "srcDir": "src/shorts/quantum-teleportation",
+    "audioDir": "public/audio/quantum-teleportation-short",
+    "composition": "QuantumTeleportationShort",
+    "output": "quantum-teleportation-short.mp4",
+    "thumbSeconds": 2.0,
+    "status": "draft",
+    "shape": "short",
+    "style": "kit-hero"
+  },
   "diamond-ritual": {
     "title": "The Diamond Ring Was a Sales Pitch, Not a Tradition",
     "srcDir": "src/shorts/diamond-ritual",
@@ -618,6 +629,17 @@
     "audioDir": "public/audio/battery-percent-film",
     "composition": "BatteryPercentFilm",
     "output": "battery-percent.mp4",
+    "thumbSeconds": 12.0,
+    "status": "draft",
+    "shape": "film",
+    "style": "film"
+  },
+  "quantum-teleportation-film": {
+    "title": "Quantum Teleportation, Explained: The Original Is Destroyed",
+    "srcDir": "src/quantum-teleportation/film",
+    "audioDir": "public/audio/quantum-teleportation-film",
+    "composition": "QuantumTeleportationFilm",
+    "output": "quantum-teleportation-film.mp4",
     "thumbSeconds": 12.0,
     "status": "draft",
     "shape": "film",

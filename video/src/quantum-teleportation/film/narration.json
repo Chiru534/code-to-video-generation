@@ -1,0 +1,66 @@
+{
+  "voice": "af_heart",
+  "speed": 0.95,
+  "lines": [
+    {
+      "id": "s01",
+      "text": "Quantum teleportation sounds like matter transport. It is not. Nothing travels. The original is destroyed, and a copy appears somewhere else, built from entanglement and an ordinary phone call's worth of classical bits."
+    },
+    {
+      "id": "s02",
+      "text": "Star Trek's transporter scans you, destroys the pattern at one end, and rebuilds it at the other with new matter. Quantum teleportation has the same shape, and it works on information. But no atoms move towards the destination. Only the pattern does."
+    },
+    {
+      "id": "s03",
+      "text": "Forget the whole object. Teleportation moves one qubit: a single bit that can be in a superposition, a weighted blend of zero and one, written alpha zero plus beta one. That blend is the state. Protecting it is the whole problem."
+    },
+    {
+      "id": "s04",
+      "text": "Now entangle two particles, A and B, so neither has a definite state alone. They share one joint state. Send A to Alice and B to Bob, over optical fibre, and the pair is a shared resource they can spend teleported state by state."
+    },
+    {
+      "id": "s05",
+      "text": "Alice puts the unknown qubit together with her half of the pair and measures both. That joint measurement is called a Bell measurement. It does not read the unknown state. It scrambles it, and the unknown qubit is gone at Alice's side the instant she measures."
+    },
+    {
+      "id": "s06",
+      "text": "The measurement gives Alice two ordinary classical bits. Two bits, four possible outcomes, and each outcome tells Bob exactly which correction to apply. Those bits travel by any classical channel, a fibre, a radio link, a phone call, at or below the speed of light."
+    },
+    {
+      "id": "s07",
+      "text": "Bob applies the matching correction, a Pauli operation, and his particle becomes the unknown state. Not a copy of the description. The state itself. Alice's original no longer exists, so nothing has been cloned, and that destruction is what the laws of physics demand."
+    },
+    {
+      "id": "s08",
+      "text": "Nothing travelled faster than light. The entanglement was shared ahead of time, and the two bits that finish the job travel classically. Until those bits arrive, Bob's particle is random noise to him. Rename the trick and it is still not a telephone that beats light."
+    },
+    {
+      "id": "s09",
+      "text": "You cannot copy an unknown quantum state. That is the no-cloning theorem, and teleportation respects it by destroying the original in the act of moving it. A perfect copier and this protocol cannot both exist. Teleportation exists precisely because it does not copy."
+    },
+    {
+      "id": "s10",
+      "text": "Each teleportation consumes one entangled pair. The pair is gone afterwards. Entanglement is not a permanent link you can reuse. It is fuel, spent one pair per qubit moved, and making more of it is the hard engineering problem underneath everything."
+    },
+    {
+      "id": "s11",
+      "text": "In the lab this now runs over ordinary optical fibre between city nodes, in the tens of kilometres range, on commercial telecom fibre. Not because it is fast. Because the experiment that mattered was: does it survive the real network, with its noise, its loss, and its other traffic?"
+    },
+    {
+      "id": "s12",
+      "text": "Fibre eats photons. Detectors miss them. Distances shrink the signal fast. So the modern story is not one heroic jump. It is repeaters, purification, and error correction, the same toolbox classical networks built over decades, rebuilt for fragile quantum states."
+    },
+    {
+      "id": "s13",
+      "text": "Teleportation is not for sending people or files. It is the primitive underneath a quantum internet: linking distant quantum processors, teleporting gates between them, and eventually distributing entanglement across a continent. The cargo is quantum information, not matter."
+    },
+    {
+      "id": "s14",
+      "text": "And the limit is hard, not temporary. No-cloning means no amplifier. No faster-than-light channel means latency is set by the classical bits. This is why teleportation scales as engineering, not magic: every gain is earned against loss, and none of it breaks relativity."
+    },
+    {
+      "id": "s15",
+      "text": "So quantum teleportation is real, it runs over fibre, and it does not move you. The original is destroyed, the copy is built from shared entanglement and two classical bits, and physics keeps the receipt. That is stranger than the transporter, and it is true."
+    }
+  ]
+}

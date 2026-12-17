@@ -1,0 +1,34 @@
+{
+  "note": "PLACEHOLDER. CI regenerates this from measured narration before bundling (tools/tts.py). Do not hand-edit the frames.",
+  "fps": 30,
+  "voice": "af_heart",
+  "speed": 0.95,
+  "totalFrames": 1062,
+  "scenes": {
+    "s01": {
+      "sec": 6.2,
+      "frames": 186,
+      "text": "Quantum teleportation does not move matter. It destroys the original, and builds the state somewhere else."
+    },
+    "s02": {
+      "sec": 7.7,
+      "frames": 231,
+      "text": "Share one entangled pair between Alice and Bob first. That is the fuel, and it is spent after one use."
+    },
+    "s03": {
+      "sec": 6.5,
+      "frames": 195,
+      "text": "Alice measures. The unknown state is gone at her end, instantly. She gets two ordinary classical bits."
+    },
+    "s04": {
+      "sec": 7.3,
+      "frames": 219,
+      "text": "Those bits travel classically, at or below light speed. Bob applies the matching correction, and the state is his."
+    },
+    "s05": {
+      "sec": 7.7,
+      "frames": 231,
+      "text": "No cloning. No faster-than-light shortcut. But over real fibre, between real cities, it already works. Full film on the channel."
+    }
+  }
+}

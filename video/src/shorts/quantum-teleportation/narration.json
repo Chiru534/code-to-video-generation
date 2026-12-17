@@ -1,0 +1,26 @@
+{
+  "voice": "af_heart",
+  "speed": 0.95,
+  "lines": [
+    {
+      "id": "s01",
+      "text": "Quantum teleportation does not move matter. It destroys the original, and builds the state somewhere else."
+    },
+    {
+      "id": "s02",
+      "text": "Share one entangled pair between Alice and Bob first. That is the fuel, and it is spent after one use."
+    },
+    {
+      "id": "s03",
+      "text": "Alice measures. The unknown state is gone at her end, instantly. She gets two ordinary classical bits."
+    },
+    {
+      "id": "s04",
+      "text": "Those bits travel classically, at or below light speed. Bob applies the matching correction, and the state is his."
+    },
+    {
+      "id": "s05",
+      "text": "No cloning. No faster-than-light shortcut. But over real fibre, between real cities, it already works. Full film on the channel."
+    }
+  ]
+}

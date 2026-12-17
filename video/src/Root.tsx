@@ -37,6 +37,7 @@ import { MicrowaveWifiFilm, DURATION as MICROWAVE_WIFI_DUR } from "./microwave-w
 import { EarbudLagFilm, DURATION as EARBUD_LAG_DUR } from "./earbud-lag/film/EarbudLagFilm";
 import { ScreenSunlightFilm, DURATION as SCREEN_SUNLIGHT_DUR } from "./screen-sunlight/film/ScreenSunlightFilm";
 import { SsdFullFilm, DURATION as SSD_FULL_DUR } from "./ssd-full/film/SsdFullFilm";
+import { QuantumTeleportationFilm, DURATION as QUANTUM_TELEPORTATION_DUR } from "./quantum-teleportation/film/QuantumTeleportationFilm";
 import { HallucinationFilm, DURATION as HALLUCINATION_DUR } from "./hallucination/film/HallucinationFilm";
 import { QrFilm, DURATION as QR_DURATION } from "./qr/film/QrFilm";
 
@@ -108,6 +109,10 @@ import {
   MoeRouterShort,
   DURATION as M_O_E___R_O_U_T_E_R___S_H_O_R_T_DURATION,
 } from "./shorts/moe-router/MoeRouterShort";/* END GENERATED SHORT IMPORTS */
+import {
+  QuantumTeleportationShort,
+  DURATION as QUANTUM_TELEPORTATION_SHORT_DURATION,
+} from "./shorts/quantum-teleportation/QuantumTeleportationShort";
 
 /* Hand-authored experiment: the "hidden story" narrative contract.
  * Outside the generated block so make_shorts_week.py never touches it. */
@@ -391,6 +396,14 @@ export const RemotionRoot: React.FC = () => {
         height={1080}
       />
       <Composition
+        id="QuantumTeleportationFilm"
+        component={QuantumTeleportationFilm}
+        durationInFrames={QUANTUM_TELEPORTATION_DUR}
+        fps={30}
+        width={1920}
+        height={1080}
+      />
+      <Composition
         id="HallucinationFilm"
         component={HallucinationFilm}
         durationInFrames={HALLUCINATION_DUR}
@@ -607,6 +620,14 @@ export const RemotionRoot: React.FC = () => {
         width={1080}
         height={1920}
       />{/* END GENERATED SHORT COMPOSITIONS */}
+      <Composition
+        id="QuantumTeleportationShort"
+        component={QuantumTeleportationShort}
+        durationInFrames={QUANTUM_TELEPORTATION_SHORT_DURATION}
+        fps={30}
+        width={1080}
+        height={1920}
+      />
 
       {/* Hidden-story experiment — 48.7s, measured narration, reversal title. */}
       <Composition
