@@ -1,0 +1,26 @@
+{
+  "voice": "af_heart",
+  "speed": 0.95,
+  "lines": [
+    {
+      "id": "s01",
+      "text": "Fusion ignition: the fuel gave back more energy than the lasers put in. Real science. Not a power plant."
+    },
+    {
+      "id": "s02",
+      "text": "On December fifth, twenty twenty-two, NIF's lasers delivered about two megajoules. Fusion released about three point one five. Output beat input, for the first time."
+    },
+    {
+      "id": "s03",
+      "text": "But that two megajoules is laser energy at the target. The facility drew roughly three hundred megajoules from the wall. Scientific gain is not engineering gain."
+    },
+    {
+      "id": "s04",
+      "text": "Three gains: scientific, fuel over laser. Engineering, output over wall-plug. Commercial, sellable power. NIF proved the first. Nobody has proved the second at scale."
+    },
+    {
+      "id": "s05",
+      "text": "The star in a capsule is real. The power plant is not. Full film on the channel."
+    }
+  ]
+}

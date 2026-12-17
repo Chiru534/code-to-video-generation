@@ -1,0 +1,34 @@
+{
+  "note": "PLACEHOLDER. CI regenerates this from measured narration before bundling (tools/tts.py). Do not hand-edit the frames.",
+  "fps": 30,
+  "voice": "af_heart",
+  "speed": 0.95,
+  "totalFrames": 1278,
+  "scenes": {
+    "s01": {
+      "sec": 7.3,
+      "frames": 219,
+      "text": "Fusion ignition: the fuel gave back more energy than the lasers put in. Real science. Not a power plant."
+    },
+    "s02": {
+      "sec": 9.6,
+      "frames": 288,
+      "text": "On December fifth, twenty twenty-two, NIF's lasers delivered about two megajoules. Fusion released about three point one five. Output beat input, for the first time."
+    },
+    "s03": {
+      "sec": 10.0,
+      "frames": 300,
+      "text": "But that two megajoules is laser energy at the target. The facility drew roughly three hundred megajoules from the wall. Scientific gain is not engineering gain."
+    },
+    "s04": {
+      "sec": 9.2,
+      "frames": 276,
+      "text": "Three gains: scientific, fuel over laser. Engineering, output over wall-plug. Commercial, sellable power. NIF proved the first. Nobody has proved the second at scale."
+    },
+    "s05": {
+      "sec": 6.5,
+      "frames": 195,
+      "text": "The star in a capsule is real. The power plant is not. Full film on the channel."
+    }
+  }
+}

@@ -315,6 +315,17 @@
     "shape": "short",
     "style": "kit-hero"
   },
+  "fusion-ignition-short": {
+    "title": "Fusion Ignition Is Real. A Power Plant Is Not.",
+    "srcDir": "src/shorts/fusion-ignition",
+    "audioDir": "public/audio/fusion-ignition-short",
+    "composition": "FusionIgnitionShort",
+    "output": "fusion-ignition-short.mp4",
+    "thumbSeconds": 2.0,
+    "status": "draft",
+    "shape": "short",
+    "style": "kit-hero"
+  },
   "diamond-ritual": {
     "title": "The Diamond Ring Was a Sales Pitch, Not a Tradition",
     "srcDir": "src/shorts/diamond-ritual",
@@ -640,6 +651,17 @@
     "audioDir": "public/audio/quantum-teleportation-film",
     "composition": "QuantumTeleportationFilm",
     "output": "quantum-teleportation-film.mp4",
+    "thumbSeconds": 12.0,
+    "status": "draft",
+    "shape": "film",
+    "style": "film"
+  },
+  "fusion-ignition-film": {
+    "title": "Fusion Ignition, Explained: Scientific Gain Is Not a Power Plant",
+    "srcDir": "src/fusion-ignition/film",
+    "audioDir": "public/audio/fusion-ignition-film",
+    "composition": "FusionIgnitionFilm",
+    "output": "fusion-ignition-film.mp4",
     "thumbSeconds": 12.0,
     "status": "draft",
     "shape": "film",

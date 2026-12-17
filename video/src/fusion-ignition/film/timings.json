@@ -1,0 +1,84 @@
+{
+  "note": "PLACEHOLDER. CI regenerates from measured narration.",
+  "fps": 30,
+  "voice": "af_heart",
+  "speed": 0.95,
+  "scenes": {
+    "s01": {
+      "sec": 13.5,
+      "frames": 405,
+      "text": "Fusion ignition made headlines: more energy out than the lasers put in. That is real. But it is scientific gain, not a power plant, and the distance between those two sentences is the whole story."
+    },
+    "s02": {
+      "sec": 21.9,
+      "frames": 657,
+      "text": "Most power plants split atoms. Fission breaks heavy nuclei apart and releases energy. Fusion does the opposite. It joins light nuclei, hydrogen isotopes, and releases energy. The sun runs on fusion, and so does every hydrogen bomb. The question was never whether fusion releases energy. It was whether we could get more out than we put in."
+    },
+    "s03": {
+      "sec": 16.5,
+      "frames": 495,
+      "text": "The fuel at the National Ignition Facility is a tiny capsule of deuterium and tritium, two heavy forms of hydrogen. Deuterium weighs twice ordinary hydrogen. Tritium weighs three times. When they fuse, they become helium, plus a neutron, and a lot of energy."
+    },
+    "s04": {
+      "sec": 20.0,
+      "frames": 600,
+      "text": "NIF is a stadium-sized laser. One hundred and ninety-two beams fire together, for a few billionths of a second, onto that capsule the size of a peppercorn. The capsule implodes, the fuel is crushed to star-like density and temperature, and for a fleeting moment, the conditions of a star exist on Earth."
+    },
+    "s05": {
+      "sec": 18.1,
+      "frames": 543,
+      "text": "On the fifth of December twenty twenty-two, the lasers delivered about two megajoules to the target, and the fusion reactions released about three point one five megajoules. Output exceeded input. That crossing, output greater than input, is what ignition means. The ratio was about one point five."
+    },
+    "s06": {
+      "sec": 20.8,
+      "frames": 624,
+      "text": "But listen carefully to what those numbers count. The two megajoules are the laser energy that reached the target. The wall-plug energy, the electricity that powered the whole facility, was roughly three hundred megajoules. So the honest sentence is: the fuel gave back more than the lasers delivered to it. The facility did not."
+    },
+    "s07": {
+      "sec": 18.1,
+      "frames": 543,
+      "text": "There are three different gains people blur together. Scientific gain is fuel output over laser input. Engineering gain is output over wall-plug electricity. Commercial gain is sellable electricity after all the losses. NIF proved the first. Nobody on Earth has proved the second at power-plant scale yet."
+    },
+    "s08": {
+      "sec": 21.5,
+      "frames": 645,
+      "text": "And there are caveats inside the caveats. NIF fires roughly once a day, not continuously. The capsule is destroyed every shot. The target factory cost, the optics, the repetition rate, all of that is engineering that does not exist yet for power. None of this diminishes the physics result. It just is not a grid technology."
+    },
+    "s09": {
+      "sec": 22.3,
+      "frames": 669,
+      "text": "Why, then, did physicists celebrate? Because for fifty years the equations said ignition was possible and the experiments kept falling short. Crossing the line, even once, even with asterisks, proved the physics package works. That is a scientific milestone of the first rank, and it was measured at a national laboratory, peer-reviewed, and repeated with higher yields afterward."
+    },
+    "s10": {
+      "sec": 21.2,
+      "frames": 636,
+      "text": "And it repeated. Later shots produced higher yields again, above the previous record, which matters because a single lucky shot could be luck. Repetition is what turns a headline into a result. The target gain moved up, the physics held, and the debate shifted from is it possible to how expensive is it to scale."
+    },
+    "s11": {
+      "sec": 18.1,
+      "frames": 543,
+      "text": "Meanwhile, private companies are racing with different machines: magnetic confinement tokamaks and stellarators, smaller laser concepts, and designs that aim to fire many times a second. Their claims must be read with the same three-gain ruler. Ask which gain, measured how, over what wall-plug, for how long."
+    },
+    "s12": {
+      "sec": 18.1,
+      "frames": 543,
+      "text": "The engineering gap is the honest part. A power plant needs gain, repetition, materials that survive neutron bombardment, tritium breeding, and costs that compete with solar and wind. Ignition answered the physics question. It opened the engineering questions, and those are measured in decades, not news cycles."
+    },
+    "s13": {
+      "sec": 17.7,
+      "frames": 531,
+      "text": "So fusion ignition is real science, not hype. The fuel out-yielded the lasers by roughly half again. And it is not net-positive power, not yet, not anywhere. Both sentences are true at once, and holding them together is exactly the skill these headlines demand of us."
+    },
+    "s14": {
+      "sec": 17.7,
+      "frames": 531,
+      "text": "Watch for three things: repeated shots at higher yield, a driver that fires often and efficiently, and any machine that publishes a wall-plug energy budget. When those three line up, the conversation changes from physics to industry. Until then, ignition is a proof, not a product."
+    },
+    "s15": {
+      "sec": 13.1,
+      "frames": 393,
+      "text": "The star in a capsule is real. The power plant is not. Scientific gain was the hard physics proof, and humanity just got it. Everything after that is engineering, honesty about asterisks, and time."
+    }
+  },
+  "totalFrames": 8358
+}
