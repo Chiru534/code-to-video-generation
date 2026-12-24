@@ -1,0 +1,16 @@
+{
+  "title": "Quantum Teleportation Destroys the Original",
+  "description": "Quantum teleportation does not move matter. It destroys the original, and rebuilds the state somewhere else.\n\nAlice and Bob share one entangled pair first. That pair is the fuel, and it is spent after a single use. Alice then measures her qubit together with her half of the pair. The unknown state is gone at her end instantly, and all she is left holding is two ordinary classical bits. Those bits travel at or below the speed of light. Bob applies the matching correction, and the state is his.\n\nNo cloning. No faster-than-light shortcut. Over real optical fibre, between real cities, the protocol has already been demonstrated in lab experiments.\n\nQualifier: the diagrams are schematic, and the fibre demos are typical lab demos in the tens of kilometres range, not measurements of a specific device.\n\nFull film on the channel: Quantum Teleportation, Explained: The Original Is Destroyed.\n\nEvery frame is rendered from code. No AI video models were used. Narration is synthesised speech.",
+  "tags": [
+    "quantum teleportation",
+    "quantum teleportation explained",
+    "quantum entanglement",
+    "quantum entanglement explained",
+    "no cloning theorem",
+    "quantum physics",
+    "quantum internet",
+    "how quantum teleportation works",
+    "quantum computing",
+    "science explained"
+  ]
+}
