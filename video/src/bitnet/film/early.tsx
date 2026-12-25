@@ -289,7 +289,7 @@ export const Zero: React.FC = () => {
           );
         })}
       </div>
-      <Sub text="A gate that is sometimes closed: the network learns which connections matter, and silences the rest." at={16} color={C.text} size={36} />
+      <Sub text="A gate that can close: the network learns which connections matter, and silences the rest." at={16} color={C.text} size={36} />
       <Tag text="PAPER MECHANISM · FEATURE FILTERING" color={C.cyan} at={22} />
     </Wrap>
   );
@@ -325,7 +325,7 @@ export const BitLinear: React.FC = () => {
           <React.Fragment key={st.t}>
             {i > 0 ? <div style={{ fontFamily: F.mono, fontSize: 40, color: C.faint }}>&#8594;</div> : null}
             <Card at={i * 8} accent={stage === i ? st.c : C.panelEdge} width={i === 1 ? 430 : 360} pad="20px 24px">
-              <div style={{ fontFamily: F.mono, fontSize: i === 1 ? 30 : 38, color: st.c, fontWeight: 700, whiteSpace: "nowrap" }}>{st.t}</div>
+              <div style={{ fontFamily: F.mono, fontSize: i === 0 ? 38 : 30, color: st.c, fontWeight: 700, whiteSpace: "nowrap" }}>{st.t}</div>
               <div style={{ fontFamily: F.sans, fontSize: 30, color: C.dim, marginTop: 8 }}>{st.s}</div>
             </Card>
           </React.Fragment>
@@ -470,11 +470,11 @@ export const FromScratch: React.FC = () => {
             Train from scratch with ternary weights from step zero
           </div>
           <div style={{ display: "flex", alignItems: "center", gap: 26, marginTop: 24 }}>
-            <div style={{ flex: 1, position: "relative", height: 98, borderRadius: 14, backgroundColor: "#0B0D14", border: `1px solid ${C.panelEdge}`, overflow: "hidden" }}>
+            <div style={{ flex: 1, position: "relative", height: 122, borderRadius: 14, backgroundColor: "#0B0D14", border: `1px solid ${C.panelEdge}`, overflow: "hidden" }}>
               <div style={{ position: "absolute", left: 0, top: 0, bottom: 0, width: `${run * 100}%`, backgroundColor: "rgba(52,211,153,0.22)" }} />
               <div style={{ position: "absolute", left: Math.min(scan, 1250), top: 0, bottom: 0, width: 4, backgroundColor: C.green, opacity: 0.8 }} />
-              <div style={{ position: "absolute", left: 24, top: 14, fontFamily: F.mono, fontSize: 30, color: C.green }}>{tokens}B / 100B TOKENS</div>
-              <div style={{ position: "absolute", left: 24, bottom: 12, fontFamily: F.mono, fontSize: 26, color: C.dim }}>REDPAJAMA · CONSTRAINT ON AT EVERY STEP</div>
+              <div style={{ position: "absolute", left: 22, top: 16, fontFamily: F.mono, fontSize: 32, color: C.green, whiteSpace: "nowrap" }}>{tokens}B / 100B TOKENS</div>
+              <div style={{ position: "absolute", left: 22, bottom: 16, fontFamily: F.mono, fontSize: 23, color: C.dim, whiteSpace: "nowrap" }}>REDPAJAMA · CONSTRAINT ON EVERY STEP</div>
             </div>
             <div style={{ display: "flex", flexDirection: "column", gap: 10 }}>
               <div style={{ fontFamily: F.mono, fontSize: 34, color: C.cyan }}>700M &#8594; 3.9B params</div>
@@ -482,7 +482,7 @@ export const FromScratch: React.FC = () => {
             </div>
           </div>
           <div style={{ fontFamily: F.sans, fontSize: 32, color: C.dim, marginTop: 18 }}>
-            First BitNet b1.58 paper: models from 700 million to 3.9 billion parameters.
+            First paper: 700 million to 3.9 billion parameters.
           </div>
         </Card>
       </div>

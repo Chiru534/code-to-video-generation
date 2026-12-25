@@ -15,57 +15,58 @@ const BarRow: React.FC<{
   at?: number;
   sub?: string;
   floor?: number;
-}> = ({ label, value, frac, color, at = 0, sub, floor = 0.06 }) => {
+  labelWidth?: number;
+}> = ({ label, value, frac, color, at = 0, sub, floor = 0.06, labelWidth = 330 }) => {
   const { frame } = useT();
   const p = prog(frame, at, 26);
   return (
     <div style={{ display: "flex", alignItems: "center", gap: 18, width: "100%" }}>
-      <div style={{ width: 330, fontFamily: F.mono, fontSize: 28, color: C.dim, textAlign: "right", whiteSpace: "nowrap" }}>{label}</div>
+      <div style={{ width: labelWidth, fontFamily: F.mono, fontSize: 28, color: C.dim, textAlign: "right", whiteSpace: "nowrap" }}>{label}</div>
       <div style={{ flex: 1, height: 44, borderRadius: 10, backgroundColor: "#0B0D14", border: `1px solid ${C.panelEdge}`, overflow: "hidden" }}>
         <div style={{ width: `${Math.max(floor, frac * p) * 100}%`, height: 44, backgroundColor: color, borderRadius: 9, opacity: 0.88 }} />
       </div>
-      <div style={{ width: 150, fontFamily: F.mono, fontSize: 30, fontWeight: 700, color, textAlign: "right" }}>{value}</div>
-      {sub ? <div style={{ width: 190, fontFamily: F.mono, fontSize: 26, color: C.faint }}>{sub}</div> : null}
+      <div style={{ width: 150, fontFamily: F.mono, fontSize: 30, fontWeight: 700, color, textAlign: "right", whiteSpace: "nowrap" }}>{value}</div>
+      {sub ? <div style={{ width: 190, fontFamily: F.mono, fontSize: 26, color: C.faint, whiteSpace: "nowrap" }}>{sub}</div> : null}
     </div>
   );
 };
 
 export const Match: React.FC = () => {
-  const { frame, d } = useT();
-  const t = frame / d;
   return (
     <Wrap gap={22}>
       <Mono text="THE RESULT THAT MADE PEOPLE PAY ATTENTION: 3B PARAMETERS" at={0} />
       <div style={{ display: "flex", gap: 24, alignItems: "stretch" }}>
         <Card at={2} accent={`${C.cyan}99`} width={720} pad="24px 30px">
           <div style={{ fontFamily: F.mono, fontSize: 26, letterSpacing: "0.14em", color: C.cyan }}>3B vs LLaMA 3B BASELINE</div>
-          <div style={{ display: "flex", gap: 22, marginTop: 18 }}>
-            <div style={{ flex: 1 }}>
-              <div style={{ fontFamily: F.mono, fontSize: 26, color: C.dim }}>PERPLEXITY (LOWER IS BETTER)</div>
-              <div style={{ display: "flex", alignItems: "baseline", gap: 14, marginTop: 6 }}>
-                <div style={{ fontFamily: F.mono, fontSize: 68, fontWeight: 700, color: C.cyan }}>10.04</div>
-                <div style={{ fontFamily: F.mono, fontSize: 30, color: C.dim }}>vs 9.91</div>
+          <div style={{ display: "flex", gap: 22, marginTop: 16 }}>
+            <div style={{ flex: 1, minWidth: 0 }}>
+              <div style={{ fontFamily: F.mono, fontSize: 26, color: C.dim, whiteSpace: "nowrap" }}>PERPLEXITY</div>
+              <div style={{ display: "flex", alignItems: "baseline", gap: 12, marginTop: 4, whiteSpace: "nowrap" }}>
+                <div style={{ fontFamily: F.mono, fontSize: 58, fontWeight: 700, color: C.cyan, lineHeight: 1.1 }}>10.04</div>
+                <div style={{ fontFamily: F.mono, fontSize: 28, color: C.dim }}>vs 9.91</div>
               </div>
+              <div style={{ fontFamily: F.mono, fontSize: 26, color: C.faint, marginTop: 4 }}>LOWER IS BETTER</div>
             </div>
             <div style={{ width: 1, backgroundColor: C.panelEdge }} />
-            <div style={{ flex: 1 }}>
-              <div style={{ fontFamily: F.mono, fontSize: 26, color: C.dim }}>END-TASK AVG (HIGHER)</div>
-              <div style={{ display: "flex", alignItems: "baseline", gap: 14, marginTop: 6 }}>
-                <div style={{ fontFamily: F.mono, fontSize: 68, fontWeight: 700, color: C.cyan }}>50.2</div>
-                <div style={{ fontFamily: F.mono, fontSize: 30, color: C.dim }}>vs 49.7</div>
+            <div style={{ flex: 1, minWidth: 0 }}>
+              <div style={{ fontFamily: F.mono, fontSize: 26, color: C.dim, whiteSpace: "nowrap" }}>END-TASK AVG</div>
+              <div style={{ display: "flex", alignItems: "baseline", gap: 12, marginTop: 4, whiteSpace: "nowrap" }}>
+                <div style={{ fontFamily: F.mono, fontSize: 58, fontWeight: 700, color: C.cyan, lineHeight: 1.1 }}>50.2</div>
+                <div style={{ fontFamily: F.mono, fontSize: 28, color: C.dim }}>vs 49.7</div>
               </div>
+              <div style={{ fontFamily: F.mono, fontSize: 26, color: C.faint, marginTop: 4 }}>HIGHER IS BETTER</div>
             </div>
           </div>
-          <div style={{ fontFamily: F.sans, fontSize: 32, color: C.dim, marginTop: 18 }}>
+          <div style={{ fontFamily: F.sans, fontSize: 32, color: C.dim, marginTop: 16, lineHeight: 1.3 }}>
             On par at 3B: same size, same token budget, ternary weights.
           </div>
         </Card>
         <Card at={12} accent={`${C.amber}88`} width={920} pad="24px 30px">
           <div style={{ fontFamily: F.mono, fontSize: 26, letterSpacing: "0.14em", color: C.amber }}>RTX 4090 GPU MEMORY (GB)</div>
-          <div style={{ display: "flex", alignItems: "baseline", gap: 24, marginTop: 4 }}>
-            <div style={{ fontFamily: F.mono, fontSize: 84, fontWeight: 700, color: C.cyan, lineHeight: 1 }}>2.22 GB</div>
-            <div style={{ fontFamily: F.sans, fontSize: 44, color: C.dim }}>vs 7.89 GB</div>
-            <div style={{ marginLeft: "auto", fontFamily: F.mono, fontSize: 58, fontWeight: 700, color: C.amber }}>3.55x less</div>
+          <div style={{ display: "flex", alignItems: "baseline", gap: 18, marginTop: 6, whiteSpace: "nowrap" }}>
+            <div style={{ fontFamily: F.mono, fontSize: 68, fontWeight: 700, color: C.cyan, lineHeight: 1 }}>2.22 GB</div>
+            <div style={{ fontFamily: F.mono, fontSize: 34, color: C.dim }}>vs 7.89 GB</div>
+            <div style={{ marginLeft: "auto", fontFamily: F.mono, fontSize: 48, fontWeight: 700, color: C.amber }}>3.55x less</div>
           </div>
           <div style={{ display: "flex", gap: 10, marginTop: 14 }}>
             <div style={{ width: `${(2.22 / 7.89) * 100}%`, height: 34, borderRadius: 8, backgroundColor: C.cyan }} />
@@ -75,14 +76,14 @@ export const Match: React.FC = () => {
             <span>BitNet b1.58 3B</span>
             <span>LLaMA 3B floor</span>
           </div>
-          <div style={{ display: "flex", alignItems: "baseline", gap: 16, marginTop: 14 }}>
-            <div style={{ fontFamily: F.mono, fontSize: 30, color: C.dim }}>LATENCY PER TOKEN:</div>
+          <div style={{ display: "flex", alignItems: "baseline", gap: 16, marginTop: 18, whiteSpace: "nowrap" }}>
+            <div style={{ fontFamily: F.mono, fontSize: 26, color: C.dim }}>LATENCY/TOKEN</div>
             <div style={{ fontFamily: F.mono, fontSize: 38, fontWeight: 700, color: C.cyan }}>1.87 ms</div>
-            <div style={{ fontFamily: F.mono, fontSize: 30, color: C.dim }}>vs 5.07 ms</div>
-            <div style={{ marginLeft: "auto", fontFamily: F.mono, fontSize: 40, fontWeight: 700, color: C.amber }}>2.7x faster</div>
+            <div style={{ fontFamily: F.mono, fontSize: 28, color: C.dim }}>vs 5.07 ms</div>
+            <div style={{ marginLeft: "auto", fontFamily: F.mono, fontSize: 36, fontWeight: 700, color: C.amber }}>2.7x faster</div>
           </div>
-          <div style={{ fontFamily: F.mono, fontSize: 26, color: C.faint, marginTop: 10 }}>
-            {`measured on GPU · scene progress ${Math.round(t * 100)}%`}
+          <div style={{ fontFamily: F.mono, fontSize: 26, color: C.faint, marginTop: 12 }}>
+            RTX 4090 · 3B model · measured on GPU
           </div>
         </Card>
       </div>
@@ -286,7 +287,7 @@ export const Efficiency: React.FC = () => {
     <Wrap gap={18}>
       <Mono text="EFFICIENCY TABLE: BITNET b1.58 2B AGAINST ITS 1-2B CLASS" at={0} />
       <div style={{ width: 1680, border: `1px solid ${C.panelEdge}`, borderRadius: 18, overflow: "hidden", backgroundColor: C.panel, opacity: appear }}>
-        <div style={{ display: "grid", gridTemplateColumns: "380px 280px 250px 340px 230px 200px", padding: "14px 24px", backgroundColor: "#0B0D14", borderBottom: `1px solid ${C.panelEdge}` }}>
+        <div style={{ display: "grid", gridTemplateColumns: "360px 270px 250px 340px 220px 240px", padding: "14px 24px", backgroundColor: "#0B0D14", borderBottom: `1px solid ${C.panelEdge}` }}>
           {["MODEL", "NON-EMB MEMORY", "CPU / TOKEN", "EST. DECODE ENERGY", "AVG SCORE", "CLASS"].map((h) => (
             <div key={h} style={{ fontFamily: F.mono, fontSize: 26, letterSpacing: "0.06em", color: C.faint }}>{h}</div>
           ))}
@@ -299,7 +300,7 @@ export const Efficiency: React.FC = () => {
               key={r.m}
               style={{
                 display: "grid",
-                gridTemplateColumns: "380px 280px 250px 340px 230px 200px",
+                gridTemplateColumns: "360px 270px 250px 340px 220px 240px",
                 padding: "10px 24px",
                 alignItems: "center",
                 backgroundColor: bg,
@@ -311,7 +312,7 @@ export const Efficiency: React.FC = () => {
               <div style={{ fontFamily: F.mono, fontSize: 32, fontWeight: hot ? 700 : 400, color: hot ? C.green : C.dim }}>{r.ms}</div>
               <div style={{ fontFamily: F.mono, fontSize: 32, fontWeight: hot ? 700 : 400, color: hot ? C.amber : C.dim }}>{r.j}</div>
               <div style={{ fontFamily: F.mono, fontSize: 32, fontWeight: hot ? 700 : 400, color: hot ? C.cyan : C.dim }}>{r.avg}</div>
-              <div style={{ fontFamily: F.mono, fontSize: 26, color: hot ? C.cyan : C.faint }}>{hot ? "TERNARY 1.58b" : "FULL PRECISION"}</div>
+              <div style={{ fontFamily: F.mono, fontSize: 26, color: hot ? C.cyan : C.faint, whiteSpace: "nowrap" }}>{hot ? "TERNARY 1.58b" : "FULL PRECISION"}</div>
             </div>
           );
         })}
@@ -350,24 +351,26 @@ export const Quality: React.FC = () => {
         ))}
       </div>
       <div style={{ display: "flex", gap: 22, alignItems: "stretch" }}>
-        <Card at={24} accent={`${C.green}88`} width={620} pad="14px 24px">
-          <div style={{ display: "flex", alignItems: "baseline", gap: 18 }}>
+        <Card at={24} accent={`${C.green}88`} width={640} pad="14px 24px">
+          <div style={{ display: "flex", alignItems: "baseline", gap: 18, whiteSpace: "nowrap" }}>
             <div style={{ fontFamily: F.mono, fontSize: 28, color: C.green, letterSpacing: "0.1em" }}>GSM8K · WINS</div>
             <div style={{ fontFamily: F.mono, fontSize: 40, fontWeight: 700, color: C.green }}>58.38</div>
             <div style={{ fontFamily: F.mono, fontSize: 28, color: C.dim }}>vs 56.79</div>
           </div>
         </Card>
-        <Card at={28} accent={`${C.red}88`} width={600} pad="14px 24px">
-          <div style={{ display: "flex", alignItems: "baseline", gap: 18 }}>
+        <Card at={28} accent={`${C.red}88`} width={620} pad="14px 24px">
+          <div style={{ display: "flex", alignItems: "baseline", gap: 18, whiteSpace: "nowrap" }}>
             <div style={{ fontFamily: F.mono, fontSize: 28, color: C.red, letterSpacing: "0.1em" }}>MMLU · LOSES</div>
             <div style={{ fontFamily: F.mono, fontSize: 40, fontWeight: 700, color: C.red }}>53.17</div>
             <div style={{ fontFamily: F.mono, fontSize: 28, color: C.dim }}>vs 60.25</div>
           </div>
         </Card>
-        <Tag text="PAPER FIGURE · TABLE 1, arXiv 2504.12285v2" color={C.cyan} at={12} />
       </div>
-      <div style={{ fontFamily: F.sans, fontSize: 32, color: C.dim }}>
-        Beats LLaMA 3.2 1B, Gemma-3 1B, SmolLM2 1.7B and MiniCPM 2B. Trails Qwen2.5 1.5B on the average and on MMLU.
+      <div style={{ display: "flex", alignItems: "center", gap: 22 }}>
+        <Tag text="PAPER FIGURE · TABLE 1, arXiv 2504.12285v2" color={C.cyan} at={12} />
+        <div style={{ fontFamily: F.sans, fontSize: 32, color: C.dim, whiteSpace: "nowrap" }}>
+          Beats four in its class; trails Qwen2.5 1.5B on average and MMLU.
+        </div>
       </div>
     </Wrap>
   );
@@ -390,7 +393,7 @@ export const VersusInt4: React.FC = () => {
           <div style={{ fontFamily: F.mono, fontSize: 26, letterSpacing: "0.12em", color: C.cyan }}>AVERAGE ACROSS 14 TASKS</div>
           <div style={{ display: "flex", flexDirection: "column", gap: 18, marginTop: 22 }}>
             {rows.map((r, i) => (
-              <BarRow key={r.label} label={r.label} value={r.v.toFixed(2)} frac={(r.v - 45) / 12} color={r.c} at={6 + i * 7} />
+              <BarRow key={r.label} label={r.label} value={r.v.toFixed(2)} frac={(r.v - 45) / 12} color={r.c} at={6 + i * 7} labelWidth={470} />
             ))}
           </div>
           <div style={{ fontFamily: F.mono, fontSize: 26, color: C.faint, marginTop: 20 }}>
@@ -398,10 +401,10 @@ export const VersusInt4: React.FC = () => {
           </div>
         </Card>
         <Card at={14} accent={`${C.amber}88`} width={634} pad="24px 30px">
-          <div style={{ fontFamily: F.mono, fontSize: 26, letterSpacing: "0.12em", color: C.amber }}>NON-EMB MEMORY, Qwen 1.5B vs BitNet 2B</div>
-          <div style={{ display: "flex", alignItems: "baseline", gap: 16, marginTop: 12 }}>
-            <div style={{ fontFamily: F.mono, fontSize: 88, fontWeight: 700, color: C.cyan, lineHeight: 1 }}>0.4 GB</div>
-            <div style={{ fontFamily: F.mono, fontSize: 38, color: C.dim }}>vs 0.7 GB int4</div>
+          <div style={{ fontFamily: F.mono, fontSize: 26, letterSpacing: "0.12em", color: C.amber, whiteSpace: "nowrap" }}>NON-EMB MEMORY · QWEN vs BITNET</div>
+          <div style={{ display: "flex", alignItems: "baseline", gap: 16, marginTop: 12, whiteSpace: "nowrap" }}>
+            <div style={{ fontFamily: F.mono, fontSize: 72, fontWeight: 700, color: C.cyan, lineHeight: 1 }}>0.4 GB</div>
+            <div style={{ fontFamily: F.mono, fontSize: 32, color: C.dim }}>vs 0.7 GB int4</div>
           </div>
           <div style={{ display: "flex", gap: 10, marginTop: 20 }}>
             <div style={{ width: `${(0.4 / 0.7) * 100 * mem}%`, height: 40, borderRadius: 8, backgroundColor: C.cyan }} />
@@ -414,7 +417,7 @@ export const VersusInt4: React.FC = () => {
           <div style={{ fontFamily: F.sans, fontSize: 32, color: C.text, marginTop: 22, lineHeight: 1.3 }}>
             Doing 1.58 bits natively during training loses less than squeezing a finished model to 4 bits.
           </div>
-          <div style={{ fontFamily: F.mono, fontSize: 26, color: C.amber, marginTop: 16 }}>0.7 GB: GPTQ and AWQ both listed at 0.7 GB</div>
+          <div style={{ fontFamily: F.mono, fontSize: 26, color: C.amber, marginTop: 16, whiteSpace: "nowrap" }}>GPTQ and AWQ: both listed at 0.7 GB</div>
         </Card>
       </div>
       <Tag text="PAPER FIGURE · TABLE 2, arXiv 2504.12285v2" color={C.amber} at={14} />

@@ -58,7 +58,8 @@ export const Cpp: React.FC = () => {
             </div>
           </div>
           <div style={{ position: "relative", height: 26, marginTop: 16 }}>
-            <div style={{ position: "absolute", left: lane, top: 2, width: 28, height: 22, borderRadius: 5, backgroundColor: C.amber }} />
+            <div style={{ position: "absolute", left: 0, right: 0, top: 11, height: 3, backgroundColor: C.panelEdge }} />
+            <div style={{ position: "absolute", left: Math.min(lane, 612), top: 2, width: 28, height: 22, borderRadius: 5, backgroundColor: C.amber }} />
           </div>
           <div style={{ fontFamily: F.sans, fontSize: 32, color: C.dim }}>
             So the team wrote lookup-table kernels that skip bit-by-bit unpacking.
@@ -76,14 +77,19 @@ export const Cpp: React.FC = () => {
               </div>
             ))}
           </div>
-          <div style={{ display: "flex", alignItems: "baseline", gap: 20, marginTop: 18 }}>
-            <div style={{ fontFamily: F.mono, fontSize: 112, fontWeight: 700, color: C.cyan, lineHeight: 1 }}>6.25x</div>
-            <div style={{ fontFamily: F.sans, fontWeight: 800, fontSize: 40, color: C.text }}>speedup vs Float16<br />on CPUs, up to</div>
+          <div style={{ display: "flex", alignItems: "baseline", gap: 18, marginTop: 18, whiteSpace: "nowrap" }}>
+            <div style={{ fontFamily: F.mono, fontSize: 108, fontWeight: 700, color: C.cyan, lineHeight: 1 }}>6.25x</div>
+            <div style={{ display: "flex", flexDirection: "column", gap: 4 }}>
+              <div style={{ fontFamily: F.sans, fontWeight: 800, fontSize: 38, color: C.text, lineHeight: 1.1 }}>speedup vs Float16</div>
+              <div style={{ fontFamily: F.sans, fontWeight: 600, fontSize: 30, color: C.dim, lineHeight: 1.1 }}>on CPUs, up to</div>
+            </div>
           </div>
           <div style={{ fontFamily: F.sans, fontSize: 32, color: C.dim, marginTop: 14, lineHeight: 1.3 }}>
             Reported across edge devices for the I2_S kernel. Lossless relative to the trained BitNet model.
           </div>
-          <PulseLine width={760} color={C.cyan} speed={4.5} />
+          <div style={{ marginTop: 12 }}>
+            <PulseLine width={760} color={C.cyan} speed={4.5} />
+          </div>
         </Card>
       </div>
       <Tag text="PAPER FIGURE · BITNET.CPP, arXiv 2502.11880" color={C.cyan} at={14} />
@@ -153,11 +159,11 @@ export const Arithmetic: React.FC = () => {
       <div style={{ display: "flex", gap: 24 }}>
         <Card at={2} accent={`${C.cyan}99`} width={820} pad="26px 32px">
           <div style={{ fontFamily: F.mono, fontSize: 28, color: C.dim }}>THROUGHPUT ON ONE CPU</div>
-          <div style={{ display: "flex", alignItems: "baseline", gap: 14, marginTop: 8 }}>
-            <div style={{ fontFamily: F.mono, fontSize: 78, fontWeight: 700, color: C.cyan }}>1 / 0.029 s</div>
-            <div style={{ fontFamily: F.mono, fontSize: 44, color: C.faint }}>=</div>
-            <div style={{ fontFamily: F.mono, fontSize: 96, fontWeight: 700, color: C.cyan }}>34.5</div>
-            <div style={{ fontFamily: F.mono, fontSize: 32, color: C.dim }}>tok/s</div>
+          <div style={{ display: "flex", alignItems: "baseline", gap: 14, marginTop: 8, whiteSpace: "nowrap" }}>
+            <div style={{ fontFamily: F.mono, fontSize: 52, fontWeight: 700, color: C.cyan }}>1 / 0.029 s</div>
+            <div style={{ fontFamily: F.mono, fontSize: 36, color: C.faint }}>=</div>
+            <div style={{ fontFamily: F.mono, fontSize: 76, fontWeight: 700, color: C.cyan }}>34.5</div>
+            <div style={{ fontFamily: F.mono, fontSize: 30, color: C.dim }}>tok/s</div>
           </div>
           <div style={{ fontFamily: F.sans, fontSize: 34, color: C.text, marginTop: 14 }}>
             Faster than a person reads. About 1,725 words per minute at ~2.5 tokens per word.
@@ -165,10 +171,10 @@ export const Arithmetic: React.FC = () => {
         </Card>
         <Card at={10} accent={`${C.amber}99`} width={836} pad="26px 32px">
           <div style={{ fontFamily: F.mono, fontSize: 28, color: C.dim }}>A 500-TOKEN ANSWER</div>
-          <div style={{ display: "flex", alignItems: "baseline", gap: 14, marginTop: 8 }}>
-            <div style={{ fontFamily: F.mono, fontSize: 78, fontWeight: 700, color: C.amber }}>500 x 0.029 s</div>
-            <div style={{ fontFamily: F.mono, fontSize: 44, color: C.faint }}>=</div>
-            <div style={{ fontFamily: F.mono, fontSize: 96, fontWeight: 700, color: C.amber }}>14.5 s</div>
+          <div style={{ display: "flex", alignItems: "baseline", gap: 14, marginTop: 8, whiteSpace: "nowrap" }}>
+            <div style={{ fontFamily: F.mono, fontSize: 52, fontWeight: 700, color: C.amber }}>500 x 0.029 s</div>
+            <div style={{ fontFamily: F.mono, fontSize: 36, color: C.faint }}>=</div>
+            <div style={{ fontFamily: F.mono, fontSize: 76, fontWeight: 700, color: C.amber }}>14.5 s</div>
           </div>
           <div style={{ fontFamily: F.sans, fontSize: 34, color: C.text, marginTop: 14 }}>
             About fifteen seconds of decoding. Not counting prefill or load time.
@@ -217,9 +223,9 @@ export const CaveatRounded: React.FC = () => {
           <div style={{ fontFamily: F.sans, fontSize: 32, color: C.dim, marginTop: 18, lineHeight: 1.3 }}>
             Every result comes from training with the constraint on. The released 2B4T model consumed 4 trillion tokens to get there.
           </div>
-          <div style={{ position: "relative", height: 78, marginTop: 22, borderRadius: 12, border: `1px solid ${C.panelEdge}`, overflow: "hidden", backgroundColor: "#0B0D14" }}>
-            <div style={{ position: "absolute", left: 16, top: 22, fontFamily: F.mono, fontSize: 28, color: C.amber }}>TRAIN FROM SCRATCH: 4,000,000,000,000 TOKENS</div>
-            <div style={{ position: "absolute", left: scan, top: 0, bottom: 0, width: 3, backgroundColor: C.red, opacity: 0.8 }} />
+          <div style={{ position: "relative", height: 72, marginTop: 22, borderRadius: 12, border: `1px solid ${C.panelEdge}`, overflow: "hidden", backgroundColor: "#0B0D14" }}>
+            <div style={{ position: "absolute", left: Math.min(scan, 694), top: 0, bottom: 0, width: 3, backgroundColor: C.red, opacity: 0.55 }} />
+            <div style={{ position: "absolute", left: 20, top: 20, fontFamily: F.mono, fontSize: 28, color: C.amber, whiteSpace: "nowrap" }}>TRAINED ON 4,000,000,000,000 TOKENS</div>
           </div>
         </Card>
         <Card at={10} accent={`${C.amber}99`} width={896} pad="26px 30px">
@@ -234,7 +240,7 @@ export const CaveatRounded: React.FC = () => {
               ["MEDIAN", "QUANTIZATION VARIANT"],
             ].map(([v, l]) => (
               <div key={l} style={{ flex: 1, padding: "14px 18px", borderRadius: 14, border: `1px solid ${C.panelEdge}`, backgroundColor: "#0B0D14" }}>
-                <div style={{ fontFamily: F.mono, fontSize: 46, fontWeight: 700, color: C.amber }}>{v}</div>
+                <div style={{ fontFamily: F.mono, fontSize: 38, fontWeight: 700, color: C.amber, whiteSpace: "nowrap" }}>{v}</div>
                 <div style={{ fontFamily: F.mono, fontSize: 26, color: C.dim, marginTop: 4 }}>{l}</div>
               </div>
             ))}
@@ -309,18 +315,22 @@ export const CaveatClass: React.FC = () => {
           <div style={{ fontFamily: F.sans, fontWeight: 800, fontSize: 46, color: C.text, marginTop: 8 }}>
             The 1-2 billion parameter class. Not frontier models.
           </div>
-          <div style={{ position: "relative", height: 170, marginTop: 22 }}>
-            <div style={{ position: "absolute", left: 0, right: 0, bottom: 40, height: 4, backgroundColor: C.panelEdge }} />
-            <div style={{ position: "absolute", left: 40, bottom: 56, width: 320, padding: "14px 18px", borderRadius: 14, border: `2px solid ${C.cyan}`, backgroundColor: "rgba(34,211,238,0.10)", boxShadow: `0 0 ${18 + pulse * 18}px rgba(34,211,238,0.22)` }}>
-              <div style={{ fontFamily: F.mono, fontSize: 32, fontWeight: 700, color: C.cyan }}>BitNet b1.58 2B</div>
-              <div style={{ fontFamily: F.mono, fontSize: 26, color: C.dim }}>AVG 54.19</div>
+          <div style={{ marginTop: 24 }}>
+            <div style={{ display: "flex", alignItems: "stretch", gap: 22 }}>
+              <div style={{ width: 348, boxSizing: "border-box", padding: "14px 20px", borderRadius: 14, border: `2px solid ${C.cyan}`, backgroundColor: "rgba(34,211,238,0.10)", boxShadow: `0 0 ${18 + pulse * 18}px rgba(34,211,238,0.22)` }}>
+                <div style={{ fontFamily: F.mono, fontSize: 32, fontWeight: 700, color: C.cyan, whiteSpace: "nowrap" }}>BitNet b1.58 2B</div>
+                <div style={{ fontFamily: F.mono, fontSize: 26, color: C.dim, marginTop: 4 }}>AVG 54.19</div>
+              </div>
+              <div style={{ width: 348, boxSizing: "border-box", padding: "14px 20px", borderRadius: 14, border: `1px solid ${C.panelEdge}`, backgroundColor: C.panel }}>
+                <div style={{ fontFamily: F.mono, fontSize: 32, color: C.amber, whiteSpace: "nowrap" }}>Qwen2.5 1.5B</div>
+                <div style={{ fontFamily: F.mono, fontSize: 26, color: C.dim, marginTop: 4 }}>AVG 55.23</div>
+              </div>
             </div>
-            <div style={{ position: "absolute", left: 430, bottom: 56, width: 340, padding: "14px 18px", borderRadius: 14, border: `1px solid ${C.panelEdge}`, backgroundColor: C.panel }}>
-              <div style={{ fontFamily: F.mono, fontSize: 32, color: C.amber }}>Qwen2.5 1.5B</div>
-              <div style={{ fontFamily: F.mono, fontSize: 26, color: C.dim }}>AVG 55.23</div>
+            <div style={{ height: 4, backgroundColor: C.panelEdge, marginTop: 16 }} />
+            <div style={{ display: "flex", justifyContent: "space-between", marginTop: 12, fontFamily: F.mono, fontSize: 26, whiteSpace: "nowrap" }}>
+              <span style={{ color: C.faint }}>1B - 2B OPEN MODELS</span>
+              <span style={{ color: C.dim }}>FRONTIER MODELS: FAR ABOVE</span>
             </div>
-            <div style={{ position: "absolute", left: 40, bottom: 10, fontFamily: F.mono, fontSize: 26, color: C.faint }}>1B - 2B OPEN MODELS</div>
-            <div style={{ position: "absolute", right: 0, bottom: 62, fontFamily: F.mono, fontSize: 30, color: C.faint }}>FRONTIER MODELS: FAR ABOVE, NOT THIS CLAIM</div>
           </div>
         </Card>
         <div style={{ display: "flex", flexDirection: "column", gap: 18, width: 816 }}>
