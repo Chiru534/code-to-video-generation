@@ -287,7 +287,7 @@ export const Efficiency: React.FC = () => {
     <Wrap gap={18}>
       <Mono text="EFFICIENCY TABLE: BITNET b1.58 2B AGAINST ITS 1-2B CLASS" at={0} />
       <div style={{ width: 1680, border: `1px solid ${C.panelEdge}`, borderRadius: 18, overflow: "hidden", backgroundColor: C.panel, opacity: appear }}>
-        <div style={{ display: "grid", gridTemplateColumns: "360px 270px 250px 340px 220px 240px", padding: "14px 24px", backgroundColor: "#0B0D14", borderBottom: `1px solid ${C.panelEdge}` }}>
+        <div style={{ display: "grid", gridTemplateColumns: "350px 280px 230px 340px 190px 242px", padding: "14px 24px", backgroundColor: "#0B0D14", borderBottom: `1px solid ${C.panelEdge}` }}>
           {["MODEL", "NON-EMB MEMORY", "CPU / TOKEN", "EST. DECODE ENERGY", "AVG SCORE", "CLASS"].map((h) => (
             <div key={h} style={{ fontFamily: F.mono, fontSize: 26, letterSpacing: "0.06em", color: C.faint }}>{h}</div>
           ))}
@@ -300,7 +300,7 @@ export const Efficiency: React.FC = () => {
               key={r.m}
               style={{
                 display: "grid",
-                gridTemplateColumns: "360px 270px 250px 340px 220px 240px",
+                gridTemplateColumns: "350px 280px 230px 340px 190px 242px",
                 padding: "10px 24px",
                 alignItems: "center",
                 backgroundColor: bg,
