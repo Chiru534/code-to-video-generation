@@ -4,6 +4,12 @@ Read this before writing a video. It is the whole contract. You should not need
 to read anything else in `video/` to write a correct video, and you should
 never need to read the other videos.
 
+**Before writing any NEW video, read `../docs/HOW_AI_GETS_SMALL.md` (adopted
+2026-12-25).** Production is frozen to one lane — the "How AI Gets Small"
+mini-series, one film at a time (BitNet b1.58 is the active film). No other
+film, Short or batch is to be built or rendered. The package, gate and kill
+rules live in that file.
+
 ---
 
 ## 1. The one map

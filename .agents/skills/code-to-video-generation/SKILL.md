@@ -230,6 +230,7 @@ decoration, and mono text under 15 px is not legible on a phone.
 
 ## Channel strategy (condensed, from multi-agent research)
 
+- **ACTIVE RULE (adopted 2026-12-25): `docs/HOW_AI_GETS_SMALL.md` — production is frozen to ONE lane, the "How AI Gets Small" mini-series (BitNet b1.58 → 4-bit AI → LittleBit-2), one film + one linked Short at a time. No other film, Short or batch is built or rendered. Read the rule, the per-film package and the gates before making any video. It supersedes older production plans where they conflict.**
 - **Format:** faceless, one repeatable format, weekly cadence, human-edited scripts with a stance (not AI paraphrase).
 - **Visual identity:** build the Shiki code-typing component in Remotion — your signature look (no off-the-shelf repo does this).
 - **Policy:** YouTube "inauthentic content" ban (Jul 2025) — no template-spam mass production. AI disclosure only for realistic content; disclosure never blocks monetization.

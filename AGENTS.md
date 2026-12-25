@@ -115,6 +115,7 @@ To prevent false alarms or confusion during cloud execution, any agent must refe
 ---
 
 ## 7. Key Project Reference Locations
+- **`docs/HOW_AI_GETS_SMALL.md`: ACTIVE channel rule (adopted 2026-12-25) — production freeze + single lane "How AI Gets Small" (BitNet b1.58 → 4-bit AI → LittleBit-2), per-film package, gate/kill metrics. Read before making any new video; it supersedes older production plans where they conflict.**
 - `docs/MASTER_EXECUTION_BLUEPRINT.md`: Complete operational specification.
 - `docs/PHASE_8_CONTRACT_MAP.md`: State machine and Pydantic schemas.
 - `production/renders/The_Silicon_Engine_15Min_Master.mp4`: Release 15-minute 1080p master film.
