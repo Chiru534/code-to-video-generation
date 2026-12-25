@@ -1,0 +1,16 @@
+{
+  "title": "This AI's Weights Are Only -1, 0 or +1. That Is 1.58 Bits.",
+  "description": "This AI model has only three possible numbers in its weights: minus one, zero, or plus one. Three values means log base two of three — 1.58 bits per weight. That is where the name BitNet b1.58 comes from.\n\nMultiplying by a ternary weight becomes cheaper arithmetic: plus one means add, minus one means subtract, zero means skip. No multipliers. And it is not rounded after training: the 2B4T release was trained ternary from scratch on four trillion tokens. At three billion parameters, the first BitNet b1.58 matched a full-precision LLaMA baseline while running faster and in less GPU memory.\n\nThe diagrams are schematic; the 3B comparison is a paper figure (arXiv 2402.17764), and the 2B4T model is from arXiv 2504.12285.\n\nFull film on the channel: BitNet b1.58: The AI That Only Knows -1, 0 and +1.\n\nEvery frame is rendered from code. No AI video models were used. Narration is synthesised speech.",
+  "tags": [
+    "bitnet 1.58",
+    "bitnet b1.58",
+    "bitnet",
+    "1.58 bit llm",
+    "ternary weights",
+    "llm quantization",
+    "how ai gets small",
+    "ai explained",
+    "bitnet microsoft",
+    "llm inference"
+  ]
+}

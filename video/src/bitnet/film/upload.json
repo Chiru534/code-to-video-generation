@@ -1,0 +1,18 @@
+{
+  "title": "BitNet b1.58: The AI That Only Knows -1, 0 and +1",
+  "description": "A language model with no decimals in its weights. Every weight is minus one, zero, or plus one. Three values, log2(3) ≈ 1.585 bits per weight, and that is where BitNet b1.58 gets its name.\n\nThis film starts from the mechanism: what a weight matrix normally holds, why adding zero to {-1, +1} buys a real third state, how the BitLinear layer trains ternary weights from scratch, and why a multiply becomes an add, a subtract, or nothing at all. Then it checks the evidence, figure by figure: the 3B result against LLaMA, the 70B throughput claim on 2× A100, Microsoft's 2B4T release, CPU latency and memory, and where BitNet still trails Qwen2.5 1.5B. The last act is the honest part: no post-training rounding, no native 1.58-bit consumer GPU, memory numbers that exclude the embedding table, and no frontier-model claim.\n\nCHAPTERS\n0:00 Three numbers, no decimals\n0:16 What an ordinary model is made of\n0:34 Where 1.58 bits comes from\n0:56 Zero is a gate\n1:15 Inside BitLinear\n1:38 Add, subtract, or do nothing\n2:02 Trained ternary from scratch\n2:25 The 3B result\n2:50 Seventy billion parameters\n3:17 The rule of thumb\n3:42 BitNet b1.58 2B4T\n4:07 The efficiency table\n4:35 Does quality hold up?\n5:07 Native 1.58 bits vs 4-bit\n5:39 bitnet.cpp on CPUs\n6:05 The 100-billion demo\n6:30 29 ms per token: our arithmetic\n6:49 Caveat 1: trained from scratch\n7:14 Caveat 2: hardware is not ready\n7:41 Caveat 3: read the comparisons\n8:04 The next film\n\nSOURCES\n- The Era of 1-bit LLMs: All Large Language Models are in 1.58 Bits — arXiv 2402.17764\n- BitNet b1.58 2B4T Technical Report — arXiv 2504.12285\n- bitnet.cpp: Efficient Edge Inference for Ternary LLMs — arXiv 2502.11880\n- BitNet b1.58 Reloaded: A Wolf in Sheep's Clothing — arXiv 2407.09527 (small-model caveat)\n- microsoft/BitNet project README (speed-up and energy ranges; 100B demo)\n\nEvery figure carries its qualifier on screen next to the number: PAPER FIGURE, PAPER MECHANISM, POTENTIAL · PAPER ESTIMATE, or OUR ARITHMETIC. 1.58 bits is per-weight storage/entropy, not a claim that a hardware cell is 1.58 bits. 29 ms → 34.5 tokens/s → 14.5 s is our arithmetic from the paper's CPU latency, not a benchmark of any laptop.\n\nEvery visual is deterministic code — no stock footage, no AI video models. Music: original score. Narration: synthesised voice, disclosed as altered content.",
+  "tags": [
+    "bitnet 1.58",
+    "bitnet b1.58",
+    "bitnet",
+    "1.58 bit llm",
+    "bitnet microsoft",
+    "ternary weights",
+    "llm quantization",
+    "quantization aware training",
+    "bitnet.cpp",
+    "how ai gets small",
+    "ai explained",
+    "llm inference"
+  ]
+}
