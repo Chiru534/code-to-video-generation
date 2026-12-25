@@ -120,6 +120,7 @@ import {
 } from "./shorts/fusion-ignition/FusionIgnitionShort";
 import { BitNetFilm, DURATION as BITNET_FILM_DURATION } from "./bitnet/film/BitNetFilm";
 import { BitNetShort, DURATION as BITNET_SHORT_DURATION } from "./shorts/bitnet/BitNetShort";
+import { BitNetThumb } from "./bitnet/thumb/BitNetThumb";
 
 /* Hand-authored experiment: the "hidden story" narrative contract.
  * Outside the generated block so make_shorts_week.py never touches it. */
@@ -666,6 +667,16 @@ export const RemotionRoot: React.FC = () => {
         fps={30}
         width={1080}
         height={1920}
+      />
+      {/* Static 1280x720 custom thumbnail for the BitNet film. Not an episode:
+          rendered as a single still via lookdev.yml, never in render.yml. */}
+      <Composition
+        id="BitNetThumb"
+        component={BitNetThumb}
+        durationInFrames={300}
+        fps={30}
+        width={1280}
+        height={720}
       />
 
       {/* Hidden-story experiment — 48.7s, measured narration, reversal title. */}
