@@ -118,6 +118,8 @@ import {
   FusionIgnitionShort,
   DURATION as FUSION_IGNITION_SHORT_DURATION,
 } from "./shorts/fusion-ignition/FusionIgnitionShort";
+import { BitNetFilm, DURATION as BITNET_FILM_DURATION } from "./bitnet/film/BitNetFilm";
+import { BitNetShort, DURATION as BITNET_SHORT_DURATION } from "./shorts/bitnet/BitNetShort";
 
 /* Hand-authored experiment: the "hidden story" narrative contract.
  * Outside the generated block so make_shorts_week.py never touches it. */
@@ -417,6 +419,14 @@ export const RemotionRoot: React.FC = () => {
         height={1080}
       />
       <Composition
+        id="BitNetFilm"
+        component={BitNetFilm}
+        durationInFrames={BITNET_FILM_DURATION}
+        fps={30}
+        width={1920}
+        height={1080}
+      />
+      <Composition
         id="HallucinationFilm"
         component={HallucinationFilm}
         durationInFrames={HALLUCINATION_DUR}
@@ -645,6 +655,14 @@ export const RemotionRoot: React.FC = () => {
         id="FusionIgnitionShort"
         component={FusionIgnitionShort}
         durationInFrames={FUSION_IGNITION_SHORT_DURATION}
+        fps={30}
+        width={1080}
+        height={1920}
+      />
+      <Composition
+        id="BitNetShort"
+        component={BitNetShort}
+        durationInFrames={BITNET_SHORT_DURATION}
         fps={30}
         width={1080}
         height={1920}

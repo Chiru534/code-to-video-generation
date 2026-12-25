@@ -1,0 +1,90 @@
+{
+  "voice": "af_heart",
+  "speed": 0.95,
+  "lines": [
+    {
+      "id": "s01",
+      "text": "Every weight in this AI model is one of three numbers: minus one, zero, or plus one. No decimals. No sixteen-bit floats. Three values, and it still writes, reasons, and answers. This is BitNet b1.58."
+    },
+    {
+      "id": "s02",
+      "text": "Start with what a language model is made of. Billions of weights in huge matrices, multiplied by the activations flowing through the network on every token. In an ordinary model each weight is a sixteen-bit float: two bytes, about sixty-five thousand possible patterns."
+    },
+    {
+      "id": "s03",
+      "text": "So how few values can each weight have before the model stops working? One bit gives two: plus one or minus one. BitNet's move was to add a third: zero. How much information is a choice of three? Log base two of three is one point five eight four nine six. Call it one point five eight bits. That is where the name comes from."
+    },
+    {
+      "id": "s04",
+      "text": "And zero is not a rounding leftover. It lets the network switch a connection off, like a gate that is sometimes closed. The authors call it feature filtering. Plus one passes a feature, minus one inverts it, and zero drops it. The model learns which connections matter, and silences the rest."
+    },
+    {
+      "id": "s05",
+      "text": "The layer is called BitLinear. Take a weight matrix, divide every entry by the average of its absolute values, round to the nearest of minus one, zero or plus one, and clip. Activations are squeezed to eight-bit integers per token. In training, a higher-precision copy of the weights is kept, and gradients pass straight through the rounding step."
+    },
+    {
+      "id": "s06",
+      "text": "Now look at what a matrix multiply becomes. A weight of plus one means add the activation. Minus one means subtract it. Zero means do nothing. No multipliers; just integer additions and a scale factor. The paper estimates that on a seven-nanometre chip, this cuts the arithmetic energy of matrix multiplies by seventy-one point four times."
+    },
+    {
+      "id": "s07",
+      "text": "But here is the part that is easy to miss. You do not get this by rounding up a finished model. BitNet b1.58 is trained from scratch with the ternary constraint on from the start. That is quantization-aware training. The first paper trained models from seven hundred million to three point nine billion parameters, on a hundred billion tokens."
+    },
+    {
+      "id": "s08",
+      "text": "The result that made people pay attention: starting at three billion parameters, BitNet b1.58 matched a full-precision LLaMA baseline of the same size on perplexity and end tasks. At three billion it was two point seven times faster per token, and used three point five five times less GPU memory: two point two gigabytes instead of seven point nine."
+    },
+    {
+      "id": "s09",
+      "text": "Scale it up, and the savings grow. At seventy billion parameters, on two eighty-gigabyte A100s, BitNet supported eleven times the batch size and eight point nine times the throughput of LLaMA seventy billion: two thousand nine hundred and seventy-seven tokens a second, against three hundred and thirty-three. And the three point nine billion model beat LLaMA three billion on average: fifty-one point two against forty-nine point seven."
+    },
+    {
+      "id": "s10",
+      "text": "The paper's rule of thumb: a thirteen-billion ternary model is cheaper than a three-billion full-precision one. Thirty billion beats seven; seventy beats thirteen, in latency, memory and energy. And because activations are eight-bit instead of sixteen, the key-value cache halves: double the context in the same memory. The authors argue that fully unlocking this needs chips built for this arithmetic."
+    },
+    {
+      "id": "s11",
+      "text": "So in April twenty twenty-five, Microsoft released the proof: BitNet b1.58 2B4T. Two billion parameters, trained from scratch on four trillion tokens. Thirty layers, squared ReLU, the LLaMA three tokenizer, open weights, and inference code for GPU and CPU. It is compared with the strongest full-precision models in the one-to-two-billion class."
+    },
+    {
+      "id": "s12",
+      "text": "Here is the efficiency table. Excluding the embedding table, the ternary model needs zero point four gigabytes of memory; its full-precision neighbours need one point four to four point eight. On a CPU, it generates a token in twenty-nine milliseconds; the others take forty-one to a hundred and twenty-four. Estimated decoding energy: zero point zero two eight joules per token, against zero point one eight six to zero point six four nine."
+    },
+    {
+      "id": "s13",
+      "text": "Does it hold up on quality? On a wide benchmark average it scores fifty-four point one nine. That beats LLaMA three point two one billion, Gemma three one billion, SmolLM2 and MiniCPM. It does not beat Qwen two point five one point five billion, at fifty-five point two three. It wins on GSM8K, fifty-eight point four against fifty-six point eight, and loses on MMLU. On par with the best in its class, not better than all of it."
+    },
+    {
+      "id": "s14",
+      "text": "And compare it with four-bit versions of the same neighbour. Quantized after training with GPTQ or AWQ, Qwen two point five one point five billion drops to an average of fifty-two point one five and fifty-one point one seven. BitNet's fifty-five point zero one is higher, at zero point four gigabytes against zero point seven. Doing one point five eight bits natively during training loses less than squeezing a finished model to four bits."
+    },
+    {
+      "id": "s15",
+      "text": "But a ternary model only helps if something can run it fast. That is bitnet dot c p p. The obstacle: one point five eight bits per weight does not line up with memory addressing. So the team built lookup-table kernels that avoid unpacking bit by bit, and an integer kernel that is lossless relative to training. On CPUs, the paper reports up to six point two five times the speed of a floating-point baseline."
+    },
+    {
+      "id": "s16",
+      "text": "The headline demo: a hundred-billion-parameter ternary model, at seven point four five tokens per second on an Apple M2 Ultra, and one point six nine on an Intel laptop chip. A sixteen-bit model of that size cannot fit on either. The project readme reports speed-ups from one point three seven to six point one seven times, and energy cuts of fifty-five to eighty-two percent."
+    },
+    {
+      "id": "s17",
+      "text": "Put that together for the two-billion-parameter model. Twenty-nine milliseconds per token is about thirty-four tokens a second on a CPU. A five-hundred-token answer is then about fifteen seconds of decoding. That is our arithmetic from the paper's latency, not a benchmark of your laptop."
+    },
+    {
+      "id": "s18",
+      "text": "Now the honest part. First, you cannot just round an existing model down to ternary and expect this. Every number here comes from training with the constraint, and the released two-billion model consumed four trillion tokens to get there. Larger scales are listed as future work. And a study of tiny language models found that one point five eight-bit training needs roughly twice the hidden width to match full precision."
+    },
+    {
+      "id": "s19",
+      "text": "Second, the hardware is not ready. Commodity GPUs have no native one point five eight-bit path; the weights are packed, loaded, and unpacked, with custom kernels doing the rest. The energy figure from the first paper is an arithmetic model on seven-nanometre cells, not a wall-plug measurement. And the memory headline excludes the embedding table, which stays full precision: the download is about one point one gigabytes."
+    },
+    {
+      "id": "s20",
+      "text": "Third, read the comparisons carefully. It is on par with one-to-two-billion-parameter models, not frontier models. Some tasks still lag clearly: MMLU is fifty-three against sixty for Qwen. Long-context behaviour is not yet demonstrated at this scale. A ternary model is a remarkable efficiency result, not a free upgrade for every model."
+    },
+    {
+      "id": "s21",
+      "text": "Still, the direction is clear. A sixteen-bit weight becomes four bits, or one point five eight, with no loss in its size class. The next film in this series asks how a seven-billion-parameter model fits in four gigabytes. Three numbers: minus one, zero, plus one. That is how AI gets small."
+    }
+  ]
+}

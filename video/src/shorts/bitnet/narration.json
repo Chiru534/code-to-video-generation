@@ -1,0 +1,26 @@
+{
+  "voice": "af_heart",
+  "speed": 0.95,
+  "lines": [
+    {
+      "id": "s01",
+      "text": "This AI model has only three possible numbers in its weights: minus one, zero, or plus one. No decimals."
+    },
+    {
+      "id": "s02",
+      "text": "Three values means log base two of three: one point five eight bits per weight. That is where the name comes from."
+    },
+    {
+      "id": "s03",
+      "text": "Multiply by plus one becomes add. Minus one becomes subtract. Zero becomes skip. No multipliers."
+    },
+    {
+      "id": "s04",
+      "text": "It is not rounded after training. It is trained ternary from scratch, on four trillion tokens for the two-billion release."
+    },
+    {
+      "id": "s05",
+      "text": "At three billion parameters it matched full precision, faster and in less memory. BitNet b1.58. Full film on the channel."
+    }
+  ]
+}

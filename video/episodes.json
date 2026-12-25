@@ -710,5 +710,27 @@
     "status": "draft",
     "shape": "film",
     "style": "film"
+  },
+  "bitnet-film": {
+    "title": "BitNet b1.58: The AI That Only Knows -1, 0 and +1",
+    "srcDir": "src/bitnet/film",
+    "audioDir": "public/audio/bitnet-film",
+    "composition": "BitNetFilm",
+    "output": "bitnet-film.mp4",
+    "thumbSeconds": 12.0,
+    "status": "draft",
+    "shape": "film",
+    "style": "film"
+  },
+  "bitnet-short": {
+    "title": "This AI's Weights Are Only -1, 0 or +1. That Is 1.58 Bits.",
+    "srcDir": "src/shorts/bitnet",
+    "audioDir": "public/audio/bitnet-short",
+    "composition": "BitNetShort",
+    "output": "bitnet-short.mp4",
+    "thumbSeconds": 2.0,
+    "status": "draft",
+    "shape": "short",
+    "style": "kit-hero"
   }
 }

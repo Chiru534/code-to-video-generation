@@ -1,0 +1,34 @@
+{
+  "note": "PLACEHOLDER. CI regenerates this from measured narration before bundling (tools/tts.py). Do not hand-edit the frames.",
+  "fps": 30,
+  "voice": "af_heart",
+  "speed": 0.95,
+  "totalFrames": 1095,
+  "scenes": {
+    "s01": {
+      "sec": 7.2,
+      "frames": 216,
+      "text": "This AI model has only three possible numbers in its weights: minus one, zero, or plus one. No decimals."
+    },
+    "s02": {
+      "sec": 8.3,
+      "frames": 249,
+      "text": "Three values means log base two of three: one point five eight bits per weight. That is where the name comes from."
+    },
+    "s03": {
+      "sec": 5.8,
+      "frames": 174,
+      "text": "Multiply by plus one becomes add. Minus one becomes subtract. Zero becomes skip. No multipliers."
+    },
+    "s04": {
+      "sec": 7.6,
+      "frames": 228,
+      "text": "It is not rounded after training. It is trained ternary from scratch, on four trillion tokens for the two-billion release."
+    },
+    "s05": {
+      "sec": 7.6,
+      "frames": 228,
+      "text": "At three billion parameters it matched full precision, faster and in less memory. BitNet b1.58. Full film on the channel."
+    }
+  }
+}
